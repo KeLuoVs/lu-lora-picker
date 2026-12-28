@@ -4,16 +4,14 @@
 
 > 仓库只包含插件源码、默认标签示例和安装脚本，**不包含任何 LoRA 模型、生成图片、历史记录、访问口令或个人路径**。插件会自动检测本机 ComfyUI/DSH 路径并生成 `lu_config.json`。
 
-## 🚀 让别人一键安装（把链接丢给他的 Agent）
-
-把仓库链接和下面这段话发给对方（或他的 DSH Agent）：
+## 🚀 一键安装 直接把链接发给dsh
 
 ```text
 帮我安装这个 DeepSeek Harness 插件：https://github.com/KeLuoVs/lu-lora-picker
 请先阅读仓库里的 AGENTS.md，然后按里面的步骤完成安装并确认结果。
 ```
 
-对方 Agent 会按 [`AGENTS.md`](AGENTS.md) 自动：克隆仓库 → 运行 `node scripts/install.mjs` → 定位 ComfyUI/Python/模型 → 写配置 → 注册到 DSH → 提示重启 DSH。
+dsh会按 [`AGENTS.md`](AGENTS.md) 自动：克隆仓库 → 运行 `node scripts/install.mjs` → 定位 ComfyUI/Python/模型 → 写配置 → 注册到 DSH → 提示重启 DSH。
 
 **手动安装（三行）：**
 
