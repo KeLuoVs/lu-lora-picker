@@ -101,7 +101,7 @@ window.__ModuleLoader__.load({
         loraDeletedMessage: '已删除 LoRA：「{title}」。',
         loraDeleteFailed: '删除 LoRA 失败：{message}',
         editSectionTitle: '✏️ 一句话改图 / 修图',
-        editHint: '先选一张图：从历史大图点「✏️ 改图」、拖生成结果或历史 ✋ 到这里，或点下面上传。改图不挂角色 LoRA（也不动顶部角色槽位），只用画风 + 加速；改图要求先经 DSH 当前模型优化再交给 ComfyUI。',
+        editHint: '先选一张图：从历史大图点「✏️ 改图」、直接把历史缩略图或生成结果拖到这里，或点下面上传。改图不挂角色 LoRA（也不动顶部角色槽位），只用画风 + 加速；改图要求先经 DSH 当前模型优化再交给 ComfyUI。',
         editUpload: '📁 选择图片上传',
         editUploading: '上传中…',
         editNoSource: '还没选图：从历史大图点「改图」，或点这里上传一张',
@@ -139,7 +139,7 @@ window.__ModuleLoader__.load({
         mobileFirewallHint: '如果手机打不开：请确认手机和电脑在同一个 Wi‑Fi，并在 Windows 防火墙允许 Node / DeepSeek Harness 的 8787 端口（专用网络）。',
         mobileTokenWarn: '访问口令相当于密码，不要发到公开群或截图外传；手机端只暴露生成与查看接口，且必须带口令。',
         mobilePort: '端口',
-        historyDragHint: '按住鼠标在缩略图上拖动可框选多张；按住 Shift/Ctrl 拖动可追加选择，Shift/Ctrl 点击可切换单张选中。按住缩略图右下角 ✋ 拖到上方「一句话改图」卡片，可直接设为改图底图。',
+        historyDragHint: '直接按住缩略图往上拖到「一句话改图」卡片，松开即设为改图底图（上方卡片不在视野里时会自动滚动过去）；在缩略图之间横向拖动仍是框选多张，按住 Shift/Ctrl 拖动可追加选择，Shift/Ctrl 点击可切换单张选中。',
         historySelectedCount: '已选 {count} 张',
         historyDownloadSelected: '下载所选（ZIP）',
         historyDownloading: '打包中…',
@@ -333,7 +333,7 @@ window.__ModuleLoader__.load({
         loraDeletedMessage: 'Deleted LoRA: “{title}”.',
         loraDeleteFailed: 'Could not delete the LoRA: {message}',
         editSectionTitle: '✏️ One-sentence image edit / retouch',
-        editHint: 'Pick a source image: click “✏️ Edit” in a history viewer, drag a generated result or a history ✋ handle here, or upload below. Edits never apply or change the character LoRA (only style + accelerator), and the edit request is optimized by the current DSH model before ComfyUI.',
+        editHint: 'Pick a source image: click “✏️ Edit” in a history viewer, drag a history thumbnail or generated result here, or upload below. Edits never apply or change the character LoRA (only style + accelerator), and the edit request is optimized by the current DSH model before ComfyUI.',
         editUpload: '📁 Upload an image',
         editUploading: 'Uploading…',
         editNoSource: 'No image selected: click “Edit” in a history viewer, or upload one here',
@@ -371,7 +371,7 @@ window.__ModuleLoader__.load({
         mobileFirewallHint: 'If the phone cannot connect: make sure phone and PC are on the same Wi‑Fi, then allow Node / DeepSeek Harness port 8787 in Windows Firewall (Private network).',
         mobileTokenWarn: 'The access token is a password: do not post it publicly or share screenshots of it. The mobile side exposes only generation/view endpoints and requires this token.',
         mobilePort: 'Port',
-        historyDragHint: 'Drag across thumbnails to box-select several images. Hold Shift/Ctrl while dragging to add to the selection; Shift/Ctrl-click toggles one item. Drag the ✋ handle on a thumbnail into the “One-sentence image edit” card to use it as the edit source.',
+        historyDragHint: 'Drag any thumbnail upward onto the “One-sentence image edit” card to use it as the edit source (the panel scrolls automatically while you hold near the top edge). Dragging sideways across thumbnails still box-selects several images; hold Shift/Ctrl to add to the selection, Shift/Ctrl-click toggles one item.',
         historySelectedCount: '{count} selected',
         historyDownloadSelected: 'Download selected (ZIP)',
         historyDownloading: 'Zipping…',
@@ -616,9 +616,6 @@ window.__ModuleLoader__.load({
 .lp-historySave { position: absolute; right: 5px; top: 5px; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1px solid rgba(255, 255, 255, .24); border-radius: 7px; background: rgba(8, 11, 17, .72); color: #fff; font-size: 13px; font-weight: 700; line-height: 1; text-decoration: none; opacity: 0; transition: opacity .15s ease, background .15s ease; backdrop-filter: blur(4px); }
 .lp-historyItem:hover .lp-historySave, .lp-historySave:focus-visible { opacity: 1; }
 .lp-historySave:hover { background: var(--dsw-alias-state-business-primary); color: #211306; border-color: transparent; }
-.lp-historyDrag { position: absolute; right: 5px; bottom: 5px; z-index: 8; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 1px solid rgba(255, 255, 255, .24); border-radius: 7px; background: rgba(8, 11, 17, .72); color: #fff; font: inherit; font-size: 12px; line-height: 1; cursor: grab; opacity: .82; transition: opacity .15s ease, background .15s ease; }
-.lp-historyDrag:hover, .lp-historyDrag:focus-visible { opacity: 1; background: var(--dsw-alias-state-business-primary); color: #10151f; border-color: transparent; }
-.lp-historyDrag:active { cursor: grabbing; }
 .lp-dragSource { cursor: grab; }
 .lp-dragSource:active { cursor: grabbing; }
 .lp-editCard[data-dragover="true"] { border-color: var(--dsw-alias-state-business-primary); background: color-mix(in srgb, var(--dsw-alias-state-business-primary) 8%, var(--dsw-alias-bg-layer-1)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-state-business-primary) 30%, transparent); }
@@ -775,6 +772,10 @@ window.__ModuleLoader__.load({
 .lp-mobileTokenRow { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .lp-mobileCode { padding: 3px 8px; border-radius: 7px; background: var(--dsw-alias-bg-skeleton); color: var(--dsw-alias-label-primary); font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 11.5px; overflow-wrap: anywhere; user-select: all; }
 .lp-mobileWarn { color: var(--dsw-alias-label-tertiary); font-size: 10.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.lp-historyThumb { cursor: grab; }
+.lp-historyThumb:active { cursor: grabbing; }
+.lp-editDragGhost { position: fixed; z-index: 99999; width: 72px; height: 90px; margin: -45px 0 0 -36px; overflow: hidden; pointer-events: none; opacity: .94; transform: rotate(-2deg); border: 2px solid var(--dsw-alias-state-business-primary); border-radius: 10px; background: #0b121d; box-shadow: 0 12px 28px rgba(0, 0, 0, .5); }
+.lp-editDragGhost img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .lp-footer { margin-top: 26px; padding-top: 15px; border-top: 1px solid var(--dsw-alias-border-l1); color: var(--dsw-alias-label-tertiary); font-size: 11.5px; line-height: 1.65; overflow-wrap: anywhere; }
 .lp-folderBar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--dsw-alias-border-l1); }
 .lp-folderLabel { color: var(--dsw-alias-label-secondary); font-size: 12px; font-weight: 600; line-height: 1.5; }
@@ -1222,6 +1223,7 @@ window.__ModuleLoader__.load({
       const [deletingHistoryId, setDeletingHistoryId] = useState(null);
       const [historySelected, setHistorySelected] = useState(() => new Set());
       const [historyMarquee, setHistoryMarquee] = useState(null);
+      const [historyEditDrag, setHistoryEditDrag] = useState(null);
       const [batchDeleteOpen, setBatchDeleteOpen] = useState(false);
       const [batchDownloading, setBatchDownloading] = useState(false);
       const [deletingBatch, setDeletingBatch] = useState(false);
@@ -1559,21 +1561,76 @@ window.__ModuleLoader__.load({
       function handleHistoryPointerDown(event) {
         if (event.button !== 0) return;
         const target = event.target;
-        if (target && typeof target.closest === 'function' && target.closest('.lp-historySave, .lp-historyDelete, .lp-historyDrag')) return;
+        if (target && typeof target.closest === 'function' && target.closest('.lp-historySave, .lp-historyDelete')) return;
         const grid = historyGridRef.current;
         if (!grid || history.length === 0) return;
+        const itemEl = target && typeof target.closest === 'function' ? target.closest('.lp-historyItem[data-id]') : null;
+        const record = itemEl ? history.find((entry) => entry.id === itemEl.dataset.id) : null;
+        const image = record && Array.isArray(record.images) ? record.images[0] : null;
         const additive = event.shiftKey || event.ctrlKey || event.metaKey;
         const base = additive ? new Set(historySelected) : new Set();
+        const gridRect = grid.getBoundingClientRect();
         const startX = event.clientX;
         const startY = event.clientY;
         let moved = false;
+        let editMode = false;
+        let lastX = startX;
+        let lastY = startY;
+        let scrollRaf = 0;
+        const scrollEl = grid.closest('.lp-root');
+        const canDrop = () => !editGenerating && !editUploading;
+        const isOverEdit = (x, y) => {
+          const el = document.elementFromPoint(x, y);
+          return Boolean(el && typeof el.closest === 'function' && el.closest('.lp-editCard'));
+        };
+        const stopAutoScroll = () => {
+          if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = 0; }
+        };
+        const autoScrollTick = () => {
+          scrollRaf = 0;
+          if (!editMode || !scrollEl) return;
+          const container = scrollEl.getBoundingClientRect();
+          const edge = 72;
+          let delta = 0;
+          if (lastY < container.top + edge) delta = -Math.ceil((container.top + edge - lastY) / 5) - 4;
+          else if (lastY > container.bottom - edge) delta = Math.ceil((lastY - (container.bottom - edge)) / 5) + 4;
+          if (delta !== 0) {
+            const before = scrollEl.scrollTop;
+            scrollEl.scrollTop = Math.max(0, Math.min(scrollEl.scrollHeight - scrollEl.clientHeight, before + delta));
+            if (scrollEl.scrollTop !== before) setEditDragOver(isOverEdit(lastX, lastY) && canDrop());
+            if (!isOverEdit(lastX, lastY)) scrollRaf = requestAnimationFrame(autoScrollTick);
+          }
+        };
+        const updateGhost = (x, y) => {
+          setHistoryEditDrag({ x, y, url: image.url, filename: image.filename || 'history.png' });
+          setEditDragOver(isOverEdit(x, y) && canDrop());
+        };
         const onMove = (moveEvent) => {
-          const dx = moveEvent.clientX - startX;
-          const dy = moveEvent.clientY - startY;
+          lastX = moveEvent.clientX;
+          lastY = moveEvent.clientY;
+          const dx = lastX - startX;
+          const dy = lastY - startY;
           if (!moved && Math.hypot(dx, dy) < 5) return;
+          if (!editMode && !additive && record && image && lastY < gridRect.top - 4) {
+            // Pulled straight up out of the history grid: switch from marquee to "drag to edit".
+            editMode = true;
+            moved = true;
+            setHistoryMarquee(null);
+            setHistorySelected(new Set(base));
+            updateGhost(lastX, lastY);
+            if (scrollEl && !scrollRaf && !isOverEdit(lastX, lastY)) scrollRaf = requestAnimationFrame(autoScrollTick);
+            if (moveEvent.cancelable) moveEvent.preventDefault();
+            return;
+          }
+          if (editMode) {
+            updateGhost(lastX, lastY);
+            if (scrollEl && !scrollRaf && !isOverEdit(lastX, lastY)) scrollRaf = requestAnimationFrame(autoScrollTick);
+            if (moveEvent.cancelable) moveEvent.preventDefault();
+            return;
+          }
           moved = true;
-          const left = Math.min(startX, moveEvent.clientX);
-          const top = Math.min(startY, moveEvent.clientY);
+          const left = Math.min(startX, lastX);
+          const top = Math.min(startY, lastY);
           const width = Math.abs(dx);
           const height = Math.abs(dy);
           setHistoryMarquee({ left, top, width, height });
@@ -1586,11 +1643,22 @@ window.__ModuleLoader__.load({
           setHistorySelected(hits);
           if (moveEvent.cancelable) moveEvent.preventDefault();
         };
-        const finish = () => {
+        const finish = (finishEvent) => {
           window.removeEventListener('pointermove', onMove);
           window.removeEventListener('pointerup', finish);
           window.removeEventListener('pointercancel', finish);
+          stopAutoScroll();
           setHistoryMarquee(null);
+          setHistoryEditDrag(null);
+          setEditDragOver(false);
+          if (editMode && finishEvent && finishEvent.type === 'pointerup' && record && image
+            && isOverEdit(finishEvent.clientX, finishEvent.clientY) && canDrop()) {
+            setEditSource({ kind: 'history', id: record.id, url: image.url, filename: image.filename || 'history.png' });
+            setEditJob(null);
+            setEditError(null);
+            setNotice(null);
+            setHistoryViewer(null);
+          }
           if (moved) {
             suppressHistoryClickRef.current = true;
             setTimeout(() => { suppressHistoryClickRef.current = false; }, 140);
@@ -2544,20 +2612,6 @@ window.__ModuleLoader__.load({
                             'aria-label': t('saveImage'),
                             onClick: (event) => event.stopPropagation(),
                           }, '⬇'),
-                          h('button', {
-                            type: 'button',
-                            className: 'lp-historyDrag',
-                            draggable: true,
-                            title: t('dragToEditHint'),
-                            'aria-label': t('dragToEditHint'),
-                            onClick: (event) => event.stopPropagation(),
-                            onDragStart: (event) => startEditDrag(event, {
-                              kind: 'history',
-                              id: record.id,
-                              url: image.url,
-                              filename: image.filename || 'history.png',
-                            }),
-                          }, '✋'),
                           selected ? h('span', { className: 'lp-historyCheck', 'aria-hidden': 'true' }, '✓') : null,
                         );
                       }),
@@ -2860,6 +2914,13 @@ window.__ModuleLoader__.load({
               className: 'lp-historyMarquee',
               style: { left: historyMarquee.left, top: historyMarquee.top, width: historyMarquee.width, height: historyMarquee.height },
             })
+            : null,
+          historyEditDrag
+            ? h('div', {
+              className: 'lp-editDragGhost',
+              style: { left: historyEditDrag.x, top: historyEditDrag.y },
+              'aria-hidden': 'true',
+            }, h('img', { src: historyEditDrag.url, alt: '' }))
             : null,
           batchDeleteRecords.length > 0
             ? h('div', {
