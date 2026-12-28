@@ -16,8 +16,8 @@ os.environ.setdefault("YOLO_VERBOSE", "False")
 os.environ.setdefault("ULTRALYTICS_OFFLINE", "True")
 from ultralytics import YOLO
 
-FACE_MODEL = r"E:\AI\ComfyUI\models\ultralytics\bbox\face_yolov8m.pt"
-HAND_MODEL = r"E:\AI\ComfyUI\models\ultralytics\bbox\hand_yolov8s.pt"
+FACE_MODEL = ""
+HAND_MODEL = ""
 SCALE = 4
 
 def has(pattern, text):
@@ -68,7 +68,12 @@ def main():
     ap.add_argument("--image", required=True)
     ap.add_argument("--instruction", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--comfy-dir", default=os.environ.get("LU_COMFY_DIR", ""))
     args = ap.parse_args()
+    global FACE_MODEL, HAND_MODEL
+    bbox_dir = os.path.join(args.comfy_dir, "models", "ultralytics", "bbox") if args.comfy_dir else ""
+    FACE_MODEL = os.path.join(bbox_dir, "face_yolov8m.pt")
+    HAND_MODEL = os.path.join(bbox_dir, "hand_yolov8s.pt")
     kind, regions = classify(args.instruction)
     src = Image.open(args.image).convert("RGB")
     w, h = src.size

@@ -1,9 +1,10 @@
 import path from 'node:path'
-import { API_BASE, DEFAULT_LOCATIONS, LoraStore } from './lib/store.js'
+import { API_BASE, LoraStore } from './lib/store.js'
+import { getConfig } from './lib/config.js'
 import { createLoraApiHandler } from './lib/http.js'
-import { ComfyGenerator, DEFAULT_GENERATION } from './lib/generate.js'
+import { ComfyGenerator } from './lib/generate.js'
 import { HistoryStore } from './lib/history.js'
-import { DEFAULT_TAGS_FILE, TagStore } from './lib/tags.js'
+import { TagStore } from './lib/tags.js'
 import { openLocalFolder } from './lib/folders.js'
 import { PromptOptimizer } from './lib/optimize.js'
 import { MobileServer } from './lib/mobile.js'
@@ -12,17 +13,19 @@ import { MobileServer } from './lib/mobile.js'
 export const inject = ['webServer', 'llm', 'agentDefaultModel']
 
 export function apply(ctx) {
+  const config = getConfig()
+  if (config.configError) console.warn('[lora-picker] config warning:', config.configError)
   const store = new LoraStore({
-    loraDir: path.resolve(DEFAULT_LOCATIONS.loraDir),
-    dataDir: path.resolve(DEFAULT_LOCATIONS.dataDir),
-    activeFile: path.resolve(DEFAULT_LOCATIONS.activeFile),
+    loraDir: config.loraDir,
+    dataDir: config.dataDir,
+    activeFile: config.activeFile,
     apiBase: API_BASE,
   })
-  const tagStore = new TagStore({ tagsFile: path.resolve(DEFAULT_TAGS_FILE) })
+  const tagStore = new TagStore({ tagsFile: config.tagsFile })
   const historyStore = new HistoryStore({
-    indexFile: path.join(path.resolve(DEFAULT_LOCATIONS.dataDir), 'history.json'),
-    historyDir: path.join(path.resolve(DEFAULT_LOCATIONS.dataDir), 'history'),
-    outputDir: path.resolve(DEFAULT_GENERATION.outputDir),
+    indexFile: path.join(config.dataDir, 'history.json'),
+    historyDir: path.join(config.dataDir, 'history'),
+    outputDir: config.comfyOutputDir,
     apiBase: API_BASE,
   })
   const optimizer = new PromptOptimizer({
@@ -30,35 +33,43 @@ export function apply(ctx) {
     getSelection: () => ctx.agentDefaultModel.currentSelection(),
   })
   const generator = new ComfyGenerator({
-    baseUrl: DEFAULT_GENERATION.comfyUrl,
+    baseUrl: config.comfyUrl,
     loraStore: store,
     historyStore,
-    outputDir: path.resolve(DEFAULT_GENERATION.outputDir),
-    tempDir: path.resolve(DEFAULT_GENERATION.tempDir),
-    lastResultFile: path.resolve(DEFAULT_GENERATION.lastResultFile),
+    outputDir: config.comfyOutputDir,
+    tempDir: config.comfyTempDir,
+    lastResultFile: config.lastResultFile,
     optimizer,
+    autoStartComfy: config.autoStartComfy,
+    comfyDir: config.comfyDir,
+    comfyPython: config.comfyPython,
+    comfyLogFile: path.join(config.comfyDir, 'comfyui_auto.log'),
+    settings: { model: config.model, clip: config.clip, vae: config.vae, width: config.width, height: config.height },
   })
-  const mobileServer = new MobileServer({
-    store,
-    generator,
-    historyStore,
-    tagStore,
-    editDir: path.join(path.resolve(DEFAULT_LOCATIONS.dataDir), 'edit_inputs'),
-    host: '0.0.0.0',
-    port: 8787,
-  })
-  mobileServer.start().catch((error) => {
-    console.error('[lora-picker] mobile companion failed to start:', error?.message || error)
-  })
-  ctx.effect(() => () => { mobileServer.stop().catch(() => {}) }, 'lora-picker: mobile companion server')
+  let mobileServer = null
+  if (config.mobileEnabled) {
+    mobileServer = new MobileServer({
+      store,
+      generator,
+      historyStore,
+      tagStore,
+      editDir: path.join(config.dataDir, 'edit_inputs'),
+      host: config.mobileHost,
+      port: config.mobilePort,
+    })
+    mobileServer.start().catch((error) => {
+      console.error('[lora-picker] mobile companion failed to start:', error?.message || error)
+    })
+    ctx.effect(() => () => { mobileServer.stop().catch(() => {}) }, 'lora-picker: mobile companion server')
+  }
   const handler = createLoraApiHandler(store, {
     apiBase: API_BASE,
     tagStore,
     generator,
     historyStore,
     folderOpener: openLocalFolder,
-    editDir: path.join(path.resolve(DEFAULT_LOCATIONS.dataDir), 'edit_inputs'),
-    mobileInfo: () => mobileServer.info(),
+    editDir: path.join(config.dataDir, 'edit_inputs'),
+    mobileInfo: () => (mobileServer ? mobileServer.info() : { running: false, host: '', port: 0, urls: [], token: '', error: 'disabled in config' }),
   })
   ctx.effect(
     () => ctx.webServer.register({
@@ -71,8 +82,4 @@ export function apply(ctx) {
   )
 }
 
-// hot-reload trigger: edit identity LoRA patch 2026-12-27T19:26
-
-// hot-reload trigger: edit color guard 2026-12-27T19:29
-
-// hot-reload trigger: one-click auto mask 2026-12-27T21:34
+// hot-reload trigger: portable config 2026-12-28

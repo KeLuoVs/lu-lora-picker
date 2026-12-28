@@ -1,113 +1,146 @@
 # 鹿Lu · LoRA / Anima 生图面板
 
-一个跑在 **DeepSeek Harness（DSH）** 左侧栏里的本地动漫生图插件：LoRA 管理、双语标签、自然语言提示词优化、ComfyUI（Anima）出图、一句话改图、历史记录，以及一个可以在手机上用的同局域网 Web 端。
+一个跑在 **DeepSeek Harness（DSH）** 左侧栏里的本地动漫生图插件：LoRA 管理、双语标签、自然语言提示词优化、ComfyUI（Anima）出图、一句话改图、历史记录，以及可以在手机上用的同网 Web 端。
 
-> 这是个人自用的本地工具源码整理版。仓库只包含插件源码与默认标签示例，**不包含模型、生成图片、历史记录、访问口令或任何个人数据**。
+> 仓库只包含插件源码、默认标签示例和安装脚本，**不包含任何 LoRA 模型、生成图片、历史记录、访问口令或个人路径**。插件会自动检测本机 ComfyUI/DSH 路径并生成 `lu_config.json`。
 
-## 功能
+## 🚀 让别人一键安装（把链接丢给他的 Agent）
 
-- **🎨 LoRA 面板**：扫描本地 `.safetensors`，按角色 / 画风 / 加速 / 其他分类，支持搜索、封面预览、选中/取消、权重滑杆（0–1.5）、删除 LoRA（确认后删文件并清理元数据）
-- **🏷 标签集**：内置 208 个中英双语标签（基础、姿势、外貌、表情、服装、场景、镜头、氛围画风、收尾），支持分组/搜索；点一下追加到需求框，再点一次只撤回该标签添加的词
-- **⚡ 一键生成**：当前角色 + 画风 + 加速 LoRA 自动组装工作流；提交 ComfyUI 前先由 DSH 当前模型优化提示词；支持男伴独立模板（`1girl + 1boy`）
-- **✏️ 一句话改图 / 修图**：Anima img2img；从历史点选/拖入、上传/拍照、生成结果设底图；支持改动幅度、自动局部蒙版、继续改这张。改图不挂角色 LoRA，也不会改动顶部角色槽位
-- **🖼 历史记录**：查看大图、单张保存、拖动多选、批量 ZIP 下载、批量永久删除（记录 + 历史副本 + 原图）；下载图片会剥离 PNG 提示词元数据
-- **📱 手机端**：独立手机 Web 页面（默认 `0.0.0.0:8787`），访问口令保护；支持选 LoRA、调权重、标签、生图、改图、保存与历史回传
-- **自动启动 ComfyUI**：点生成/改图时若 `127.0.0.1:8188` 未响应，自动后台启动 ComfyUI 并等待就绪，日志写入 `comfyui_auto.log`
+把仓库链接和下面这段话发给对方（或他的 DSH Agent）：
+
+```text
+帮我安装这个 DeepSeek Harness 插件：https://github.com/KeLuoVs/lu-lora-picker
+请先阅读仓库里的 AGENTS.md，然后按里面的步骤完成安装并确认结果。
+```
+
+对方 Agent 会按 [`AGENTS.md`](AGENTS.md) 自动：克隆仓库 → 运行 `node scripts/install.mjs` → 定位 ComfyUI/Python/模型 → 写配置 → 注册到 DSH → 提示重启 DSH。
+
+**手动安装（三行）：**
+
+```powershell
+git clone https://github.com/KeLuoVs/lu-lora-picker.git
+cd lu-lora-picker
+node scripts/install.mjs
+```
+
+安装完成后 **重启 DeepSeek Harness**，左侧栏出现「鹿Lu」即可使用。支持参数：
+
+```text
+node scripts/install.mjs [--comfy-dir "D:/你的路径/ComfyUI"] [--python PATH]
+     [--lora-dir PATH] [--data-dir PATH] [--dsh-home PATH] [--profile desktop]
+     [--target PATH] [--port 8787] [--no-mobile] [--no-autostart] [--no-register]
+     [--model FILE] [--clip FILE] [--vae FILE] [--width 832 --height 1216]
+```
+
+### 安装脚本做了什么
+
+1. 把插件复制到 `~/.dsh/plugins/dsh-lu-lora-picker`（或 `--target`）
+2. 自动找 ComfyUI 根目录（`main.py`）、`.venv` 里的 Python、`models/diffusion_models` / `text_encoders` / `vae` 里可用的 Anima 模型文件名
+3. 在插件目录写入 `lu_config.json`；把 `data/tags.json` 复制到数据目录（默认 `~/.dsh/LoraPicker_data/`）
+4. 把 `dsh-lu-lora-picker` 注册进 DSH 的 `desktop` profile：写入 `package.json` 依赖与 `dsh.profile.bundles`，并创建 `node_modules/dsh-lu-lora-picker` 目录联接（首次会备份原 manifest 为 `package.json.lu-backup`）
+5. 非 desktop profile 使用官方 `dsh plugin --profile <name> add link:<目录>` 安装
+
+找不到 ComfyUI 时脚本会返回退出码 `2`，把 `--comfy-dir` 指到含 `main.py` 的目录再跑一次即可。
 
 ## 运行要求
 
-- Windows（路径与进程管理面向 Windows；其他系统需自行改路径）
-- **DeepSeek Harness** 桌面版，插件环境包含 `webServer`、`llm`、`agentDefaultModel` 服务
-- **Node.js 22+**（仅用于构建检查与测试）
-- **ComfyUI**（本机运行），以及 Anima 生态相关模型：
+- Windows 10/11（自动启动 ComfyUI、路径检测与进程查找按 Windows 编写；其他系统需自行改路径/启动命令）
+- **DeepSeek Harness** 桌面版（需要 `webServer`、`llm`、`agentDefaultModel` 服务；建议较新的 DSH 版本）
+- **Node.js 22+**（仅安装/构建/测试用，插件运行时用 DSH 自带 Node）
+- **ComfyUI**，建议 venv 位于 `<ComfyUI>/.venv`；以及 Anima 模型（安装脚本会按下面文件名自动探测）：
   - `models/diffusion_models/anima-base-v1.0.safetensors`
   - `models/text_encoders/qwen_3_06b_base.safetensors`
   - `models/vae/qwen_image_vae.safetensors`
-  - 可选：Anima Turbo / 角色 / 画风 LoRA
-- Python Pillow / NumPy 等（`lib/auto_edit_mask.py` 自动蒙版脚本使用 ComfyUI 的 `.venv` 运行）
+- 可选：Anima Turbo LoRA（加速）、角色/画风 LoRA；自动局部蒙版需要 Pillow + ultralytics 以及 `models/ultralytics/bbox/face_yolov8m.pt`、`hand_yolov8s.pt`（缺失时改图自动回退整图模式）
+- 生成/改图前 DSH 必须选中一个可用模型（用于强制优化提示词）
 
-## 默认路径
+## 功能
 
-当前源码的默认路径如下（按实际环境修改对应常量/调用处）：
+- **🎨 LoRA 面板**：扫描 `loraDir` 下 `.safetensors`，按角色 / 画风 / 加速 / 其他分类，支持搜索、封面预览、选中/取消、权重滑杆（0–1.5）、删除 LoRA（确认后删模型文件并清理 `lora_info.json`）
+- **🏷 标签集**：208 个中英双语标签（基础/姿势/外貌/表情/服装/场景/镜头/氛围画风/收尾），支持分组/搜索；点一下追加到需求框，再点一次只撤回该标签加的词
+- **⚡ 一键生成**：当前角色 + 画风 + 加速 LoRA 组装 ComfyUI 工作流；提交前由 DSH 当前模型优化提示词（失败不会提交）；支持男伴独立模板（`1girl + 1boy` 自动分离主体）
+- **✏️ 一句话改图 / 修图**：Anima img2img，可从历史/拖入/上传/拍照设底图，自动局部蒙版 + 提示词优化；**改图不挂角色 LoRA，也不修改顶部角色槽位**，只沿用画风 + 加速
+- **🖼 历史记录**：大图查看、单张保存、拖动多选、批量 ZIP 下载、批量永久删除（记录 + 历史副本 + 原图）；导出的 PNG 会剥离提示词元数据
+- **📱 手机端**：`http://<电脑局域网IP>:8787/`，口令保护（`LoraPicker_data/mobile_token.txt`）；支持选 LoRA/调权重、标签集、生图、改图、查看/保存历史
+- **自动启动 ComfyUI**：点生成/改图时如果 `127.0.0.1:8188` 没响应，后台自动启动并等待就绪（日志 `<ComfyUI>/comfyui_auto.log`）
 
-| 用途 | 默认值 |
-|---|---|
-| ComfyUI API | `http://127.0.0.1:8188` |
-| ComfyUI 目录 | `E:/AI/ComfyUI` |
-| ComfyUI Python | `E:/AI/ComfyUI/.venv/Scripts/python.exe` |
-| LoRA 目录 | `E:/AI/ComfyUI/models/loras` |
-| ComfyUI 输出 / 临时目录 | `E:/AI/ComfyUI/output` / `E:/AI/ComfyUI/temp` |
-| 插件数据目录 | `E:/dsh/ark/LoraPicker_data` |
-| 当前 LoRA 选择 | `E:/dsh/ark/lora_active.json` |
-| 历史索引 / 副本 | `LoraPicker_data/history.json` / `LoraPicker_data/history/` |
-| 标签集 | `LoraPicker_data/tags.json` |
-| LoRA 元数据 / 封面 | `LoraPicker_data/lora_info.json` / `LoraPicker_data/assets/` |
-| 上次生成结果 | `E:/dsh/ark/last_generation.json` |
-| 手机端口 / 口令 | `0.0.0.0:8787` / `LoraPicker_data/mobile_token.txt` |
-| ComfyUI 自动启动日志 | `E:/AI/ComfyUI/comfyui_auto.log` |
+## 配置（`lu_config.json`）
 
-默认路径主要位于：
+安装器会生成在插件目录；也可以直接编辑该文件后重启 DSH。**环境变量覆盖配置**：
 
-- `lib/store.js`：`DEFAULT_LOCATIONS`
-- `lib/generate.js`：`DEFAULT_GENERATION`
-- `lib/comfy-launcher.js`：`COMFY_DIR` / `COMFY_PYTHON` / `COMFY_LOG_FILE`
-- `lib/tags.js`、`lib/folders.js`、`lib/mobile.js`、`lib/history.js`、`lib/optimize.js`
-- `client.js`：提示文案中的路径（仅展示用）
-- `index.js`：组装各 store / generator / mobile server
+| 配置键 | 环境变量 | 说明 |
+|---|---|---|
+| `comfyDir` | `LU_COMFY_DIR` / `COMFYUI_DIR` | ComfyUI 根目录（含 `main.py`） |
+| `comfyUrl` | `LU_COMFY_URL` / `COMFYUI_URL` | 默认 `http://127.0.0.1:8188`，仅允许本机回环地址 |
+| `comfyPython` | `LU_COMFY_PYTHON` | ComfyUI 的 Python（默认 `<comfyDir>/.venv/Scripts/python.exe`） |
+| `comfyOutputDir` / `comfyTempDir` | `LU_COMFY_OUTPUT_DIR` / `LU_COMFY_TEMP_DIR` | 默认 `<comfyDir>/output`、`<comfyDir>/temp` |
+| `loraDir` | `LU_LORA_DIR` | 默认 `<comfyDir>/models/loras` |
+| `dataDir` | `LU_DATA_DIR` | 历史、`lora_info.json`、封面、口令、配置数据；默认 `~/.dsh/LoraPicker_data` |
+| `activeFile` / `lastResultFile` | `LU_ACTIVE_FILE` / `LU_LAST_RESULT_FILE` | 当前 LoRA 选择 / 上次生成结果；默认在 `dataDir` 下 |
+| `tagsFile` | — | 默认 `dataDir/tags.json`，不存在时回退插件自带 `data/tags.json` |
+| `model` / `clip` / `vae` | `LU_MODEL` / `LU_CLIP` / `LU_VAE` | Anima 模型文件名（默认自动探测） |
+| `width` / `height` | `LU_WIDTH` / `LU_HEIGHT` | 默认 `832 × 1216` |
+| `mobileEnabled` / `mobileHost` / `mobilePort` | `LU_MOBILE_HOST` / `LU_MOBILE_PORT` | 默认开启、`0.0.0.0`、`8787` |
+| `autoStartComfy` | `LU_AUTOSTART_COMFY` | 默认 `true`；设 `false` 关闭自动启动 |
 
-## 安装 / 加载
+`lu_config.json` 与 `data/` 运行数据已在 `.gitignore` 中，不会被提交。
 
-1. 在 DSH 中把这套文件作为一个本地插件加载（开发模式/本地插件目录）。`package.json` 与 `cordis.patch.yml` 里的包名是当前 DSH profile 的本地包名，如在另一台 DSH 上安装，需要让两者保持成对一致，并在 DSH 里启用。
-2. 准备数据目录 `E:/dsh/ark/LoraPicker_data/`（或改代码里的路径）：
-   ```powershell
-   mkdir E:/dsh/ark/LoraPicker_data
-   Copy-Item data/tags.json E:/dsh/ark/LoraPicker_data/tags.json
-   ```
-   `lora_info.json` 可按 `LoraPicker_data/lora_info.json` 的格式自行维护（至少需要 `title`、`category`、`weight` 等字段；没有元数据的 LoRA 会显示为未分类）。
-3. 启动 ComfyUI（也可以不手动启动：插件会在第一次生成/改图时自动拉起），确保 DSH 中选中了可用模型（提示词优化和手机端生成都会用到）。
-4. 重启/重载 DSH 插件，左侧栏出现 **鹿Lu**。
+**LoRA 元数据**：`<dataDir>/lora_info.json` 记录每个 LoRA 的中文名、分类、推荐权重、触发词、封面、说明。没有条目的 `.safetensors` 仍会列出但显示未分类；可自行按已有格式补充，或直接使用面板的 LoRA 扫描/选择/删除功能。
+
+## 手机端
+
+- 手机与电脑在同一局域网（同一路由器的 Wi‑Fi / 网线均可）
+- 打开鹿Lu面板底部 **📱 手机端** 卡片查看访问地址与口令；手机浏览器输入口令后可使用
+- 手机端走局域网明文 HTTP，只适合可信网络；不要把 8787 暴露到公网；口令泄露时删除 `mobile_token.txt` 并重载插件轮换
+- 想彻底关闭手机端：`lu_config.json` 设 `"mobileEnabled": false`（或启动加 `--no-mobile`）
+
+## 强制提示词优化
+
+每次生成/改图都会先调用 DSH 当前选中的模型（`ctx.llm` + `ctx.agentDefaultModel`）优化提示词，再提交 ComfyUI；优化器不可用、报错、超时或返回空内容时直接报错，**不会退回原始提示词提交**。若当前模型是云端服务，文本会按 DSH 正常模型请求发送给对应提供方。结果卡片/历史可展开「优化后提示词」。
+
+## 安全说明
+
+- DSH 路由 `/api/lora-picker-e96f84ac` 位于 DSH 登录态之后（`auth: 'required'`）
+- 手机端只暴露 `state / loras / cover / select / weight / tags / edit/upload / edit-input / edit / generate / job / image / history-image`，全部要求访问口令（`X-Lu-Token` 或 `token` 参数）；不含删除 LoRA/历史、打开文件夹等桌面能力
+- 下载/保存的图片会移除 PNG 中的 `tEXt/zTXt/iTXt/tIME/eXIf` 元数据；ComfyUI 原始输出文件仍带元数据
+- 自动启动 ComfyUI 只运行固定路径 `<comfyPython>` + 固定参数，不经 shell；插件不发起任何外部网络请求（只有你配置的本机 ComfyUI 与 DSH 模型请求）
+- 本仓库的标签示例含成人向标签，请按你所在地区/平台规则使用与分发
 
 ## 开发与测试
 
 ```powershell
-npm test          # node --test test/*.test.mjs
-npm run build     # node scripts/build.mjs
+npm test          # node --test test/*.test.mjs，当前 52 项通过
+npm run build     # node scripts/build.mjs，当前 90 项检查通过
+node scripts/install.mjs   # 或安装到本机 DSH
 ```
 
-当前本地基线：**51 项测试通过**，构建检查 **81 项通过**。
-
-## 目录结构
+目录结构：
 
 ```text
-index.js                  DSH 宿主入口：加载各 store、生成器、手机端服务
-client.js                 DSH 客户端面板（React createElement，无外部依赖）
-cordis.patch.yml          DSH 插件注入声明
+index.js                    DSH 宿主入口（读取配置、创建各 store / 生成器 / 手机服务）
+client.js                   DSH 左侧栏面板（React createElement，无第三方依赖）
+cordis.patch.yml            DSH bundle patch（id: dsh-lu-lora-picker:lora-picker）
 lib/
-  store.js                LoRA 扫描、选择、权重、删除
-  tags.js                 标签集读取
-  generate.js             Anima txt2img / img2img 工作流与任务
-  optimize.js             通过 DSH 当前模型优化生成/改图提示词
-  history.js              历史索引、图片副本、PNG 元数据剥离
-  zip.js                  store-only ZIP 打包
-  mobile.js               手机端网页 + 口令鉴权 API
-  comfy-launcher.js       ComfyUI 未启动时自动拉起
+  config.js                 可移植配置：lu_config.json + 环境变量 + 自动探测
+  store.js                  LoRA 扫描、选择、权重、删除
+  tags.js                   标签集读取
+  generate.js               Anima txt2img / img2img 工作流与任务
+  optimize.js               DSH 当前模型提示词优化（生成/改图强制经过）
+  history.js / zip.js       历史索引、副本、原图清理、PNG 元数据剥离、ZIP
+  mobile.js                 手机端网页 + 口令 API
+  comfy-launcher.js         ComfyUI 自动启动与就绪探测
   auto_mask.js / auto_edit_mask.py  改图自动局部蒙版
-  folders.js / http.js / ...        路由与本地文件夹打开
-data/tags.json            208 个默认双语标签示例
-scripts/build.mjs         构建检查
-test/                     自动化测试
+  folders.js / http.js      本地路由、打开图片文件夹
+data/tags.json              208 个默认双语标签示例
+scripts/install.mjs         一键安装脚本（别人 Agent 使用的入口）
+scripts/build.mjs           构建检查
+test/                       自动化测试
+AGENTS.md                   给安装方 Agent 的逐步安装手册
 ```
-
-## 安全说明
-
-- DSH 接口挂在 `/api/lora-picker-...` 下，由 DSH 的登录态保护；手机端独立服务除登录页外全部要求 `X-Lu-Token` / `token` 访问口令（随机生成，保存在 `mobile_token.txt`）。
-- 手机端只适合**可信局域网**（明文 HTTP），不要把 8787 映射到公网；口令泄露后删除 `mobile_token.txt` 并重载插件即可轮换。
-- 生成的下载图片会移除 PNG 中的 `tEXt/zTXt/iTXt/tIME/eXIf` 元数据；ComfyUI 原始输出文件仍在本机保留元数据。
-- 提示词优化会通过 DSH 当前选中的模型 provider/model 发送一次请求（若为云端模型，文本会按 DSH 正常模型请求发送给对应提供方）。
-- 本地 `LoraPicker_data/`、历史、访问口令、模型与图片均为本机明文文件，不应提交进 Git。
 
 ## 已知限制
 
-- 手机端面向触屏：选 LoRA/权重/标签、查看与点选历史、上传拍照、生图、改图与下载；删除历史和删除 LoRA 仍在桌面端完成。
-- 本项目的“一句话改图”基于 Anima img2img + 自动蒙版 + 提示词优化，不是独立指令编辑大模型；复杂多人换装可能需要多试几次或继续改图。
-- LoRA/ComfyUI 路径、默认模型名与 DSH 本地包名与本机部署强绑定，迁移到其他机器需要先改这些配置。
+- 改图基于 Anima img2img + 自动蒙版 + 提示词优化，不是独立指令编辑大模型；复杂多人换装可能需要多试几次或继续改图
+- LoRA 触发词/画风效果取决于模型本身与 `lora_info.json` 质量；仓库不附带模型文件
+- 自动启动 ComfyUI 首次冷启动需加载模型，第一张可能明显偏慢
+- 面向 Windows + DSH 桌面版；其他平台需要自行适配路径与进程管理

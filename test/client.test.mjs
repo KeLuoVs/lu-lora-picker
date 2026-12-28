@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 
 const CODE = readFileSync(new URL('../client.js', import.meta.url), 'utf8')
-const PACKAGE = '@dsh-local/view-e96f84ac-e4e5-42c1-ac39-211a7cf0cb21'
+const PACKAGE = 'dsh-lu-lora-picker'
 const PANEL = `${PACKAGE}:lora-picker`
 
 function loadPlugin() {

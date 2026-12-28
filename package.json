@@ -1,8 +1,8 @@
 {
-  "name": "@dsh-local/view-e96f84ac-e4e5-42c1-ac39-211a7cf0cb21",
-  "version": "1.0.0",
+  "name": "dsh-lu-lora-picker",
+  "version": "1.1.0",
   "private": true,
-  "description": "鹿Lu — persistent left-sidebar LoRA, bilingual tag set, one-click Anima generation and history panel.",
+  "description": "鹿Lu — DeepSeek Harness 本地 LoRA / Anima 生图、标签、一句话改图与手机端面板（可移植源码）",
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -14,10 +14,14 @@
     "index.js",
     "client.js",
     "lib",
+    "data",
+    "locale",
+    "scripts",
     "cordis.patch.yml",
-    "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "AGENTS.md",
+    "LICENSE"
   ],
   "dsh": {
     "bundle": {
@@ -35,6 +39,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "install-plugin": "node scripts/install.mjs"
   }
 }
