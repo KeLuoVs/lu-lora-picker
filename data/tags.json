@@ -1,0 +1,1293 @@
+{
+ "version": 1,
+ "groups": [
+  "基础",
+  "姿势",
+  "外貌",
+  "表情",
+  "服装",
+  "场景",
+  "镜头",
+  "氛围画风",
+  "收尾"
+ ],
+ "tags": [
+  {
+   "id": "1girl-solo",
+   "group": "基础",
+   "zh": "单人女性",
+   "prompt": "1girl, solo"
+  },
+  {
+   "id": "1boy-solo",
+   "group": "基础",
+   "zh": "单人男性",
+   "prompt": "1boy, solo"
+  },
+  {
+   "id": "1girl-1boy-hetero",
+   "group": "基础",
+   "zh": "一男一女",
+   "prompt": "1girl, 1boy, hetero"
+  },
+  {
+   "id": "2girls-yuri",
+   "group": "基础",
+   "zh": "两女",
+   "prompt": "2girls, yuri"
+  },
+  {
+   "id": "2boys-yaoi",
+   "group": "基础",
+   "zh": "两男",
+   "prompt": "2boys, yaoi"
+  },
+  {
+   "id": "multiple-girls",
+   "group": "基础",
+   "zh": "多女",
+   "prompt": "multiple girls"
+  },
+  {
+   "id": "multiple-boys",
+   "group": "基础",
+   "zh": "多男",
+   "prompt": "multiple boys"
+  },
+  {
+   "id": "1girl-multiple-boys-group-sex",
+   "group": "基础",
+   "zh": "男女多人",
+   "prompt": "1girl, multiple boys, group sex"
+  },
+  {
+   "id": "couple",
+   "group": "基础",
+   "zh": "情侣",
+   "prompt": "couple"
+  },
+  {
+   "id": "yuri",
+   "group": "基础",
+   "zh": "百合",
+   "prompt": "yuri"
+  },
+  {
+   "id": "yaoi",
+   "group": "基础",
+   "zh": "耽美",
+   "prompt": "yaoi"
+  },
+  {
+   "id": "femdom",
+   "group": "基础",
+   "zh": "女性主导",
+   "prompt": "femdom"
+  },
+  {
+   "id": "standing",
+   "group": "姿势",
+   "zh": "站立",
+   "prompt": "standing"
+  },
+  {
+   "id": "sitting",
+   "group": "姿势",
+   "zh": "坐姿",
+   "prompt": "sitting"
+  },
+  {
+   "id": "lying-on-bed-on-back",
+   "group": "姿势",
+   "zh": "躺在床上",
+   "prompt": "lying on bed, on back"
+  },
+  {
+   "id": "lying-on-stomach",
+   "group": "姿势",
+   "zh": "趴卧",
+   "prompt": "lying on stomach"
+  },
+  {
+   "id": "kneeling",
+   "group": "姿势",
+   "zh": "跪姿",
+   "prompt": "kneeling"
+  },
+  {
+   "id": "looking-back",
+   "group": "姿势",
+   "zh": "回眸",
+   "prompt": "looking back"
+  },
+  {
+   "id": "spread-legs",
+   "group": "姿势",
+   "zh": "张开双腿",
+   "prompt": "spread legs"
+  },
+  {
+   "id": "leg-up",
+   "group": "姿势",
+   "zh": "抬起一条腿",
+   "prompt": "leg up"
+  },
+  {
+   "id": "arms-behind-back",
+   "group": "姿势",
+   "zh": "双手背后",
+   "prompt": "arms behind back"
+  },
+  {
+   "id": "bound-wrists-arms-behind-back",
+   "group": "姿势",
+   "zh": "双手被绑",
+   "prompt": "bound wrists, arms behind back"
+  },
+  {
+   "id": "arms-crossed",
+   "group": "姿势",
+   "zh": "抱胸",
+   "prompt": "arms crossed"
+  },
+  {
+   "id": "stretching-arms-up",
+   "group": "姿势",
+   "zh": "伸懒腰",
+   "prompt": "stretching, arms up"
+  },
+  {
+   "id": "hug",
+   "group": "姿势",
+   "zh": "拥抱",
+   "prompt": "hug"
+  },
+  {
+   "id": "kiss",
+   "group": "姿势",
+   "zh": "接吻",
+   "prompt": "kiss"
+  },
+  {
+   "id": "1girl-1boy-hetero-missionary-vaginal-sex-penis-inside-pussy-",
+   "group": "姿势",
+   "zh": "正常位（传教士）",
+   "prompt": "1girl, 1boy, hetero, missionary, vaginal sex, penis inside pussy, lying on back, spread legs, male on top, from above",
+   "note": "面对面最基础体位；可加 eye contact、hugging、vanilla sex 增加亲密感。"
+  },
+  {
+   "id": "1girl-1boy-hetero-cowgirl-position-girl-on-top-straddling-va",
+   "group": "姿势",
+   "zh": "骑乘位（女上位）",
+   "prompt": "1girl, 1boy, hetero, cowgirl position, girl on top, straddling, vaginal sex, penis inside pussy, bouncing, hands on his chest",
+   "note": "女方在上；可加 looking down、dominant、arched back 强化主导感。"
+  },
+  {
+   "id": "1girl-1boy-hetero-reverse-cowgirl-girl-on-top-facing-away-lo",
+   "group": "姿势",
+   "zh": "反向骑乘（背对女上位）",
+   "prompt": "1girl, 1boy, hetero, reverse cowgirl, girl on top, facing away, looking back, straddling, vaginal sex, penis inside pussy, ass focus",
+   "note": "背对对方骑乘，回头视角很有冲击力。"
+  },
+  {
+   "id": "1girl-1boy-hetero-doggystyle-sex-from-behind-on-all-fours-ar",
+   "group": "姿势",
+   "zh": "后背位（狗爬式）",
+   "prompt": "1girl, 1boy, hetero, doggystyle, sex from behind, on all fours, arched back, looking back, vaginal sex, penis inside pussy",
+   "note": "经典后入；加 looking back、blush、drooling 更有表情。"
+  },
+  {
+   "id": "1girl-1boy-hetero-standing-sex-sex-from-behind-bent-over-han",
+   "group": "姿势",
+   "zh": "站立后入",
+   "prompt": "1girl, 1boy, hetero, standing sex, sex from behind, bent over, hands on wall, arched back, vaginal sex, side view",
+   "note": "站立后入；可加 against wall、on tiptoes 稳定姿势。"
+  },
+  {
+   "id": "1girl-1boy-hetero-standing-sex-sex-from-behind-against-wall-",
+   "group": "姿势",
+   "zh": "靠墙后入",
+   "prompt": "1girl, 1boy, hetero, standing sex, sex from behind, against wall, hands on wall, head turned back, glancing back, vaginal sex, close contact",
+   "note": "靠墙版本，适合走廊/浴室/卧室墙面场景。"
+  },
+  {
+   "id": "1girl-1boy-hetero-standing-sex-face-to-face-hugging-one-leg-",
+   "group": "姿势",
+   "zh": "面对面站立位",
+   "prompt": "1girl, 1boy, hetero, standing sex, face-to-face, hugging, one leg up, arms around neck, vaginal sex, eye contact",
+   "note": "抬一条腿的面对面站立，亲密感强；可加 kiss、lifted leg。"
+  },
+  {
+   "id": "1girl-1boy-hetero-standing-sex-carrying-partner-lifted-up-le",
+   "group": "姿势",
+   "zh": "抱起式（火车便当）",
+   "prompt": "1girl, 1boy, hetero, standing sex, carrying partner, lifted up, legs wrapped around waist, arms around neck, vaginal sex, deep penetration",
+   "note": "男方抱起女方；可加 muscles、sweat 强调体力感。"
+  },
+  {
+   "id": "1girl-1boy-hetero-upright-straddle-girl-on-top-sitting-on-la",
+   "group": "姿势",
+   "zh": "对面坐位（相拥坐姿）",
+   "prompt": "1girl, 1boy, hetero, upright straddle, girl on top, sitting on lap, face-to-face, hugging, vaginal sex, penis inside pussy",
+   "note": "坐在对方腿上相拥；适合沙发、床边、椅子场景。"
+  },
+  {
+   "id": "1girl-1boy-hetero-spooning-sex-from-behind-lying-on-side-one",
+   "group": "姿势",
+   "zh": "侧卧位（勺式）",
+   "prompt": "1girl, 1boy, hetero, spooning, sex from behind, lying on side, one leg raised, vaginal sex, side view, cuddling",
+   "note": "侧躺从背后进入，温柔又省力；可加 bed、blanket。"
+  },
+  {
+   "id": "1girl-1boy-hetero-sex-from-side-lying-on-side-one-leg-raised",
+   "group": "姿势",
+   "zh": "侧入抬腿",
+   "prompt": "1girl, 1boy, hetero, sex from side, lying on side, one leg raised, lifted leg, side view, vaginal sex, penis inside pussy",
+   "note": "侧躺抬腿侧入；构图干净，适合全身或半身。"
+  },
+  {
+   "id": "1girl-1boy-hetero-mating-press-missionary-legs-up-folded-leg",
+   "group": "姿势",
+   "zh": "压腿深入（种付位）",
+   "prompt": "1girl, 1boy, hetero, mating press, missionary, legs up, folded legs, pressing down, deep penetration, vaginal sex, dominant",
+   "note": "把腿压向胸口深入；可加 from above、sweat、ahegao。"
+  },
+  {
+   "id": "1girl-1boy-hetero-missionary-legs-on-shoulders-lifted-legs-d",
+   "group": "姿势",
+   "zh": "扛腿正常位",
+   "prompt": "1girl, 1boy, hetero, missionary, legs on shoulders, lifted legs, deep penetration, vaginal sex, penis inside pussy, from above",
+   "note": "扛起双腿的传教士；加 toes curling、moaning 增强反应。"
+  },
+  {
+   "id": "1girl-1boy-hetero-prone-bone-lying-on-stomach-sex-from-behin",
+   "group": "姿势",
+   "zh": "趴卧后入",
+   "prompt": "1girl, 1boy, hetero, prone bone, lying on stomach, sex from behind, ass up, face down, vaginal sex, deep penetration",
+   "note": "趴在床上从后方进入；可加 pillow、gripping sheets。"
+  },
+  {
+   "id": "1girl-1boy-hetero-sitting-on-desk-leaning-back-legs-spread-v",
+   "group": "姿势",
+   "zh": "桌边坐位",
+   "prompt": "1girl, 1boy, hetero, sitting on desk, leaning back, legs spread, vaginal sex, male standing between legs, penis inside pussy, office, from below",
+   "note": "坐在桌沿/吧台边；场景感强，适合教室、办公室、书房。"
+  },
+  {
+   "id": "1girl-1boy-hetero-sixty-nine-oral-sex-cunnilingus-fellatio-l",
+   "group": "姿势",
+   "zh": "69式",
+   "prompt": "1girl, 1boy, hetero, sixty-nine, oral sex, cunnilingus, fellatio, lying on bed, from side, mutual oral",
+   "note": "互相口交；侧躺构图最容易画清楚双人动作。"
+  },
+  {
+   "id": "1girl-1boy-hetero-fellatio-blowjob-oral-penis-in-mouth-kneel",
+   "group": "姿势",
+   "zh": "口交（女给男）",
+   "prompt": "1girl, 1boy, hetero, fellatio, blowjob, oral, penis in mouth, kneeling, looking up, hand on penis",
+   "note": "跪姿深喉或舔弄；加 saliva、tears、looking up 更生动。"
+  },
+  {
+   "id": "1girl-1boy-hetero-cunnilingus-oral-head-between-legs-spreadi",
+   "group": "姿势",
+   "zh": "口交（男给女）",
+   "prompt": "1girl, 1boy, hetero, cunnilingus, oral, head between legs, spreading legs, pussy, licking, eyes closed, blush",
+   "note": "男方埋头舔弄；加 thighs around head、moaning 更有反应。"
+  },
+  {
+   "id": "1girl-1boy-hetero-paizuri-breast-sex-penis-between-breasts-c",
+   "group": "姿势",
+   "zh": "乳交",
+   "prompt": "1girl, 1boy, hetero, paizuri, breast sex, penis between breasts, cleavage, squeezing breasts, looking at viewer, saliva",
+   "note": "用胸部夹住；适合大胸角色，可加 cum on breasts 收尾。"
+  },
+  {
+   "id": "1girl-1boy-hetero-footjob-soles-feet-toes-penis-between-feet",
+   "group": "姿势",
+   "zh": "足交",
+   "prompt": "1girl, 1boy, hetero, footjob, soles, feet, toes, penis between feet, from below, looking at viewer",
+   "note": "用脚掌/脚趾；加 soles、toes、pantyhose（如要保留丝袜）可调。"
+  },
+  {
+   "id": "1girl-1boy-hetero-handjob-stroking-penis-in-hand-from-side-c",
+   "group": "姿势",
+   "zh": "手交",
+   "prompt": "1girl, 1boy, hetero, handjob, stroking, penis in hand, from side, close-up, looking at viewer, blush",
+   "note": "用手撸动；近景特写很合适，可加 precum。"
+  },
+  {
+   "id": "1girl-1boy-hetero-intercrural-sex-thigh-sex-penis-between-th",
+   "group": "姿势",
+   "zh": "素股 / 腿交",
+   "prompt": "1girl, 1boy, hetero, intercrural sex, thigh sex, penis between thighs, from behind, hugging, clothes aside, thighhighs",
+   "note": "夹在大腿之间；可保留裙子/丝袜做半脱效果。"
+  },
+  {
+   "id": "1girl-1boy-hetero-facesitting-sitting-on-face-straddling-ove",
+   "group": "姿势",
+   "zh": "颜面骑乘",
+   "prompt": "1girl, 1boy, hetero, facesitting, sitting on face, straddling over head, cunnilingus, thighs around head, hands on thighs, looking down",
+   "note": "骑在对方脸上；加 looking down、blush、grinding 更到位。"
+  },
+  {
+   "id": "1girl-1boy-hetero-anal-sex-anal-from-behind-on-all-fours-arc",
+   "group": "姿势",
+   "zh": "肛交",
+   "prompt": "1girl, 1boy, hetero, anal sex, anal, from behind, on all fours, arched back, oiled skin, anal penetration",
+   "note": "后庭玩法；加 lots of lube、anal tail? 不要加 tail。可搭后入姿势。"
+  },
+  {
+   "id": "1girl-1boy-hetero-bondage-bound-arms-sex-from-behind-rope-kn",
+   "group": "姿势",
+   "zh": "拘束性爱",
+   "prompt": "1girl, 1boy, hetero, bondage, bound arms, sex from behind, rope, kneeling, arched back, vaginal sex, dominant",
+   "note": "捆绑拘束 + 性爱；可换成 bound wrists、blindfold、collar。"
+  },
+  {
+   "id": "1girl-1boy-hetero-standing-sex-sex-from-behind-mirror-reflec",
+   "group": "姿势",
+   "zh": "镜子前后入",
+   "prompt": "1girl, 1boy, hetero, standing sex, sex from behind, mirror, reflection, against glass, hands on glass, vaginal sex, side view",
+   "note": "对着镜子/玻璃，能同时看到正脸和背面。"
+  },
+  {
+   "id": "1girl-1boy-hetero-creampie-cum-in-pussy-cum-overflow-after-s",
+   "group": "姿势",
+   "zh": "内射（中出）",
+   "prompt": "1girl, 1boy, hetero, creampie, cum in pussy, cum overflow, after sex, lying on back, spread legs, exhausted, blush",
+   "note": "结束状态；可加 cum inside、licking lips、dazed。"
+  },
+  {
+   "id": "1girl-1boy-hetero-facial-cum-on-face-cum-in-hair-after-sex-k",
+   "group": "姿势",
+   "zh": "颜射",
+   "prompt": "1girl, 1boy, hetero, facial, cum on face, cum in hair, after sex, kneeling, tongue out, looking at viewer, blush",
+   "note": "射在脸上；加 cum on tongue、messy hair 更狼狈色气。"
+  },
+  {
+   "id": "1girl-1boy-hetero-after-sex-cum-in-pussy-cum-overflow-lying-",
+   "group": "姿势",
+   "zh": "事后余韵",
+   "prompt": "1girl, 1boy, hetero, after sex, cum in pussy, cum overflow, lying on bed, exhausted, messy hair, sweat, naked, hugging",
+   "note": "余韵放松；可加 bed sheet、soft lighting、intimate。"
+  },
+  {
+   "id": "long-hair",
+   "group": "外貌",
+   "zh": "长发",
+   "prompt": "long hair"
+  },
+  {
+   "id": "short-hair",
+   "group": "外貌",
+   "zh": "短发",
+   "prompt": "short hair"
+  },
+  {
+   "id": "black-hair",
+   "group": "外貌",
+   "zh": "黑发",
+   "prompt": "black hair"
+  },
+  {
+   "id": "white-hair",
+   "group": "外貌",
+   "zh": "白发",
+   "prompt": "white hair"
+  },
+  {
+   "id": "blonde-hair",
+   "group": "外貌",
+   "zh": "金发",
+   "prompt": "blonde hair"
+  },
+  {
+   "id": "silver-hair",
+   "group": "外貌",
+   "zh": "银发",
+   "prompt": "silver hair"
+  },
+  {
+   "id": "red-hair",
+   "group": "外貌",
+   "zh": "红发",
+   "prompt": "red hair"
+  },
+  {
+   "id": "red-eyes",
+   "group": "外貌",
+   "zh": "红瞳",
+   "prompt": "red eyes"
+  },
+  {
+   "id": "blue-eyes",
+   "group": "外貌",
+   "zh": "蓝瞳",
+   "prompt": "blue eyes"
+  },
+  {
+   "id": "green-eyes",
+   "group": "外貌",
+   "zh": "绿瞳",
+   "prompt": "green eyes"
+  },
+  {
+   "id": "purple-eyes",
+   "group": "外貌",
+   "zh": "紫瞳",
+   "prompt": "purple eyes"
+  },
+  {
+   "id": "yellow-eyes",
+   "group": "外貌",
+   "zh": "金瞳",
+   "prompt": "yellow eyes"
+  },
+  {
+   "id": "large-breasts",
+   "group": "外貌",
+   "zh": "巨乳",
+   "prompt": "large breasts"
+  },
+  {
+   "id": "small-breasts",
+   "group": "外貌",
+   "zh": "贫乳",
+   "prompt": "small breasts"
+  },
+  {
+   "id": "cat-ears",
+   "group": "外貌",
+   "zh": "猫耳",
+   "prompt": "cat ears"
+  },
+  {
+   "id": "animal-ears",
+   "group": "外貌",
+   "zh": "兽耳",
+   "prompt": "animal ears"
+  },
+  {
+   "id": "fox-ears",
+   "group": "外貌",
+   "zh": "狐耳",
+   "prompt": "fox ears"
+  },
+  {
+   "id": "pointy-ears",
+   "group": "外貌",
+   "zh": "精灵耳",
+   "prompt": "pointy ears"
+  },
+  {
+   "id": "glasses",
+   "group": "外貌",
+   "zh": "眼镜",
+   "prompt": "glasses"
+  },
+  {
+   "id": "mole-under-eye",
+   "group": "外貌",
+   "zh": "泪痣",
+   "prompt": "mole under eye"
+  },
+  {
+   "id": "ahoge",
+   "group": "外貌",
+   "zh": "呆毛",
+   "prompt": "ahoge"
+  },
+  {
+   "id": "twintails",
+   "group": "外貌",
+   "zh": "双马尾",
+   "prompt": "twintails"
+  },
+  {
+   "id": "ponytail",
+   "group": "外貌",
+   "zh": "马尾",
+   "prompt": "ponytail"
+  },
+  {
+   "id": "blunt-bangs",
+   "group": "外貌",
+   "zh": "齐刘海",
+   "prompt": "blunt bangs"
+  },
+  {
+   "id": "black-pantyhose",
+   "group": "外貌",
+   "zh": "黑丝",
+   "prompt": "black pantyhose"
+  },
+  {
+   "id": "white-pantyhose",
+   "group": "外貌",
+   "zh": "白丝",
+   "prompt": "white pantyhose"
+  },
+  {
+   "id": "thighhighs",
+   "group": "外貌",
+   "zh": "过膝袜",
+   "prompt": "thighhighs"
+  },
+  {
+   "id": "looking-at-viewer",
+   "group": "表情",
+   "zh": "看向镜头",
+   "prompt": "looking at viewer"
+  },
+  {
+   "id": "looking-back-2",
+   "group": "表情",
+   "zh": "回头看",
+   "prompt": "looking back"
+  },
+  {
+   "id": "smile",
+   "group": "表情",
+   "zh": "微笑",
+   "prompt": "smile"
+  },
+  {
+   "id": "grin",
+   "group": "表情",
+   "zh": "露齿笑",
+   "prompt": "grin"
+  },
+  {
+   "id": "blush",
+   "group": "表情",
+   "zh": "脸红",
+   "prompt": "blush"
+  },
+  {
+   "id": "embarrassed",
+   "group": "表情",
+   "zh": "害羞",
+   "prompt": "embarrassed"
+  },
+  {
+   "id": "closed-eyes",
+   "group": "表情",
+   "zh": "闭眼",
+   "prompt": "closed eyes"
+  },
+  {
+   "id": "half-closed-eyes",
+   "group": "表情",
+   "zh": "半睁眼",
+   "prompt": "half-closed eyes"
+  },
+  {
+   "id": "tongue-out",
+   "group": "表情",
+   "zh": "吐舌",
+   "prompt": "tongue out"
+  },
+  {
+   "id": "biting-lip",
+   "group": "表情",
+   "zh": "咬唇",
+   "prompt": "biting lip"
+  },
+  {
+   "id": "tears",
+   "group": "表情",
+   "zh": "流泪",
+   "prompt": "tears"
+  },
+  {
+   "id": "crying",
+   "group": "表情",
+   "zh": "哭泣",
+   "prompt": "crying"
+  },
+  {
+   "id": "expressionless",
+   "group": "表情",
+   "zh": "无表情",
+   "prompt": "expressionless"
+  },
+  {
+   "id": "angry",
+   "group": "表情",
+   "zh": "生气",
+   "prompt": "angry"
+  },
+  {
+   "id": "surprised",
+   "group": "表情",
+   "zh": "惊讶",
+   "prompt": "surprised"
+  },
+  {
+   "id": "dazed",
+   "group": "表情",
+   "zh": "沉迷",
+   "prompt": "dazed"
+  },
+  {
+   "id": "ahegao",
+   "group": "表情",
+   "zh": "高潮脸",
+   "prompt": "ahegao"
+  },
+  {
+   "id": "seductive-smile-half-closed-eyes",
+   "group": "表情",
+   "zh": "媚眼",
+   "prompt": "seductive smile, half-closed eyes"
+  },
+  {
+   "id": "teasing-smile",
+   "group": "表情",
+   "zh": "挑逗",
+   "prompt": "teasing smile"
+  },
+  {
+   "id": "sweat",
+   "group": "表情",
+   "zh": "流汗",
+   "prompt": "sweat"
+  },
+  {
+   "id": "sweatdrop",
+   "group": "表情",
+   "zh": "微汗",
+   "prompt": "sweatdrop"
+  },
+  {
+   "id": "saliva",
+   "group": "表情",
+   "zh": "唾液",
+   "prompt": "saliva"
+  },
+  {
+   "id": "panting-open-mouth",
+   "group": "表情",
+   "zh": "喘息",
+   "prompt": "panting, open mouth"
+  },
+  {
+   "id": "pout",
+   "group": "表情",
+   "zh": "嘟嘴",
+   "prompt": "pout"
+  },
+  {
+   "id": "smirk",
+   "group": "表情",
+   "zh": "坏笑",
+   "prompt": "smirk"
+  },
+  {
+   "id": "completely-nude-nude",
+   "group": "服装",
+   "zh": "全裸",
+   "prompt": "completely nude, nude"
+  },
+  {
+   "id": "partially-nude",
+   "group": "服装",
+   "zh": "半裸",
+   "prompt": "partially nude"
+  },
+  {
+   "id": "lingerie",
+   "group": "服装",
+   "zh": "内衣",
+   "prompt": "lingerie"
+  },
+  {
+   "id": "bra",
+   "group": "服装",
+   "zh": "胸罩",
+   "prompt": "bra"
+  },
+  {
+   "id": "panties",
+   "group": "服装",
+   "zh": "内裤",
+   "prompt": "panties"
+  },
+  {
+   "id": "bikini",
+   "group": "服装",
+   "zh": "比基尼",
+   "prompt": "bikini"
+  },
+  {
+   "id": "pantyhose",
+   "group": "服装",
+   "zh": "丝袜",
+   "prompt": "pantyhose"
+  },
+  {
+   "id": "thighhighs-2",
+   "group": "服装",
+   "zh": "过膝袜",
+   "prompt": "thighhighs"
+  },
+  {
+   "id": "barefoot",
+   "group": "服装",
+   "zh": "裸足",
+   "prompt": "barefoot"
+  },
+  {
+   "id": "maid-maid-headdress-apron",
+   "group": "服装",
+   "zh": "女仆装",
+   "prompt": "maid, maid headdress, apron"
+  },
+  {
+   "id": "school-uniform",
+   "group": "服装",
+   "zh": "校服",
+   "prompt": "school uniform"
+  },
+  {
+   "id": "serafuku",
+   "group": "服装",
+   "zh": "水手服",
+   "prompt": "serafuku"
+  },
+  {
+   "id": "kimono",
+   "group": "服装",
+   "zh": "和服",
+   "prompt": "kimono"
+  },
+  {
+   "id": "china-dress",
+   "group": "服装",
+   "zh": "旗袍",
+   "prompt": "china dress"
+  },
+  {
+   "id": "wedding-dress",
+   "group": "服装",
+   "zh": "婚纱",
+   "prompt": "wedding dress"
+  },
+  {
+   "id": "bunny-girl-bunny-ears-playboy-bunny",
+   "group": "服装",
+   "zh": "兔女郎",
+   "prompt": "bunny girl, bunny ears, playboy bunny"
+  },
+  {
+   "id": "pajamas",
+   "group": "服装",
+   "zh": "睡衣",
+   "prompt": "pajamas"
+  },
+  {
+   "id": "white-shirt",
+   "group": "服装",
+   "zh": "白衬衫",
+   "prompt": "white shirt"
+  },
+  {
+   "id": "dress",
+   "group": "服装",
+   "zh": "连衣裙",
+   "prompt": "dress"
+  },
+  {
+   "id": "pleated-skirt",
+   "group": "服装",
+   "zh": "百褶裙",
+   "prompt": "pleated skirt"
+  },
+  {
+   "id": "miniskirt",
+   "group": "服装",
+   "zh": "短裙",
+   "prompt": "miniskirt"
+  },
+  {
+   "id": "boots",
+   "group": "服装",
+   "zh": "长靴",
+   "prompt": "boots"
+  },
+  {
+   "id": "high-heels",
+   "group": "服装",
+   "zh": "高跟鞋",
+   "prompt": "high heels"
+  },
+  {
+   "id": "collar",
+   "group": "服装",
+   "zh": "项圈",
+   "prompt": "collar"
+  },
+  {
+   "id": "neck-bell",
+   "group": "服装",
+   "zh": "颈铃",
+   "prompt": "neck bell"
+  },
+  {
+   "id": "black-gloves",
+   "group": "服装",
+   "zh": "黑手套",
+   "prompt": "black gloves"
+  },
+  {
+   "id": "naked-apron",
+   "group": "服装",
+   "zh": "裸体围裙",
+   "prompt": "naked apron"
+  },
+  {
+   "id": "evening-gown",
+   "group": "服装",
+   "zh": "礼服",
+   "prompt": "evening gown"
+  },
+  {
+   "id": "sweater",
+   "group": "服装",
+   "zh": "毛衣",
+   "prompt": "sweater"
+  },
+  {
+   "id": "swimsuit",
+   "group": "服装",
+   "zh": "泳装",
+   "prompt": "swimsuit"
+  },
+  {
+   "id": "bedroom-bed",
+   "group": "场景",
+   "zh": "卧室",
+   "prompt": "bedroom, bed"
+  },
+  {
+   "id": "hotel-room",
+   "group": "场景",
+   "zh": "酒店房间",
+   "prompt": "hotel room"
+  },
+  {
+   "id": "bathroom-steam",
+   "group": "场景",
+   "zh": "浴室",
+   "prompt": "bathroom, steam"
+  },
+  {
+   "id": "onsen-steam",
+   "group": "场景",
+   "zh": "温泉",
+   "prompt": "onsen, steam"
+  },
+  {
+   "id": "poolside",
+   "group": "场景",
+   "zh": "泳池",
+   "prompt": "poolside"
+  },
+  {
+   "id": "beach-ocean",
+   "group": "场景",
+   "zh": "海滩",
+   "prompt": "beach, ocean"
+  },
+  {
+   "id": "forest",
+   "group": "场景",
+   "zh": "森林",
+   "prompt": "forest"
+  },
+  {
+   "id": "cherry-blossoms",
+   "group": "场景",
+   "zh": "樱花",
+   "prompt": "cherry blossoms"
+  },
+  {
+   "id": "classroom",
+   "group": "场景",
+   "zh": "教室",
+   "prompt": "classroom"
+  },
+  {
+   "id": "office",
+   "group": "场景",
+   "zh": "办公室",
+   "prompt": "office"
+  },
+  {
+   "id": "library",
+   "group": "场景",
+   "zh": "图书馆",
+   "prompt": "library"
+  },
+  {
+   "id": "night-city-city-lights",
+   "group": "场景",
+   "zh": "夜晚城市",
+   "prompt": "night, city, city lights"
+  },
+  {
+   "id": "neon-lights",
+   "group": "场景",
+   "zh": "霓虹灯",
+   "prompt": "neon lights"
+  },
+  {
+   "id": "rain-night-wet",
+   "group": "场景",
+   "zh": "雨夜",
+   "prompt": "rain, night, wet"
+  },
+  {
+   "id": "mirror-reflection",
+   "group": "场景",
+   "zh": "镜子前",
+   "prompt": "mirror, reflection"
+  },
+  {
+   "id": "couch-sitting",
+   "group": "场景",
+   "zh": "沙发上",
+   "prompt": "couch, sitting"
+  },
+  {
+   "id": "against-wall",
+   "group": "场景",
+   "zh": "靠墙",
+   "prompt": "against wall"
+  },
+  {
+   "id": "window-curtains-sunlight",
+   "group": "场景",
+   "zh": "窗边",
+   "prompt": "window, curtains, sunlight"
+  },
+  {
+   "id": "rooftop-night-sky",
+   "group": "场景",
+   "zh": "天台",
+   "prompt": "rooftop, night sky"
+  },
+  {
+   "id": "snow-winter",
+   "group": "场景",
+   "zh": "雪景",
+   "prompt": "snow, winter"
+  },
+  {
+   "id": "church",
+   "group": "场景",
+   "zh": "教堂",
+   "prompt": "church"
+  },
+  {
+   "id": "garden",
+   "group": "场景",
+   "zh": "花园",
+   "prompt": "garden"
+  },
+  {
+   "id": "full-body",
+   "group": "镜头",
+   "zh": "全身",
+   "prompt": "full body"
+  },
+  {
+   "id": "upper-body",
+   "group": "镜头",
+   "zh": "半身",
+   "prompt": "upper body"
+  },
+  {
+   "id": "close-up",
+   "group": "镜头",
+   "zh": "特写",
+   "prompt": "close-up"
+  },
+  {
+   "id": "portrait",
+   "group": "镜头",
+   "zh": "肖像",
+   "prompt": "portrait"
+  },
+  {
+   "id": "from-behind",
+   "group": "镜头",
+   "zh": "背影",
+   "prompt": "from behind"
+  },
+  {
+   "id": "from-above",
+   "group": "镜头",
+   "zh": "俯视",
+   "prompt": "from above"
+  },
+  {
+   "id": "from-below",
+   "group": "镜头",
+   "zh": "仰视",
+   "prompt": "from below"
+  },
+  {
+   "id": "front-view",
+   "group": "镜头",
+   "zh": "正面",
+   "prompt": "front view"
+  },
+  {
+   "id": "side-view",
+   "group": "镜头",
+   "zh": "侧面",
+   "prompt": "side view"
+  },
+  {
+   "id": "pov",
+   "group": "镜头",
+   "zh": "第一人称",
+   "prompt": "pov"
+  },
+  {
+   "id": "wide-shot",
+   "group": "镜头",
+   "zh": "广角",
+   "prompt": "wide shot"
+  },
+  {
+   "id": "depth-of-field-blurry-background",
+   "group": "镜头",
+   "zh": "景深",
+   "prompt": "depth of field, blurry background"
+  },
+  {
+   "id": "backlighting",
+   "group": "镜头",
+   "zh": "逆光",
+   "prompt": "backlighting"
+  },
+  {
+   "id": "sunbeam-light-rays",
+   "group": "镜头",
+   "zh": "丁达尔光",
+   "prompt": "sunbeam, light rays"
+  },
+  {
+   "id": "cinematic-lighting",
+   "group": "镜头",
+   "zh": "电影光效",
+   "prompt": "cinematic lighting"
+  },
+  {
+   "id": "soft-lighting",
+   "group": "镜头",
+   "zh": "柔和光线",
+   "prompt": "soft lighting"
+  },
+  {
+   "id": "warm-lighting",
+   "group": "镜头",
+   "zh": "暖光",
+   "prompt": "warm lighting"
+  },
+  {
+   "id": "cool-lighting",
+   "group": "镜头",
+   "zh": "冷光",
+   "prompt": "cool lighting"
+  },
+  {
+   "id": "high-contrast",
+   "group": "镜头",
+   "zh": "高对比",
+   "prompt": "high contrast"
+  },
+  {
+   "id": "low-angle",
+   "group": "镜头",
+   "zh": "低角度",
+   "prompt": "low angle"
+  },
+  {
+   "id": "dutch-angle",
+   "group": "镜头",
+   "zh": "荷兰角",
+   "prompt": "dutch angle"
+  },
+  {
+   "id": "symmetry",
+   "group": "镜头",
+   "zh": "对称构图",
+   "prompt": "symmetry"
+  },
+  {
+   "id": "romantic",
+   "group": "氛围画风",
+   "zh": "浪漫",
+   "prompt": "romantic"
+  },
+  {
+   "id": "sensual-intimate",
+   "group": "氛围画风",
+   "zh": "暧昧",
+   "prompt": "sensual, intimate"
+  },
+  {
+   "id": "sexy-seductive",
+   "group": "氛围画风",
+   "zh": "色气",
+   "prompt": "sexy, seductive"
+  },
+  {
+   "id": "pure",
+   "group": "氛围画风",
+   "zh": "清纯",
+   "prompt": "pure"
+  },
+  {
+   "id": "cute",
+   "group": "氛围画风",
+   "zh": "可爱",
+   "prompt": "cute"
+  },
+  {
+   "id": "aloof-cold-expression",
+   "group": "氛围画风",
+   "zh": "高冷",
+   "prompt": "aloof, cold expression"
+  },
+  {
+   "id": "yandere",
+   "group": "氛围画风",
+   "zh": "病娇",
+   "prompt": "yandere"
+  },
+  {
+   "id": "dark-gothic",
+   "group": "氛围画风",
+   "zh": "暗黑",
+   "prompt": "dark, gothic"
+  },
+  {
+   "id": "beautiful-aesthetic",
+   "group": "氛围画风",
+   "zh": "唯美",
+   "prompt": "beautiful, aesthetic"
+  },
+  {
+   "id": "dreamy-ethereal",
+   "group": "氛围画风",
+   "zh": "梦幻",
+   "prompt": "dreamy, ethereal"
+  },
+  {
+   "id": "watercolor",
+   "group": "氛围画风",
+   "zh": "水彩",
+   "prompt": "watercolor"
+  },
+  {
+   "id": "impasto-painterly",
+   "group": "氛围画风",
+   "zh": "厚涂",
+   "prompt": "impasto, painterly"
+  },
+  {
+   "id": "cel-shading",
+   "group": "氛围画风",
+   "zh": "赛璐璐",
+   "prompt": "cel shading"
+  },
+  {
+   "id": "anime-style",
+   "group": "氛围画风",
+   "zh": "动漫风格",
+   "prompt": "anime style"
+  },
+  {
+   "id": "film-grain",
+   "group": "氛围画风",
+   "zh": "胶片感",
+   "prompt": "film grain"
+  },
+  {
+   "id": "detailed-highres-absurdres",
+   "group": "氛围画风",
+   "zh": "高清细节",
+   "prompt": "detailed, highres, absurdres"
+  },
+  {
+   "id": "masterpiece-best-quality-score-7",
+   "group": "氛围画风",
+   "zh": "杰作",
+   "prompt": "masterpiece, best quality, score_7"
+  },
+  {
+   "id": "oil-painting",
+   "group": "氛围画风",
+   "zh": "油画",
+   "prompt": "oil painting"
+  },
+  {
+   "id": "sketch",
+   "group": "氛围画风",
+   "zh": "素描",
+   "prompt": "sketch"
+  },
+  {
+   "id": "pixel-art",
+   "group": "氛围画风",
+   "zh": "像素风",
+   "prompt": "pixel art"
+  },
+  {
+   "id": "creampie-cum-in-pussy-cum-overflow-after-sex",
+   "group": "收尾",
+   "zh": "内射",
+   "prompt": "creampie, cum in pussy, cum overflow, after sex"
+  },
+  {
+   "id": "facial-cum-on-face-after-sex",
+   "group": "收尾",
+   "zh": "颜射",
+   "prompt": "facial, cum on face, after sex"
+  },
+  {
+   "id": "cum-in-mouth-oral-after-sex",
+   "group": "收尾",
+   "zh": "口内射精",
+   "prompt": "cum in mouth, oral, after sex"
+  },
+  {
+   "id": "after-sex-cum-in-pussy-exhausted-messy-hair",
+   "group": "收尾",
+   "zh": "事后",
+   "prompt": "after sex, cum in pussy, exhausted, messy hair"
+  },
+  {
+   "id": "blush-heavy-breathing",
+   "group": "收尾",
+   "zh": "潮红",
+   "prompt": "blush, heavy breathing"
+  },
+  {
+   "id": "sweaty-glistening-skin",
+   "group": "收尾",
+   "zh": "汗湿",
+   "prompt": "sweaty, glistening skin"
+  },
+  {
+   "id": "dazed-empty-eyes-drooling",
+   "group": "收尾",
+   "zh": "失神",
+   "prompt": "dazed, empty eyes, drooling"
+  }
+ ]
+}

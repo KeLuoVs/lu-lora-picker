@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "鹿Lu",
+    "description": "鹿Lu: a persistent local generation panel in the DSH left sidebar. It lists LoRAs with character/style/accelerator slots (click to select, click again to clear) and a 208-tag bilingual tag set covering poses and basic prompt tags. Click tags to append them to the request, then generate through local ComfyUI with history, full-image viewing, direct saving and deletion. All data stays local."
+  }
+}

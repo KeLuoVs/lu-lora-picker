@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="lpBackCard" x1="7" y1="8" x2="20" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a9b8ff"/>
+      <stop offset="1" stop-color="#728cf2"/>
+    </linearGradient>
+    <linearGradient id="lpFrontCard" x1="15" y1="6" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#49b4cf"/>
+      <stop offset="1" stop-color="#2485ad"/>
+    </linearGradient>
+  </defs>
+  <rect x="5.5" y="9" width="15" height="21" rx="4.5" fill="url(#lpBackCard)" transform="rotate(-10 13 19.5)"/>
+  <rect x="13" y="6" width="17" height="23" rx="4.5" fill="url(#lpFrontCard)"/>
+  <path d="M17.2 15h8.6M17.2 19.2h5.6" stroke="#f7fbff" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="25.3" cy="24.2" r="2.05" fill="#ffd166"/>
+</svg>
