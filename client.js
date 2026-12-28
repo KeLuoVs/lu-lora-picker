@@ -50,6 +50,9 @@ window.__ModuleLoader__.load({
         generateButton: '一键生成',
         generatingButton: '生成中…',
         generateHint: '自动带入上面三个槽位：角色 + 画风 + 加速；提交前先经 DSH 当前模型优化提示词，再交给 ComfyUI。',
+        quickPromptPlaceholder: '画面需求…',
+        quickGenerate: '⚡ 生成',
+        quickGenerating: '生成中…',
         generateEmptyInput: '先输入你的画面需求，再点一键生成。',
         generateQueued: '已提交，正在排队…',
         generateDoneTitle: '生成完成',
@@ -283,6 +286,9 @@ window.__ModuleLoader__.load({
         generateButton: 'Generate now',
         generatingButton: 'Generating…',
         generateHint: 'Uses character + style + accelerator slots. The prompt is optimized by the current DSH model before being sent to ComfyUI.',
+        quickPromptPlaceholder: 'Describe the scene…',
+        quickGenerate: '⚡ Generate',
+        quickGenerating: 'Generating…',
         generateEmptyInput: 'Enter what you want to generate, then click Generate now.',
         generateQueued: 'Submitted and queued…',
         generateDoneTitle: 'Generation complete',
@@ -499,6 +505,14 @@ window.__ModuleLoader__.load({
 }
 .lp-root *, .lp-root *::before, .lp-root *::after { box-sizing: border-box; }
 .lp-root button, .lp-root input { font: inherit; }
+.lp-quickBar { position: sticky; top: 0; z-index: 80; display: none; align-items: flex-end; gap: 8px; margin: 0 0 12px; padding: 8px 10px; border: 1px solid var(--dsw-alias-border-l3); border-radius: 14px; background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0, 0, 0, .32); }
+.lp-quickBar[data-visible="true"] { display: flex; }
+.lp-quickIcon { flex: none; align-self: center; font-size: 15px; line-height: 1; }
+.lp-quickInput { flex: 1 1 auto; min-width: 0; height: 40px; min-height: 40px; max-height: 96px; padding: 8px 10px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 10px; outline: none; resize: none; background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); font: inherit; font-size: 13px; line-height: 1.5; }
+.lp-quickInput::placeholder { color: var(--dsw-alias-label-tertiary); opacity: 1; }
+.lp-quickInput:focus { border-color: var(--dsw-alias-state-business-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-alias-state-business-primary) 18%, transparent); }
+.lp-quickInput:disabled { opacity: .68; cursor: progress; }
+.lp-quickBtn { flex: none; min-height: 40px; padding: 0 14px; border-radius: 10px; font-size: 13px; white-space: nowrap; }
 .lp-shell { width: 100%; max-width: 1280px; margin: 0 auto; padding: clamp(18px, 3vw, 30px) clamp(16px, 3vw, 32px) 30px; }
 .lp-srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .lp-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -564,11 +578,11 @@ window.__ModuleLoader__.load({
 .lp-tab:hover { color: var(--dsw-alias-label-primary); background: var(--dsw-alias-interactive-bg-hover); }
 .lp-tab[data-active="true"] { background: var(--dsw-alias-state-business-tertiary); color: var(--dsw-alias-state-business-primary); }
 .lp-tabCount { padding: 1px 6px; border-radius: 999px; background: var(--dsw-alias-bg-skeleton); color: inherit; font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.lp-generateCard { display: flex; flex-direction: column; gap: 8px; margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 16px; background: var(--dsw-alias-bg-layer-1); }
+.lp-generateCard { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 14px; background: var(--dsw-alias-bg-layer-1); }
 .lp-generateHead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
 .lp-generateTitle { color: var(--dsw-alias-label-primary); font-size: 13px; font-weight: 660; line-height: 1.4; }
 .lp-generateHint { color: var(--dsw-alias-label-tertiary); font-size: 11px; line-height: 1.5; }
-.lp-generateInput { display: block; width: 100%; min-height: 68px; padding: 9px 11px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 11px; outline: none; resize: vertical; background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); font: inherit; font-size: 13px; line-height: 1.55; transition: border-color .15s ease, box-shadow .15s ease; }
+.lp-generateInput { display: block; width: 100%; min-height: 48px; padding: 8px 10px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 11px; outline: none; resize: vertical; background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); font: inherit; font-size: 13px; line-height: 1.55; transition: border-color .15s ease, box-shadow .15s ease; }
 .lp-generateInput::placeholder { color: var(--dsw-alias-label-tertiary); opacity: 1; }
 .lp-generateInput:hover:not(:disabled) { border-color: var(--dsw-alias-border-l3); }
 .lp-generateInput:focus { border-color: var(--dsw-alias-state-business-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-alias-state-business-primary) 18%, transparent); }
@@ -763,7 +777,7 @@ window.__ModuleLoader__.load({
 .lp-editStrength input[type="range"] { flex: 1; min-width: 90px; accent-color: var(--dsw-alias-state-business-primary); }
 .lp-editStrengthVal { min-width: 36px; color: var(--dsw-alias-label-primary); font-size: 12px; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
 .lp-editStrengthHint { color: var(--dsw-alias-label-tertiary); font-size: 10.5px; line-height: 1.5; }
-.lp-editInput { min-height: 54px; }
+.lp-editInput { min-height: 46px; }
 .lp-editResultActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .lp-editResultActions .lp-btn { min-height: 32px; padding: 0 11px; border-radius: 9px; font-size: 12px; }
 .lp-editBadge { display: inline-flex; align-items: center; min-height: 19px; padding: 1px 7px; border-radius: 999px; background: var(--dsw-alias-state-business-tertiary); color: var(--dsw-alias-state-business-primary); font-size: 10.5px; font-weight: 650; margin-right: 6px; }
@@ -1215,6 +1229,7 @@ window.__ModuleLoader__.load({
       const [tagLoadError, setTagLoadError] = useState(null);
       const [tagGroup, setTagGroup] = useState('基础');
       const [requestText, setRequestText] = useState('');
+      const [showQuickPrompt, setShowQuickPrompt] = useState(false);
       const [activeTagOwners, setActiveTagOwners] = useState({});
       const [job, setJob] = useState(null);
       const [generateBusy, setGenerateBusy] = useState(false);
@@ -1251,6 +1266,8 @@ window.__ModuleLoader__.load({
       const suppressHistoryClickRef = useRef(false);
       const editFileInputRef = useRef(null);
       const editSectionRef = useRef(null);
+      const rootRef = useRef(null);
+      const generateInputRef = useRef(null);
 
       useEffect(() => {
         aliveRef.current = true;
@@ -1260,6 +1277,28 @@ window.__ModuleLoader__.load({
           if (tagAbortRef.current) tagAbortRef.current.abort();
           for (const timer of Object.values(weightTimersRef.current)) clearTimeout(timer);
           weightTimersRef.current = {};
+        };
+      }, []);
+
+      useEffect(() => {
+        const root = rootRef.current;
+        const input = generateInputRef.current;
+        if (!root || !input) return undefined;
+        let raf = 0;
+        const update = () => {
+          raf = 0;
+          const rootRect = root.getBoundingClientRect();
+          const rect = input.getBoundingClientRect();
+          setShowQuickPrompt(rect.bottom < rootRect.top + 4 || rect.top > rootRect.bottom - 4);
+        };
+        const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+        root.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        update();
+        return () => {
+          root.removeEventListener('scroll', onScroll);
+          window.removeEventListener('resize', onScroll);
+          if (raf) cancelAnimationFrame(raf);
         };
       }, []);
 
@@ -2190,8 +2229,41 @@ window.__ModuleLoader__.load({
 
       return h(React.Fragment, null,
         h('style', { 'data-dsh-lora-picker': 'style' }, CSS),
-        h('div', { className: 'lp-root', 'data-dsh-lora-picker': 'root' },
+        h('div', { className: 'lp-root', 'data-dsh-lora-picker': 'root', ref: rootRef },
           h('div', { className: 'lp-shell' },
+            h('div', {
+              className: 'lp-quickBar',
+              'data-visible': showQuickPrompt ? 'true' : 'false',
+              'aria-hidden': showQuickPrompt ? undefined : 'true',
+            },
+              h('span', { className: 'lp-quickIcon', 'aria-hidden': 'true' }, '⚡'),
+              h('textarea', {
+                className: 'lp-quickInput',
+                rows: 1,
+                value: requestText,
+                placeholder: t('quickPromptPlaceholder'),
+                'aria-label': t('generateLabel'),
+                disabled: generating,
+                spellCheck: false,
+                onChange: (event) => { setRequestText(event.target.value); if (generateError) setGenerateError(null); },
+                onKeyDown: (event) => {
+                  if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+                    event.preventDefault();
+                    handleGenerate();
+                  }
+                },
+              }),
+              h('button', {
+                type: 'button',
+                className: 'lp-btn lp-btnPrimary lp-quickBtn',
+                onClick: handleGenerate,
+                disabled: generating,
+                'aria-busy': generating ? 'true' : 'false',
+              },
+              generating ? h('span', { className: 'lp-spinner' }) : null,
+              generating ? t('quickGenerating') : t('quickGenerate'),
+              ),
+            ),
             h('header', { className: 'lp-header' },
               h('div', { className: 'lp-heading' },
                 h('div', { className: 'lp-brandRow' },
@@ -2267,8 +2339,9 @@ window.__ModuleLoader__.load({
               ),
               h('textarea', {
                 id: 'lora-picker-request',
+                ref: generateInputRef,
                 className: 'lp-generateInput',
-                rows: 3,
+                rows: 2,
                 value: requestText,
                 onChange: (event) => { setRequestText(event.target.value); if (generateError) setGenerateError(null); },
                 onKeyDown: (event) => {
