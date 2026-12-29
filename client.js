@@ -61,6 +61,9 @@ window.__ModuleLoader__.load({
         generateDetails: '本次提示词',
         generateNoSlots: '还没选 LoRA，将只按文字生成。',
         heteroGuardTag: '男伴独立模板',
+        regionalTag: '分区采样',
+        regionalModeLabel: '双人分区',
+        regionalModeHint: '1girl + 1boy 且选了角色 LoRA 时自动用 RS 分区采样：角色 LoRA 只作用于女孩区域；未安装 RS 节点时自动回退普通模式。',
         tabTags: '标签集',
         tagTitle: '标签集',
         tagHint: '点一下添加，再点取消',
@@ -297,6 +300,9 @@ window.__ModuleLoader__.load({
         generateDetails: 'Prompt used',
         generateNoSlots: 'No LoRA selected yet; generation will use your text only.',
         heteroGuardTag: 'separate male template',
+        regionalTag: 'regional sampling',
+        regionalModeLabel: 'Two-character regions',
+        regionalModeHint: 'For 1girl + 1boy scenes with a character LoRA, uses RS regional sampling so the LoRA only applies to the girl region. Falls back to normal mode if the RS nodes are missing.',
         tabTags: 'Tags',
         tagTitle: 'Tag set',
         tagHint: 'Tap to add, tap again to remove',
@@ -588,6 +594,10 @@ window.__ModuleLoader__.load({
 .lp-generateInput:focus { border-color: var(--dsw-alias-state-business-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-alias-state-business-primary) 18%, transparent); }
 .lp-generateInput:disabled { opacity: .68; cursor: progress; }
 .lp-generateActions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.lp-generateMetaRow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+.lp-regionalToggle { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--dsw-alias-label-secondary); cursor: pointer; user-select: none; white-space: nowrap; }
+.lp-regionalToggle input { width: 14px; height: 14px; margin: 0; accent-color: var(--dsw-alias-state-business-primary); cursor: pointer; }
+.lp-regionalToggle input:disabled { cursor: progress; opacity: .6; }
 .lp-generatePhase { display: inline-flex; align-items: center; gap: 6px; min-height: 18px; color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 1.5; }
 .lp-generatePhase .lp-spinner { width: 12px; height: 12px; border-width: 1.6px; }
 .lp-generateBtn { min-height: 36px; padding: 0 16px; border-radius: 10px; font-size: 13px; }
@@ -1229,6 +1239,7 @@ window.__ModuleLoader__.load({
       const [tagLoadError, setTagLoadError] = useState(null);
       const [tagGroup, setTagGroup] = useState('基础');
       const [requestText, setRequestText] = useState('');
+      const [regionalMode, setRegionalMode] = useState(true);
       const [showQuickPrompt, setShowQuickPrompt] = useState(false);
       const [activeTagOwners, setActiveTagOwners] = useState({});
       const [job, setJob] = useState(null);
@@ -2041,7 +2052,7 @@ window.__ModuleLoader__.load({
           const data = await apiRequest('/generate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ text }),
+            body: JSON.stringify({ text, regional: regionalMode }),
           });
           if (!aliveRef.current) return;
           setJob({ id: data.jobId, status: 'queued', phase: t('generateQueued'), images: [], loras: [] });
@@ -2356,9 +2367,20 @@ window.__ModuleLoader__.load({
                 spellCheck: false,
               }),
               h('div', { className: 'lp-generateActions' },
-                h('span', { className: 'lp-generatePhase', 'aria-live': 'polite' },
-                  generating ? h('span', { className: 'lp-spinner' }) : null,
-                  generating ? generationPhase : (job && job.status === 'done' ? t('generateDoneTitle') : ''),
+                h('div', { className: 'lp-generateMetaRow' },
+                  h('label', { className: 'lp-regionalToggle', title: t('regionalModeHint') },
+                    h('input', {
+                      type: 'checkbox',
+                      checked: regionalMode,
+                      onChange: (event) => setRegionalMode(event.target.checked),
+                      disabled: generating,
+                    }),
+                    h('span', null, t('regionalModeLabel')),
+                  ),
+                  h('span', { className: 'lp-generatePhase', 'aria-live': 'polite' },
+                    generating ? h('span', { className: 'lp-spinner' }) : null,
+                    generating ? generationPhase : (job && job.status === 'done' ? t('generateDoneTitle') : ''),
+                  ),
                 ),
                 h('button', {
                   type: 'button',
@@ -2399,7 +2421,7 @@ window.__ModuleLoader__.load({
                     h('span', { className: 'lp-genDone' }, h(Icon, { name: 'check', size: 16 }), t('generateDoneTitle')),
                     h('span', { className: 'lp-genMeta' },
                       (job.loras || []).map((lora) => `${lora.title || lora.filename} ${formatWeight(lora.weight)}`)
-                        .concat([job.optimization ? t('optimizedTag') : null, job.heteroGuard ? t('heteroGuardTag') : null, `seed ${job.seed}`, `${job.steps} steps`, `CFG ${formatWeight(job.cfg)}`, job.sampler])
+                        .concat([job.optimization ? t('optimizedTag') : null, job.heteroGuard ? t('heteroGuardTag') : null, job.regional ? t('regionalTag') : null, `seed ${job.seed}`, `${job.steps} steps`, `CFG ${formatWeight(job.cfg)}`, job.sampler])
                         .filter(Boolean).join(' · '),
                     ),
                     h('div', { className: 'lp-genLinks' },
@@ -2908,6 +2930,7 @@ window.__ModuleLoader__.load({
                       viewerRecord.mode === 'edit' ? t('editBadge') : null,
                       viewerRecord.optimizedText ? t('optimizedTag') : null,
                       viewerRecord.heteroGuard ? t('heteroGuardTag') : null,
+          viewerRecord.regional ? t('regionalTag') : null,
                       viewerRecord.seed !== null && viewerRecord.seed !== undefined ? `seed ${viewerRecord.seed}` : null,
                       viewerRecord.steps !== null && viewerRecord.steps !== undefined ? `${viewerRecord.steps} steps` : null,
                       viewerRecord.cfg !== null && viewerRecord.cfg !== undefined ? `CFG ${formatWeight(viewerRecord.cfg)}` : null,

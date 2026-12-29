@@ -50,6 +50,7 @@ node scripts/install.mjs [--comfy-dir "D:/你的路径/ComfyUI"] [--python PATH]
   - `models/text_encoders/qwen_3_06b_base.safetensors`
   - `models/vae/qwen_image_vae.safetensors`
 - 可选：Anima Turbo LoRA（加速）、角色/画风 LoRA；自动局部蒙版需要 Pillow + ultralytics 以及 `models/ultralytics/bbox/face_yolov8m.pt`、`hand_yolov8s.pt`（缺失时改图自动回退整图模式）
+- 可选（双人分区模式）：在 ComfyUI 的 `custom_nodes` 安装 [RS MultiCharacter Sampler](https://github.com/raspie10032/ComfyUI_RS_MultiCharacter_Sampler)（基础依赖仅 numpy/Pillow/torch/safetensors，**无需**额外装可选的 reference/detailer requirements）。未安装时插件自动回退旧的全局 LoRA 模式。
 - 生成/改图前 DSH 必须选中一个可用模型（用于强制优化提示词）
 
 ## 功能
@@ -58,6 +59,7 @@ node scripts/install.mjs [--comfy-dir "D:/你的路径/ComfyUI"] [--python PATH]
 - **🏷 标签集**：208 个中英双语标签（基础/姿势/外貌/表情/服装/场景/镜头/氛围画风/收尾），支持分组/搜索；点一下追加到需求框，再点一次只撤回该标签加的词
 - **⚡ 一键生成**：当前角色 + 画风 + 加速 LoRA 组装 ComfyUI 工作流；提交前由 DSH 当前模型优化提示词（失败不会提交）；支持男伴独立模板（`1girl + 1boy` 自动分离主体）
 - **紧凑输入框 + 吸顶快捷输入栏**：主输入框缩小为两行；当页面向下滚动（例如翻标签集）导致主输入框离开视野时，顶部会自动出现吸顶的快捷输入栏（与主输入框共享同一份内容，可继续点标签追加、输入、回车/Ctrl+Enter 或点「生成」直接出图），滚回顶部自动隐藏。
+- **双人分区（RS MultiCharacter Sampler，可选但推荐）**：当提示词同时有 `1girl + 1boy` 且选了角色 LoRA 时，一键生成会自动改用 RS 分区采样——**角色 LoRA 只挂在女孩区域，男孩区域不挂**，画风 / 加速仍作公共 LoRA 全局生效；配置为 768×1024、10 步（Turbo）、渐进采样 `start_scale=0.7`、`lora_application_mode=normal`、点布局（女孩 0.66,0.55 / 男孩 0.34,0.5），实测约 18–20 秒。生成卡片上有「双人分区」开关可切回原来的全局模式；没装 RS 节点或不是双人场景时自动回退普通链路。需要 ComfyUI 安装 [RS MultiCharacter Sampler](https://github.com/raspie10032/ComfyUI_RS_MultiCharacter_Sampler)（≥ v1.5.3，含节点 `RSMultiCharacterPrompts` / `RSMultiCharacterLoRA` / `RSMultiCharacterFinalize` / `RSMultiCharacterProgressiveSampler`）。
 - **✏️ 一句话改图 / 修图**：Anima img2img，可从历史/拖入/上传/拍照设底图，自动局部蒙版 + 提示词优化；**改图不挂角色 LoRA，也不修改顶部角色槽位**，只沿用画风 + 加速
 - **直接拖历史图改图**：按住任意历史缩略图直接往上拖到「一句话改图」卡片，松开即设为底图（拖动时显示缩略图幽灵，卡片高亮并提示“松开鼠标”；上方卡片不在视野时会自动向上滚动）。在缩略图之间横向拖动仍是框选多张，按住 Shift/Ctrl 拖动仍是追加选择；无需再找右下角小图标。
 - **🖼 历史记录**：大图查看、单张保存、拖动多选、批量 ZIP 下载、批量永久删除（记录 + 历史副本 + 原图）；导出的 PNG 会剥离提示词元数据
