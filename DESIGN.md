@@ -128,7 +128,7 @@ At ≥1080px the panel is a two-column workbench: the left column holds the curr
 
 ## Layout
 - Shell max-width 1320px; padding 20px with 16–28px side gutters; header margin-bottom 20px.
-- Desktop ≥1080px: `grid-template-columns: minmax(0, 1fr) 432px; column-gap: 20px;` areas `primary side` / `library library`: the slots/generate/edit column and the output/history column share the first row, then the LoRA / tag library spans both columns full-width (5 cards per row at 1213px) so no empty right column appears when scrolled down. Primary stack gap 14px; side stack gap 14px. No sticky right column so tall history never traps scroll.
+- Desktop ≥1080px: `grid-template-columns: minmax(0, 1fr) 432px; column-gap: 20px;` areas `primary side` / `library library`: the left column stacks slots → generate → edit → independent 标签集 panel, while the right column holds latest output + history; this fills the space beneath the edit card instead of leaving it blank. Below both columns the LoRA library spans full width (5 cards per row at 1213px), with no tab switcher and no empty right column when scrolled down. Primary stack gap 14px; side stack gap 14px. No sticky right column so tall history never traps scroll.
 - <1080px: flex column with order slots → generate → edit → latest output → history → library; mobile web max-width 720px with the same order.
 - Spacing rhythm: 4 / 8 / 12 / 16 / 20 / 28px. Card padding 13–18px. Controls min-height 36px on desktop, 44–46px on phone.
 
@@ -145,7 +145,8 @@ At ≥1080px the panel is a two-column workbench: the left column holds the curr
 - **Edit card:** dashed drop target state, compact source thumbnail/badge/name, instruction textarea, strength slider + numeric value, blue 开始改图 button; result stays inside the card.
 - **Latest output card:** right column, 14px/650 title + size/steps meta; image max-height 448px (60vh on mobile) with drag-to-edit; title/meta lines; actions 保存图片 (primary), 用这张改图 (ghost), 查看大图 (ghost); optional details for optimized prompt; empty state is one sentence.
 - **History card:** title + count + 原图文件夹 / 历史副本 / 收起 buttons in the header; 5-column thumbnail grid; hover reveals download/delete; selected ring blue; batch bar uses accent-soft surface; drag a thumbnail straight onto the edit card.
-- **Library:** segmented LoRA / 标签集 tabs, search field, filter chips (active solid blue), LoRA cards with cover, category, weight, title, triggers, filename and slot hint; tag chips with active blue tint; empty/error states use standard icon tile + one sentence + retry.
+- **Independent 标签集 panel:** a card in the left column under the edit card; header has title + total count + the short "点一下添加，再点取消" hint and its own tag search; group filter chips (active solid blue); tag chips in a 3–4 column grid inside a 196px internal scroll area, active chips tinted blue-soft with blue border/text; clicking appends/removes prompt words and syncs the prompt + quick bar. Loading/error/empty states are one line each. It is no longer a tab inside the LoRA library.
+- **LoRA library (below the fold, full width):** plain "LoRA 库" heading + count (no tabs), search field, filter chips (active solid blue), LoRA cards with cover, category, weight, title, triggers, filename and slot hint; empty/error states use standard icon tile + one sentence + retry.
 - **Quick prompt bar:** sticky at top only when the main prompt scrolls out of view; same content, compact height, blue 生成 button.
 - **Mobile page:** light default with a text theme toggle (切换到黑夜 / 切换到白天) persisted as `lu_mobile_theme`; slots card, segmented 生图/改图, prompt card with full-width 生成, collapsible LoRA and tag pickers, 3–4 column history; minimum touch target 44px.
 

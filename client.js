@@ -70,6 +70,8 @@ window.__ModuleLoader__.load({
         latestHistoryTag: '最近一张',
         latestEmptyHint: '还没有成品。生成完成后，最新图片会显示在这里。',
         useForEdit: '用这张改图',
+        loraLibrary: 'LoRA 库',
+        tagsLoading: '正在读取标签集…',
         regionalModeLabel: '双人分区',
         regionalModeHint: '1girl + 1boy 且选了角色 LoRA 时自动用 RS 分区采样：角色 LoRA 只作用于女孩区域；未安装 RS 节点时自动回退普通模式。',
         tabTags: '标签集',
@@ -319,6 +321,8 @@ window.__ModuleLoader__.load({
         latestHistoryTag: 'Most recent',
         latestEmptyHint: 'No output yet. Your newest image will appear here after a generation finishes.',
         useForEdit: 'Edit this image',
+        loraLibrary: 'LoRA library',
+        tagsLoading: 'Loading the tag library…',
         regionalModeLabel: 'Two-character regions',
         regionalModeHint: 'For 1girl + 1boy scenes with a character LoRA, uses RS regional sampling so the LoRA only applies to the girl region. Falls back to normal mode if the RS nodes are missing.',
         tabTags: 'Tags',
@@ -849,6 +853,31 @@ window.__ModuleLoader__.load({
 .lp-saving { display: inline-flex; align-items: center; gap: 6px; color: var(--lp-text-2); font-size: 11px; white-space: nowrap; }
 .lp-saving .lp-spinner { width: 12px; height: 12px; border-width: 1.6px; }
 
+/* Independent tag panel (left column under edit) */
+.lp-tagsCard { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 15px; border: 1px solid var(--lp-border); border-radius: 14px; background: var(--lp-surface); box-shadow: var(--lp-shadow-sm); }
+.lp-tagsHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.lp-tagsHeading { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.lp-tagsTitle { color: var(--lp-text); font-size: 14px; font-weight: 650; line-height: 1.4; }
+.lp-tagsCount { color: var(--lp-text-3); font-size: 12px; }
+.lp-tagsHint { color: var(--lp-text-3); font-size: 11.5px; }
+.lp-tagsSearch { position: relative; display: flex; align-items: center; flex: 1 1 200px; max-width: 300px; min-width: 170px; }
+.lp-tagsSearch .lp-searchIcon { left: 10px; }
+.lp-tagsSearchInput { width: 100%; height: 34px; padding: 0 30px 0 31px; border: 1px solid var(--lp-border); border-radius: 9px; background: var(--lp-surface); color: var(--lp-text); font-size: 12.5px; outline: none; }
+.lp-tagsSearchInput::placeholder { color: var(--lp-text-3); opacity: 1; }
+.lp-tagsSearchInput:hover { border-color: var(--lp-border-strong); }
+.lp-tagsSearchInput:focus { border-color: var(--lp-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-blue) 16%, transparent); }
+.lp-tagsClear { right: 4px; width: 26px; height: 26px; }
+.lp-tagsGroups { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.lp-tagsGrid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 7px; max-height: 196px; overflow-y: auto; padding: 1px 4px 2px 1px; align-content: start; scrollbar-width: thin; }
+.lp-tagsGrid .lp-tagChip { min-height: 0; padding: 7px 9px; border-radius: 8px; box-shadow: none; }
+.lp-tagsGrid .lp-tagZh { font-size: 12.5px; }
+.lp-tagsGrid .lp-tagPrompt { font-size: 10.5px; }
+.lp-tagsEmpty { padding: 6px 2px; color: var(--lp-text-3); font-size: 12.5px; line-height: 1.5; }
+.lp-tagsError { color: var(--lp-danger); }
+.lp-libraryHead { display: flex; align-items: baseline; gap: 8px; margin: 0 0 12px 2px; }
+.lp-libraryTitle { color: var(--lp-text); font-size: 15px; font-weight: 650; line-height: 1.4; }
+.lp-libraryCount { color: var(--lp-text-3); font-size: 12px; }
+
 /* Tags */
 .lp-tagHint { display: inline-block; margin: 0 0 12px; color: var(--lp-text-3); font-size: 12px; line-height: 1.5; }
 .lp-tagGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 8px; }
@@ -940,10 +969,12 @@ window.__ModuleLoader__.load({
   .lp-activeSection { order: 1; margin-bottom: 12px; }
   .lp-generateCard:not(.lp-editCard) { order: 2; margin-bottom: 12px; }
   .lp-editCard { order: 3; margin-bottom: 12px; }
-  .lp-outputCard { order: 4; margin-bottom: 14px; }
-  .lp-historySection { order: 5; margin-bottom: 14px; }
-  .lp-library { order: 6; margin-top: 0; }
-  .lp-library > * { order: 6; }
+  .lp-tagsCard { order: 4; margin-bottom: 12px; }
+  .lp-outputCard { order: 5; margin-bottom: 14px; }
+  .lp-historySection { order: 6; margin-bottom: 14px; }
+  .lp-library { order: 7; margin-top: 0; }
+  .lp-library > * { order: 7; }
+  .lp-tagsSearch { flex-basis: 100%; max-width: none; }
   .lp-side { position: static; }
 }
 @media (min-width: 1080px) {
@@ -1383,6 +1414,7 @@ window.__ModuleLoader__.load({
       const [loadError, setLoadError] = useState(null);
       const [notice, setNotice] = useState(null);
       const [query, setQuery] = useState('');
+      const [tagQuery, setTagQuery] = useState('');
       const [category, setCategory] = useState('all');
       const [busyFile, setBusyFile] = useState(null);
       const [view, setView] = useState('lora');
@@ -1608,6 +1640,7 @@ window.__ModuleLoader__.load({
         }
       }, [snapshot, category, categoryKeys]);
       const normalizedQuery = query.trim().toLowerCase();
+      const normalizedTagQuery = tagQuery.trim().toLowerCase();
       const visibleItems = useMemo(() => {
         const terms = normalizedQuery === '' ? [] : normalizedQuery.split(/\s+/).filter(Boolean);
         return items.filter((item) => {
@@ -1641,7 +1674,7 @@ window.__ModuleLoader__.load({
         }
       }, [tagSnapshot, tagGroup, tagGroupKeys]);
       const visibleTags = useMemo(() => {
-        const terms = normalizedQuery === '' ? [] : normalizedQuery.split(/\s+/).filter(Boolean);
+        const terms = normalizedTagQuery === '' ? [] : normalizedTagQuery.split(/\s+/).filter(Boolean);
         return tagItems.filter((tag) => {
           if (terms.length === 0 && tagGroup !== 'all' && tag.group !== tagGroup) return false;
           if (terms.length === 0) return true;
@@ -1649,7 +1682,7 @@ window.__ModuleLoader__.load({
             .filter((value) => typeof value === 'string' && value !== '').join('\n').toLowerCase();
           return terms.every((term) => haystack.includes(term));
         });
-      }, [tagItems, normalizedQuery, tagGroup]);
+      }, [tagItems, normalizedTagQuery, tagGroup]);
 
       function toggleTag(tag) {
         const isActive = Object.prototype.hasOwnProperty.call(activeTagOwners, tag.id);
@@ -2398,6 +2431,65 @@ window.__ModuleLoader__.load({
       const jobDone = Boolean(job && job.status === 'done' && generationImages.length > 0);
       const latestRecord = !jobDone && history.length > 0 && history[0].images && history[0].images[0] ? history[0] : null;
       const latestRecordImage = latestRecord ? latestRecord.images[0] : null;
+      const tagsPanel = h('section', { className: 'lp-tagsCard', 'aria-label': t('tabTags') },
+        h('div', { className: 'lp-tagsHead' },
+          h('div', { className: 'lp-tagsHeading' },
+            h('span', { className: 'lp-tagsTitle' }, t('tabTags')),
+            h('span', { className: 'lp-tagsCount' }, tagSnapshot ? t('tagTotalCount', { total: tagSnapshot.total }) : ''),
+            h('span', { className: 'lp-tagsHint' }, t('tagHint')),
+          ),
+          h('div', { className: 'lp-tagsSearch' },
+            h('span', { className: 'lp-searchIcon' }, h(Icon, { name: 'search', size: 15 })),
+            h('input', {
+              type: 'text',
+              className: 'lp-tagsSearchInput',
+              value: tagQuery,
+              onChange: (event) => setTagQuery(event.target.value),
+              onKeyDown: (event) => { if (event.key === 'Escape' && tagQuery !== '') setTagQuery(''); },
+              placeholder: t('tagSearchPlaceholder'),
+              'aria-label': t('tagSearchLabel'),
+              autoComplete: 'off',
+              spellCheck: false,
+            }),
+            tagQuery !== '' ? h('button', { type: 'button', className: 'lp-clear lp-tagsClear', onClick: () => setTagQuery(''), 'aria-label': t('clearSearch'), title: t('clearSearch') }, h(Icon, { name: 'x', size: 14 })) : null,
+          ),
+        ),
+        tagSnapshot === null && tagLoading
+          ? h('div', { className: 'lp-tagsEmpty' }, t('tagsLoading'))
+          : (tagLoadError && tagSnapshot === null
+            ? h('div', { className: 'lp-tagsEmpty lp-tagsError', role: 'alert' }, t('tagLoadErrorTitle'), ' · ', tagLoadError)
+            : (tagItems.length === 0
+              ? h('div', { className: 'lp-tagsEmpty' }, t('tagEmptyTitle'))
+              : h(React.Fragment, null,
+                h('div', { className: 'lp-tagsGroups', role: 'group', 'aria-label': t('tagFilter') },
+                  tagGroupKeys.map((key) => {
+                    const active = normalizedTagQuery === '' ? tagGroup === key : key === 'all';
+                    return h('button', {
+                      key,
+                      type: 'button',
+                      className: 'lp-chip',
+                      'data-active': active ? 'true' : 'false',
+                      'aria-pressed': active ? 'true' : 'false',
+                      onClick: () => { setTagGroup(key); if (tagQuery !== '') setTagQuery(''); },
+                    },
+                    h('span', null, key === 'all' ? t('category.all') : key),
+                    h('span', { className: 'lp-chipCount' }, String(tagGroupCounts[key] || 0)),
+                    );
+                  }),
+                ),
+                visibleTags.length === 0
+                  ? h('div', { className: 'lp-tagsEmpty' }, t('tagNoResultsTitle'))
+                  : h('div', { className: 'lp-tagGrid lp-tagsGrid' },
+                    visibleTags.map((tag) => h(TagChip, {
+                      key: tag.id,
+                      tag,
+                      active: Object.prototype.hasOwnProperty.call(activeTagOwners, tag.id),
+                      onPick: toggleTag,
+                      t,
+                    })),
+                  ),
+              ))),
+      );
       const historyDeleteRecord = historyDeleteId !== null ? (history.find((item) => item.id === historyDeleteId) || null) : null;
       const historyDeleteImage = historyDeleteRecord && Array.isArray(historyDeleteRecord.images) && historyDeleteRecord.images.length > 0 ? historyDeleteRecord.images[0] : null;
       const historyDeleting = deletingHistoryId !== null;
@@ -2735,6 +2827,7 @@ window.__ModuleLoader__.load({
                 )
                 : null,
             ),
+            tagsPanel,
             ),
             h('div', { className: 'lp-side' },
             h('section', { className: 'lp-outputCard', 'aria-label': t('latestTitle') },
@@ -2943,29 +3036,9 @@ window.__ModuleLoader__.load({
             ),
             ),
             h('div', { className: 'lp-library' },
-            h('div', { className: 'lp-tabs', role: 'tablist', 'aria-label': t('tabsLabel') },
-              h('button', {
-                type: 'button',
-                role: 'tab',
-                className: 'lp-tab',
-                'data-active': view === 'lora' ? 'true' : 'false',
-                'aria-selected': view === 'lora' ? 'true' : 'false',
-                onClick: () => switchView('lora'),
-              },
-              h('span', null, t('tabLora')),
-              h('span', { className: 'lp-tabCount' }, String(items.length)),
-              ),
-              h('button', {
-                type: 'button',
-                role: 'tab',
-                className: 'lp-tab',
-                'data-active': view === 'tags' ? 'true' : 'false',
-                'aria-selected': view === 'tags' ? 'true' : 'false',
-                onClick: () => switchView('tags'),
-              },
-              h('span', null, t('tabTags')),
-              h('span', { className: 'lp-tabCount' }, String(tagItems.length)),
-              ),
+            h('div', { className: 'lp-libraryHead' },
+              h('span', { className: 'lp-libraryTitle' }, t('loraLibrary')),
+              h('span', { className: 'lp-libraryCount' }, snapshot ? t('totalCount', { total: items.length }) : ''),
             ),
             activeWarnings.length > 0
               ? h('div', { className: 'lp-warningList', role: 'status' },
