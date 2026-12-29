@@ -1003,7 +1003,7 @@ window.__ModuleLoader__.load({
 .lp-devBarText span { color: var(--lp-text-2); font-size: 12px; line-height: 1.5; }
 .lp-devBarActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .lp-devBarActions .lp-btn { min-height: 32px; padding: 0 12px; border-radius: 8px; font-size: 12px; }
-.lp-workspace[data-dev="true"] { display: block !important; position: relative; overflow-x: auto; }
+.lp-workspace[data-dev="true"] { display: block !important; position: relative; overflow: visible; }
 .lp-workspace[data-dev="true"] > .lp-primary,
 .lp-workspace[data-dev="true"] > .lp-side { display: contents; }
 .lp-workspace[data-dev="true"] > .lp-library { margin-top: 0; }
@@ -1495,6 +1495,7 @@ window.__ModuleLoader__.load({
       const [devLayout, setDevLayout] = useState(() => { try { const raw = window.localStorage.getItem('lu-dev-layout'); const parsed = raw ? JSON.parse(raw) : null; return isCompleteDevLayout(parsed) ? parsed : null; } catch { return null; } });
       const [devMode, setDevMode] = useState(() => { try { if (window.localStorage.getItem('lu-dev-mode') !== '1') return false; const raw = window.localStorage.getItem('lu-dev-layout'); const parsed = raw ? JSON.parse(raw) : null; return isCompleteDevLayout(parsed); } catch { return false; } });
       const [devResetTick, setDevResetTick] = useState(0);
+      const [devActiveId, setDevActiveId] = useState(null);
       const [theme, setTheme] = useState(() => {
         try {
           const saved = window.localStorage.getItem('lu-theme');
@@ -2532,24 +2533,26 @@ window.__ModuleLoader__.load({
         return DEV_BOX_IDS.every((id) => out[id]) ? out : null;
       }
       function toggleDevMode() {
-        if (devMode) { setDevMode(false); persistDevMode(false); return; }
+        if (devMode) { setDevMode(false); persistDevMode(false); setDevActiveId(null); return; }
         let layout = devLayout;
         if (!isCompleteDevLayout(layout)) {
           layout = collectDevLayout();
           if (!layout) { setNotice({ kind: 'error', text: t('devNotReady') }); return; }
           devLayoutRef.current = layout; setDevLayout(layout); saveDevLayout(layout);
         }
-        setDevMode(true); persistDevMode(true);
+        setDevActiveId(null); setDevMode(true); persistDevMode(true);
       }
       function resetDevLayout() {
-        setDevMode(false); setDevLayout(null); devLayoutRef.current = null; persistDevMode(false); saveDevLayout(null); setDevResetTick((value) => value + 1);
+        setDevMode(false); setDevLayout(null); devLayoutRef.current = null; setDevActiveId(null); persistDevMode(false); saveDevLayout(null); setDevResetTick((value) => value + 1);
       }
+      function devMinSize(id) { return id === 'library' ? { w: 320, h: 160 } : ((id === 'history' || id === 'output' || id === 'tags') ? { w: 220, h: 120 } : { w: 220, h: 56 }); }
       function beginDevDrag(event, id, mode) {
         if (!devLayout || !devLayout[id]) return;
         event.preventDefault(); event.stopPropagation();
+        setDevActiveId(id);
         const start = { ...devLayout[id] }; const sx = event.clientX; const sy = event.clientY; const pointerId = event.pointerId;
         const ws = workspaceRef.current; const maxX = ws ? Math.max(0, ws.clientWidth - 80) : 4000;
-        const minW = id === 'library' ? 320 : 220; const minH = id === 'library' ? 160 : (id === 'history' || id === 'output' || id === 'tags' ? 120 : 56);
+        const mins = devMinSize(id); const minW = mins.w; const minH = mins.h;
         const onMove = (moveEvent) => {
           if (pointerId !== undefined && moveEvent.pointerId !== pointerId) return;
           const dx = moveEvent.clientX - sx; const dy = moveEvent.clientY - sy;
@@ -2557,7 +2560,7 @@ window.__ModuleLoader__.load({
             if (!previous || !previous[id]) return previous;
             const current = previous[id];
             const next = mode === 'move'
-              ? { x: Math.min(maxX, Math.max(0, start.x + dx)), y: Math.max(14, start.y + dy) }
+              ? { x: Math.min(maxX, Math.max(0, start.x + dx)), y: Math.max(0, start.y + dy) }
               : { w: Math.min(1800, Math.max(minW, start.w + dx)), h: Math.min(2600, Math.max(minH, start.h + dy)) };
             const merged = { ...previous, [id]: { ...current, ...next } };
             devLayoutRef.current = merged;
@@ -2576,13 +2579,15 @@ window.__ModuleLoader__.load({
         const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
         const dir = directions[event.key]; if (!dir) return;
         event.preventDefault();
+        setDevActiveId(id);
+        const mins = devMinSize(id);
         const step = event.shiftKey ? 10 : 1;
         setDevLayout((previous) => {
           if (!previous || !previous[id]) return previous;
           const current = previous[id];
           const next = mode === 'move'
-            ? { x: Math.max(0, current.x + dir[0] * step), y: Math.max(14, current.y + dir[1] * step) }
-            : { w: Math.min(1800, Math.max(220, current.w + dir[0] * step)), h: Math.min(2600, Math.max(56, current.h + dir[1] * step)) };
+            ? { x: Math.max(0, current.x + dir[0] * step), y: Math.max(0, current.y + dir[1] * step) }
+            : { w: Math.min(1800, Math.max(mins.w, current.w + dir[0] * step)), h: Math.min(2600, Math.max(mins.h, current.h + dir[1] * step)) };
           const merged = { ...previous, [id]: { ...current, ...next } };
           devLayoutRef.current = merged; saveDevLayout(merged); return merged;
         });
@@ -2591,7 +2596,7 @@ window.__ModuleLoader__.load({
         const props = { 'data-dev-box': id };
         if (!devMode || !devLayout || !devLayout[id]) return props;
         const box = devLayout[id];
-        return { ...props, style: { position: 'absolute', left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px', zIndex: 1 } };
+        return { ...props, style: { position: 'absolute', left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px', zIndex: id === devActiveId ? 6 : 1 } };
       }
       const devWorkspaceHeight = devMode && devLayout ? Math.max(640, ...Object.values(devLayout).map((box) => (box && typeof box.y === 'number' ? box.y + box.h : 0))) + 28 : undefined;
       const devOverlay = devMode && devLayout ? h('div', { className: 'lp-devOverlay' },
