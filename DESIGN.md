@@ -150,6 +150,12 @@ At ≥1080px the panel is a two-column workbench: the left column holds the curr
 - **Quick prompt bar:** sticky at top only when the main prompt scrolls out of view; same content, compact height, blue 生成 button.
 - **Mobile page:** light default with a text theme toggle (切换到黑夜 / 切换到白天) persisted as `lu_mobile_theme`; slots card, segmented 生图/改图, prompt card with full-width 生成, collapsible LoRA and tag pickers, 3–4 column history; minimum touch target 44px.
 
+## Developer mode
+- Header button 「开发者」 toggles `.lp-workspace[data-dev="true"]`: the workspace becomes a free-positioned canvas; `.lp-primary` / `.lp-side` use `display:contents` and seven boxes (`active`, `generate`, `edit`, `tags`, `output`, `history`, `library`) receive inline absolute `left/top/width/height` from `devLayout` (stored in `localStorage['lu-dev-layout']`, mode in `localStorage['lu-dev-mode']`).
+- Overlay frames (`.lp-devFrame`) show dashed cobalt bounds, a move pill `.lp-devMove` (top-left, label + current W×H) and resize square `.lp-devResize` (bottom-right). Move pill drags position (x clamped to workspace, y ≥ 14); resize adjusts width/height with minimums (220×56 general, 320×160 library, 120 high for tags/output/history). Arrow keys nudge by 1px, Shift+Arrow by 10px.
+- `.lp-devBar` above the canvas carries 「重置默认布局」 and 「完成」. Exiting returns to the responsive layout and keeps the saved layout for next entry; reset clears storage and re-measures the normal layout.
+- Dev CSS: boxes scroll their own overflow (`overflow:auto`), except the tags box which is a flex column whose `.lp-tagsGrid` fills the resized height and scrolls internally; workspace height = max(y+h)+28; quick prompt bar is hidden while editing layout.
+
 ## Do's and Don'ts
 - **Do** keep images largest, keep every primary action visible in the first viewport, and use exactly one accent for meaning.
 - **Do** keep day and night parity for contrast (body ≥4.5:1, large text ≥3:1), focus rings, disabled/loading/error states and tabular numerals.

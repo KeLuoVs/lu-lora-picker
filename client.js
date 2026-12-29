@@ -11,6 +11,10 @@ window.__ModuleLoader__.load({
     const NS = 'lora-picker-e96f84ac';
     const SEARCH_ID = 'lora-picker-search';
     const SLOT_KEYS = ['character', 'style', 'accelerator'];
+    const DEV_BOX_IDS = ['active', 'generate', 'edit', 'tags', 'output', 'history', 'library'];
+    const DEV_BOX_KEYS = ['x', 'y', 'w', 'h'];
+    const isValidDevBox = (box) => Boolean(box && typeof box === 'object' && DEV_BOX_KEYS.every((key) => Number.isFinite(box[key])) && box.w > 0 && box.h > 0);
+    const isCompleteDevLayout = (layout) => Boolean(layout && typeof layout === 'object' && DEV_BOX_IDS.every((id) => isValidDevBox(layout[id])));
     const EMPTY_ACTIVE = Object.freeze({ character: null, style: null, accelerator: null });
     const EMPTY_LIST = Object.freeze([]);
 
@@ -72,6 +76,20 @@ window.__ModuleLoader__.load({
         useForEdit: '用这张改图',
         loraLibrary: 'LoRA 库',
         tagsLoading: '正在读取标签集…',
+        devMode: '开发者',
+        devHint: '拖动蓝色标签移动框 · 拖右下角方块改大小 · 自动保存',
+        devReset: '重置默认布局',
+        devDone: '完成',
+        devMoveHint: '拖动移动这个框',
+        devResizeHint: '拖动调整大小',
+        devBoxActive: '当前槽位',
+        devBoxGenerate: '一键生成',
+        devBoxEdit: '一句话改图',
+        devBoxTags: '标签集',
+        devBoxOutput: '最新成品',
+        devBoxHistory: '历史记录',
+        devBoxLibrary: 'LoRA 库',
+        devNotReady: '面板还没加载完，稍等一下再进开发者模式。',
         regionalModeLabel: '双人分区',
         regionalModeHint: '1girl + 1boy 且选了角色 LoRA 时自动用 RS 分区采样：角色 LoRA 只作用于女孩区域；未安装 RS 节点时自动回退普通模式。',
         tabTags: '标签集',
@@ -323,6 +341,20 @@ window.__ModuleLoader__.load({
         useForEdit: 'Edit this image',
         loraLibrary: 'LoRA library',
         tagsLoading: 'Loading the tag library…',
+        devMode: 'Dev',
+        devHint: 'Drag the blue label to move a box · drag the corner square to resize · saved automatically',
+        devReset: 'Reset layout',
+        devDone: 'Done',
+        devMoveHint: 'Drag to move this box',
+        devResizeHint: 'Drag to resize',
+        devBoxActive: 'Active slots',
+        devBoxGenerate: 'Generate',
+        devBoxEdit: 'Edit',
+        devBoxTags: 'Tags',
+        devBoxOutput: 'Latest output',
+        devBoxHistory: 'History',
+        devBoxLibrary: 'LoRA library',
+        devNotReady: 'The panel is still loading; try developer mode again in a moment.',
         regionalModeLabel: 'Two-character regions',
         regionalModeHint: 'For 1girl + 1boy scenes with a character LoRA, uses RS regional sampling so the LoRA only applies to the girl region. Falls back to normal mode if the RS nodes are missing.',
         tabTags: 'Tags',
@@ -962,6 +994,38 @@ window.__ModuleLoader__.load({
 .lp-genDelete:hover:not(:disabled) { border-color: var(--lp-danger-border); background: var(--lp-danger-bg); color: var(--lp-danger); }
 .lp-genEdit:hover { border-color: var(--lp-blue); background: var(--lp-blue-soft); color: var(--lp-blue); }
 
+/* Developer mode: free layout canvas with drag/resize handles */
+.lp-devToggle { gap: 6px; }
+.lp-devToggle[data-active="true"] { background: var(--lp-blue-soft); border-color: var(--lp-blue-soft-border); color: var(--lp-blue); }
+.lp-devBar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--lp-blue-soft-border); border-radius: 12px; background: var(--lp-blue-soft); color: var(--lp-text); }
+.lp-devBarText { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.lp-devBarText strong { color: var(--lp-blue); font-size: 13px; font-weight: 650; white-space: nowrap; }
+.lp-devBarText span { color: var(--lp-text-2); font-size: 12px; line-height: 1.5; }
+.lp-devBarActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lp-devBarActions .lp-btn { min-height: 32px; padding: 0 12px; border-radius: 8px; font-size: 12px; }
+.lp-workspace[data-dev="true"] { display: block !important; position: relative; overflow-x: auto; }
+.lp-workspace[data-dev="true"] > .lp-primary,
+.lp-workspace[data-dev="true"] > .lp-side { display: contents; }
+.lp-workspace[data-dev="true"] > .lp-library { margin-top: 0; }
+.lp-workspace[data-dev="true"] .lp-tagsCard { order: initial; margin-bottom: 0; }
+.lp-workspace[data-dev="true"] .lp-generateCard,
+.lp-workspace[data-dev="true"] .lp-tagsCard,
+.lp-workspace[data-dev="true"] .lp-historySection,
+.lp-workspace[data-dev="true"] .lp-outputCard,
+.lp-workspace[data-dev="true"] .lp-mobileCard,
+.lp-workspace[data-dev="true"] .lp-library { margin: 0; }
+.lp-workspace[data-dev="true"] [data-dev-box] { min-width: 0; overflow: auto; }
+.lp-workspace[data-dev="true"] [data-dev-box="tags"] { display: flex; flex-direction: column; overflow: hidden; }
+.lp-workspace[data-dev="true"] [data-dev-box="tags"] .lp-tagsGrid { flex: 1 1 auto; max-height: none; min-height: 0; }
+.lp-workspace[data-dev="true"] [data-dev-box]::-webkit-scrollbar { width: 8px; height: 8px; }
+.lp-devOverlay { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+.lp-devFrame { position: absolute; box-sizing: border-box; border: 1.5px dashed var(--lp-blue); border-radius: 14px; pointer-events: none; }
+.lp-devMove { position: absolute; left: 10px; top: -12px; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border: 1px solid var(--lp-blue); border-radius: 999px; background: var(--lp-blue); color: var(--lp-on-blue); font-size: 11px; font-weight: 650; line-height: 1; white-space: nowrap; cursor: grab; pointer-events: auto; box-shadow: var(--lp-shadow-sm); touch-action: none; user-select: none; }
+.lp-devMove:active { cursor: grabbing; }
+.lp-devResize { position: absolute; right: -8px; bottom: -8px; width: 20px; height: 20px; padding: 0; border: 2px solid var(--lp-surface); border-radius: 6px; background: var(--lp-blue); cursor: nwse-resize; pointer-events: auto; box-shadow: var(--lp-shadow-sm); touch-action: none; }
+.lp-devResize::after { content: ""; position: absolute; right: 4px; bottom: 4px; width: 7px; height: 7px; border-right: 2px solid var(--lp-on-blue); border-bottom: 2px solid var(--lp-on-blue); }
+.lp-workspace[data-dev="true"] .lp-quickBar { display: none !important; }
+
 /* Responsive */
 @media (max-width: 1079px) {
   .lp-workspace { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
@@ -1229,6 +1293,8 @@ window.__ModuleLoader__.load({
           return h('svg', props, h('path', { d: 'M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5v-10Z' }));
         case 'edit':
           return h('svg', props, h('path', { d: 'M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z' }), h('path', { d: 'm13.5 7.5 3 3' }));
+        case 'sliders':
+          return h('svg', props, h('path', { d: 'M4 7h9M18 7h2M4 17h2M11 17h9' }), h('circle', { cx: 15.5, cy: 7, r: 2.2 }), h('circle', { cx: 8.5, cy: 17, r: 2.2 }));
         case 'info':
         default:
           return h('svg', props,
@@ -1426,6 +1492,9 @@ window.__ModuleLoader__.load({
       const [requestText, setRequestText] = useState('');
       const [regionalMode, setRegionalMode] = useState(true);
       const [showQuickPrompt, setShowQuickPrompt] = useState(false);
+      const [devLayout, setDevLayout] = useState(() => { try { const raw = window.localStorage.getItem('lu-dev-layout'); const parsed = raw ? JSON.parse(raw) : null; return isCompleteDevLayout(parsed) ? parsed : null; } catch { return null; } });
+      const [devMode, setDevMode] = useState(() => { try { if (window.localStorage.getItem('lu-dev-mode') !== '1') return false; const raw = window.localStorage.getItem('lu-dev-layout'); const parsed = raw ? JSON.parse(raw) : null; return isCompleteDevLayout(parsed); } catch { return false; } });
+      const [devResetTick, setDevResetTick] = useState(0);
       const [theme, setTheme] = useState(() => {
         try {
           const saved = window.localStorage.getItem('lu-theme');
@@ -1471,10 +1540,25 @@ window.__ModuleLoader__.load({
       const editSectionRef = useRef(null);
       const rootRef = useRef(null);
       const generateInputRef = useRef(null);
+      const workspaceRef = useRef(null);
+      const devLayoutRef = useRef(null);
+      const devResetDoneRef = useRef(0);
 
       useEffect(() => {
         try { window.localStorage.setItem('lu-theme', theme); } catch {}
       }, [theme]);
+      useEffect(() => { devLayoutRef.current = devLayout; }, [devLayout]);
+      useEffect(() => {
+        if (devMode || devResetTick === 0 || devResetDoneRef.current === devResetTick) return undefined;
+        devResetDoneRef.current = devResetTick;
+        const timer = window.setTimeout(() => {
+          const layout = collectDevLayout();
+          if (!layout) { setNotice({ kind: 'error', text: t('devNotReady') }); return; }
+          devLayoutRef.current = layout;
+          setDevLayout(layout); saveDevLayout(layout); setDevMode(true); persistDevMode(true);
+        }, 0);
+        return () => window.clearTimeout(timer);
+      }, [devResetTick, devMode]);
 
       useEffect(() => {
         aliveRef.current = true;
@@ -2431,7 +2515,97 @@ window.__ModuleLoader__.load({
       const jobDone = Boolean(job && job.status === 'done' && generationImages.length > 0);
       const latestRecord = !jobDone && history.length > 0 && history[0].images && history[0].images[0] ? history[0] : null;
       const latestRecordImage = latestRecord ? latestRecord.images[0] : null;
-      const tagsPanel = h('section', { className: 'lp-tagsCard', 'aria-label': t('tabTags') },
+      const devBoxLabels = { active: t('devBoxActive'), generate: t('devBoxGenerate'), edit: t('devBoxEdit'), tags: t('devBoxTags'), output: t('devBoxOutput'), history: t('devBoxHistory'), library: t('devBoxLibrary') };
+      function persistDevMode(on) { try { window.localStorage.setItem('lu-dev-mode', on ? '1' : '0'); } catch {} }
+      function saveDevLayout(layout) { try { if (layout) window.localStorage.setItem('lu-dev-layout', JSON.stringify(layout)); else window.localStorage.removeItem('lu-dev-layout'); } catch {} }
+      function collectDevLayout() {
+        const ws = workspaceRef.current;
+        if (!ws) return null;
+        const wsRect = ws.getBoundingClientRect();
+        const out = {};
+        for (const id of DEV_BOX_IDS) {
+          const el = ws.querySelector('[data-dev-box="' + id + '"]');
+          if (!el) continue;
+          const rect = el.getBoundingClientRect();
+          out[id] = { x: Math.max(0, Math.round(rect.left - wsRect.left)), y: Math.max(0, Math.round(rect.top - wsRect.top)), w: Math.max(200, Math.round(rect.width)), h: Math.max(48, Math.round(rect.height)) };
+        }
+        return DEV_BOX_IDS.every((id) => out[id]) ? out : null;
+      }
+      function toggleDevMode() {
+        if (devMode) { setDevMode(false); persistDevMode(false); return; }
+        let layout = devLayout;
+        if (!isCompleteDevLayout(layout)) {
+          layout = collectDevLayout();
+          if (!layout) { setNotice({ kind: 'error', text: t('devNotReady') }); return; }
+          devLayoutRef.current = layout; setDevLayout(layout); saveDevLayout(layout);
+        }
+        setDevMode(true); persistDevMode(true);
+      }
+      function resetDevLayout() {
+        setDevMode(false); setDevLayout(null); devLayoutRef.current = null; persistDevMode(false); saveDevLayout(null); setDevResetTick((value) => value + 1);
+      }
+      function beginDevDrag(event, id, mode) {
+        if (!devLayout || !devLayout[id]) return;
+        event.preventDefault(); event.stopPropagation();
+        const start = { ...devLayout[id] }; const sx = event.clientX; const sy = event.clientY; const pointerId = event.pointerId;
+        const ws = workspaceRef.current; const maxX = ws ? Math.max(0, ws.clientWidth - 80) : 4000;
+        const minW = id === 'library' ? 320 : 220; const minH = id === 'library' ? 160 : (id === 'history' || id === 'output' || id === 'tags' ? 120 : 56);
+        const onMove = (moveEvent) => {
+          if (pointerId !== undefined && moveEvent.pointerId !== pointerId) return;
+          const dx = moveEvent.clientX - sx; const dy = moveEvent.clientY - sy;
+          setDevLayout((previous) => {
+            if (!previous || !previous[id]) return previous;
+            const current = previous[id];
+            const next = mode === 'move'
+              ? { x: Math.min(maxX, Math.max(0, start.x + dx)), y: Math.max(14, start.y + dy) }
+              : { w: Math.min(1800, Math.max(minW, start.w + dx)), h: Math.min(2600, Math.max(minH, start.h + dy)) };
+            const merged = { ...previous, [id]: { ...current, ...next } };
+            devLayoutRef.current = merged;
+            return merged;
+          });
+        };
+        const onUp = (upEvent) => {
+          if (pointerId !== undefined && upEvent.pointerId !== pointerId) return;
+          window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp);
+          saveDevLayout(devLayoutRef.current);
+        };
+        window.addEventListener('pointermove', onMove, { passive: false });
+        window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onUp);
+      }
+      function nudgeDevBox(event, id, mode) {
+        const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+        const dir = directions[event.key]; if (!dir) return;
+        event.preventDefault();
+        const step = event.shiftKey ? 10 : 1;
+        setDevLayout((previous) => {
+          if (!previous || !previous[id]) return previous;
+          const current = previous[id];
+          const next = mode === 'move'
+            ? { x: Math.max(0, current.x + dir[0] * step), y: Math.max(14, current.y + dir[1] * step) }
+            : { w: Math.min(1800, Math.max(220, current.w + dir[0] * step)), h: Math.min(2600, Math.max(56, current.h + dir[1] * step)) };
+          const merged = { ...previous, [id]: { ...current, ...next } };
+          devLayoutRef.current = merged; saveDevLayout(merged); return merged;
+        });
+      }
+      function devBoxProps(id) {
+        const props = { 'data-dev-box': id };
+        if (!devMode || !devLayout || !devLayout[id]) return props;
+        const box = devLayout[id];
+        return { ...props, style: { position: 'absolute', left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px', zIndex: 1 } };
+      }
+      const devWorkspaceHeight = devMode && devLayout ? Math.max(640, ...Object.values(devLayout).map((box) => (box && typeof box.y === 'number' ? box.y + box.h : 0))) + 28 : undefined;
+      const devOverlay = devMode && devLayout ? h('div', { className: 'lp-devOverlay' },
+        DEV_BOX_IDS.map((id) => {
+          const box = devLayout[id];
+          if (!box) return null;
+          const label = devBoxLabels[id] || id;
+          return h('div', { key: id, className: 'lp-devFrame', style: { left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px' } },
+            h('button', { type: 'button', className: 'lp-devMove', onPointerDown: (event) => beginDevDrag(event, id, 'move'), onKeyDown: (event) => nudgeDevBox(event, id, 'move'), 'aria-label': t('devMoveHint') + ' ' + label + ' ' + Math.round(box.w) + '×' + Math.round(box.h), title: t('devMoveHint') + '（方向键微调，Shift 加速）' }, `${label} · ${Math.round(box.w)}×${Math.round(box.h)}`),
+            h('button', { type: 'button', className: 'lp-devResize', onPointerDown: (event) => beginDevDrag(event, id, 'resize'), onKeyDown: (event) => nudgeDevBox(event, id, 'resize'), 'aria-label': t('devResizeHint') + ' ' + label, title: t('devResizeHint') + '（方向键微调，Shift 加速）' }),
+          );
+        }),
+      ) : null;
+      const tagsPanel = h('section', { className: 'lp-tagsCard', 'aria-label': t('tabTags'), ...devBoxProps('tags') },
         h('div', { className: 'lp-tagsHead' },
           h('div', { className: 'lp-tagsHeading' },
             h('span', { className: 'lp-tagsTitle' }, t('tabTags')),
@@ -2567,12 +2741,32 @@ window.__ModuleLoader__.load({
                 scanning ? h('span', { className: 'lp-spinner' }) : h(Icon, { name: 'refresh', size: 16 }),
                 ((view === 'tags' ? tagRefreshing : refreshing)) ? t('refreshing') : t('refresh'),
                 ),
+                h('button', {
+                  type: 'button',
+                  className: 'lp-btn lp-btnGhost lp-devToggle',
+                  'data-active': devMode ? 'true' : 'false',
+                  'aria-pressed': devMode ? 'true' : 'false',
+                  onClick: toggleDevMode,
+                  title: t('devHint'),
+                }, h(Icon, { name: 'sliders', size: 16 }), t('devMode')),
               ),
             ),
-            h('div', { className: 'lp-workspace' },
+            devMode
+              ? h('div', { className: 'lp-devBar', role: 'region', 'aria-label': t('devMode') },
+                h('div', { className: 'lp-devBarText' },
+                  h('strong', null, t('devMode')),
+                  h('span', null, t('devHint')),
+                ),
+                h('div', { className: 'lp-devBarActions' },
+                  h('button', { type: 'button', className: 'lp-btn lp-btnGhost', onClick: resetDevLayout }, t('devReset')),
+                  h('button', { type: 'button', className: 'lp-btn lp-btnPrimary', onClick: () => { setDevMode(false); persistDevMode(false); } }, t('devDone')),
+                ),
+              )
+              : null,
+            h('div', { className: 'lp-workspace', 'data-dev': devMode ? 'true' : 'false', ref: workspaceRef, style: devMode && devLayout ? { height: devWorkspaceHeight } : undefined },
             h('div', { className: 'lp-primary' },
             snapshot !== null
-              ? h('section', { className: 'lp-activeSection', 'aria-label': t('activeHeading') },
+              ? h('section', { className: 'lp-activeSection', 'aria-label': t('activeHeading'), ...devBoxProps('active') },
                 h('div', { className: 'lp-activeHead' }, t('activeHeading')),
                 h('div', { className: 'lp-activeGrid' },
                   SLOT_KEYS.map((slot) => {
@@ -2615,7 +2809,7 @@ window.__ModuleLoader__.load({
                 ),
               )
               : null,
-            h('section', { className: 'lp-generateCard', 'aria-label': t('generateLabel') },
+            h('section', { className: 'lp-generateCard', 'aria-label': t('generateLabel'), ...devBoxProps('generate') },
               h('div', { className: 'lp-generateHead' },
                 h('span', { className: 'lp-generateTitle' }, t('generateButton')),
               ),
@@ -2672,6 +2866,7 @@ window.__ModuleLoader__.load({
                 : null,
             ),
             h('section', {
+              ...devBoxProps('edit'),
               className: 'lp-generateCard lp-editCard',
               'aria-label': t('editSectionTitle'),
               ref: editSectionRef,
@@ -2830,7 +3025,7 @@ window.__ModuleLoader__.load({
             tagsPanel,
             ),
             h('div', { className: 'lp-side' },
-            h('section', { className: 'lp-outputCard', 'aria-label': t('latestTitle') },
+            h('section', { className: 'lp-outputCard', 'aria-label': t('latestTitle'), ...devBoxProps('output') },
               h('div', { className: 'lp-outputHead' },
                 h('span', { className: 't' }, h(Icon, { name: 'image', size: 16 }), t('latestTitle')),
                 jobDone
@@ -2903,7 +3098,7 @@ window.__ModuleLoader__.load({
                   )
                   : h('div', { className: 'lp-outputEmpty' }, t('latestEmptyHint'))),
             ),
-            h('section', { className: 'lp-historySection', 'aria-label': t('historyTitle') },
+            h('section', { className: 'lp-historySection', 'aria-label': t('historyTitle'), ...devBoxProps('history') },
               h('div', { className: 'lp-historyHead' },
                 h('div', { className: 'lp-historyHeading' },
                   h('span', { className: 'lp-historyTitle' }, h(Icon, { name: 'image', size: 16 }), t('historyTitle')),
@@ -3035,7 +3230,7 @@ window.__ModuleLoader__.load({
                 : null,
             ),
             ),
-            h('div', { className: 'lp-library' },
+            h('div', { className: 'lp-library', ...devBoxProps('library') },
             h('div', { className: 'lp-libraryHead' },
               h('span', { className: 'lp-libraryTitle' }, t('loraLibrary')),
               h('span', { className: 'lp-libraryCount' }, snapshot ? t('totalCount', { total: items.length }) : ''),
@@ -3166,6 +3361,7 @@ window.__ModuleLoader__.load({
                   ),
             ),
             ),
+            devOverlay,
             ),
           ),
           viewerRecord
