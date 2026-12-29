@@ -156,6 +156,8 @@ window.__ModuleLoader__.load({
         imageFolderLabel: '图片',
         openOutputFolder: '原图文件夹',
         openHistoryFolder: '历史副本',
+        openOutputFolderHint: '在资源管理器中打开原图文件夹（ComfyUI/output/Anima）',
+        openHistoryFolderHint: '在资源管理器中打开历史副本文件夹（LoraPicker_data/history）',
         openFolderFailed: '打开文件夹失败：{message}',
         deleteBatchText: '选中的 {count} 条记录、历史副本和对应原图文件会一起删除，无法恢复；已另存到其他位置的文件不受影响。',
         poseFilter: '按姿势分组筛选',
@@ -395,6 +397,8 @@ window.__ModuleLoader__.load({
         imageFolderLabel: 'Images',
         openOutputFolder: 'Outputs',
         openHistoryFolder: 'History',
+        openOutputFolderHint: 'Open the original outputs folder (ComfyUI/output/Anima) in Explorer',
+        openHistoryFolderHint: 'Open the history copies folder (LoraPicker_data/history) in Explorer',
         openFolderFailed: 'Could not open the folder: {message}',
         deleteBatchText: 'The {count} selected records, their history copies and original output files will be removed permanently. Copies you saved elsewhere are not affected.',
         poseFilter: 'Filter poses by group',
@@ -620,6 +624,7 @@ window.__ModuleLoader__.load({
 .lp-historyHeading { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .lp-historyTitle { color: var(--dsw-alias-label-primary); font-size: 13px; font-weight: 660; line-height: 1.4; }
 .lp-historyCount { color: var(--dsw-alias-label-tertiary); font-size: 11.5px; line-height: 1.5; }
+.lp-historyTools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .lp-historyToggle { min-height: 28px; padding: 0 10px; border-radius: 8px; font-size: 11.5px; }
 .lp-historyEmpty { padding: 10px 2px 2px; color: var(--dsw-alias-label-tertiary); font-size: 12px; line-height: 1.6; }
 .lp-historyGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; margin-top: 10px; }
@@ -2606,15 +2611,29 @@ window.__ModuleLoader__.load({
                   h('span', { className: 'lp-historyTitle' }, '🖼 ' + t('historyTitle')),
                   h('span', { className: 'lp-historyCount' }, t('historyCount', { count: history.length })),
                 ),
-                h('button', {
-                  type: 'button',
-                  className: 'lp-btn lp-btnGhost lp-historyToggle',
-                  onClick: () => {
-                    const next = !historyOpen;
-                    setHistoryOpen(next);
-                    if (next && history.length === 0) loadHistory();
-                  },
-                }, historyOpen ? t('historyCollapse') : t('historyExpand')),
+                h('div', { className: 'lp-historyTools' },
+                  h('button', {
+                    type: 'button',
+                    className: 'lp-btn lp-btnGhost lp-folderBtn',
+                    onClick: () => openFolder('output'),
+                    title: t('openOutputFolderHint'),
+                  }, '📁 ' + t('openOutputFolder')),
+                  h('button', {
+                    type: 'button',
+                    className: 'lp-btn lp-btnGhost lp-folderBtn',
+                    onClick: () => openFolder('history'),
+                    title: t('openHistoryFolderHint'),
+                  }, '🕘 ' + t('openHistoryFolder')),
+                  h('button', {
+                    type: 'button',
+                    className: 'lp-btn lp-btnGhost lp-historyToggle',
+                    onClick: () => {
+                      const next = !historyOpen;
+                      setHistoryOpen(next);
+                      if (next && history.length === 0) loadHistory();
+                    },
+                  }, historyOpen ? t('historyCollapse') : t('historyExpand')),
+                ),
               ),
               historySelected.size > 0
                 ? h('div', { className: 'lp-historyBulk' },
@@ -2833,21 +2852,6 @@ window.__ModuleLoader__.load({
               )
               : null,
             content,
-            h('div', { className: 'lp-folderBar', 'aria-label': t('imageFolderLabel') },
-              h('span', { className: 'lp-folderLabel' }, '📁 ' + t('imageFolderLabel')),
-              h('button', {
-                type: 'button',
-                className: 'lp-btn lp-btnGhost lp-folderBtn',
-                onClick: () => openFolder('output'),
-                title: 'ComfyUI/output/Anima',
-              }, t('openOutputFolder')),
-              h('button', {
-                type: 'button',
-                className: 'lp-btn lp-btnGhost lp-folderBtn',
-                onClick: () => openFolder('history'),
-                title: 'LoraPicker_data/history',
-              }, t('openHistoryFolder')),
-            ),
             h('section', { className: 'lp-mobileCard', 'aria-label': t('mobileTitle') },
               h('div', { className: 'lp-generateHead' },
                 h('span', { className: 'lp-generateTitle' }, t('mobileTitle')),
