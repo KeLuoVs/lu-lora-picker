@@ -641,7 +641,7 @@ window.__ModuleLoader__.load({
 .lp-quickBtn { flex: none; min-height: 36px; padding: 0 16px; }
 
 /* Workspace grid */
-.lp-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 432px; grid-template-areas: "primary side" "library side"; column-gap: 20px; row-gap: 0; align-items: start; }
+.lp-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 432px; grid-template-areas: "primary side" "library library"; column-gap: 20px; row-gap: 0; align-items: start; }
 .lp-primary { grid-area: primary; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .lp-side { grid-area: side; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .lp-library { grid-area: library; min-width: 0; margin-top: 16px; }

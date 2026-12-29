@@ -128,7 +128,7 @@ At ≥1080px the panel is a two-column workbench: the left column holds the curr
 
 ## Layout
 - Shell max-width 1320px; padding 20px with 16–28px side gutters; header margin-bottom 20px.
-- Desktop ≥1080px: `grid-template-columns: minmax(0, 1fr) 432px; column-gap: 20px;` areas `primary side` / `library side`. Primary stack gap 14px; side stack gap 14px. No sticky right column so tall history never traps scroll.
+- Desktop ≥1080px: `grid-template-columns: minmax(0, 1fr) 432px; column-gap: 20px;` areas `primary side` / `library library`: the slots/generate/edit column and the output/history column share the first row, then the LoRA / tag library spans both columns full-width (5 cards per row at 1213px) so no empty right column appears when scrolled down. Primary stack gap 14px; side stack gap 14px. No sticky right column so tall history never traps scroll.
 - <1080px: flex column with order slots → generate → edit → latest output → history → library; mobile web max-width 720px with the same order.
 - Spacing rhythm: 4 / 8 / 12 / 16 / 20 / 28px. Card padding 13–18px. Controls min-height 36px on desktop, 44–46px on phone.
 
