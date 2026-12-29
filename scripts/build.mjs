@@ -19,7 +19,7 @@ function file(relative) {
 
 const manifest = JSON.parse(readFileSync(file('package.json'), 'utf8'))
 check(manifest.name === packageName, 'reserved package name')
-check(manifest.version === '1.2.1', 'package version is 1.2.1')
+check(manifest.version === '1.2.2', 'package version is 1.2.2')
 check(manifest.private === true, 'package is private')
 check(manifest.type === 'module', 'package is native ESM')
 check(manifest.dsh?.bundle?.patch === './cordis.patch.yml', 'bundle patch is declared')
