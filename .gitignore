@@ -3,3 +3,6 @@
 lu_config.json
 lu_config.local.json
 package.json.lu-backup
+
+# Impeccable working artifacts (local screenshots/decision pages, not shipped)
+.impeccable/
