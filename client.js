@@ -1003,21 +1003,21 @@ window.__ModuleLoader__.load({
 .lp-devBarText span { color: var(--lp-text-2); font-size: 12px; line-height: 1.5; }
 .lp-devBarActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .lp-devBarActions .lp-btn { min-height: 32px; padding: 0 12px; border-radius: 8px; font-size: 12px; }
-.lp-workspace[data-dev="true"] { display: block !important; position: relative; overflow: visible; }
-.lp-workspace[data-dev="true"] > .lp-primary,
-.lp-workspace[data-dev="true"] > .lp-side { display: contents; }
-.lp-workspace[data-dev="true"] > .lp-library { margin-top: 0; }
-.lp-workspace[data-dev="true"] .lp-tagsCard { order: initial; margin-bottom: 0; }
-.lp-workspace[data-dev="true"] .lp-generateCard,
-.lp-workspace[data-dev="true"] .lp-tagsCard,
-.lp-workspace[data-dev="true"] .lp-historySection,
-.lp-workspace[data-dev="true"] .lp-outputCard,
-.lp-workspace[data-dev="true"] .lp-mobileCard,
-.lp-workspace[data-dev="true"] .lp-library { margin: 0; }
-.lp-workspace[data-dev="true"] [data-dev-box] { min-width: 0; overflow: auto; }
-.lp-workspace[data-dev="true"] [data-dev-box="tags"] { display: flex; flex-direction: column; overflow: hidden; }
-.lp-workspace[data-dev="true"] [data-dev-box="tags"] .lp-tagsGrid { flex: 1 1 auto; max-height: none; min-height: 0; }
-.lp-workspace[data-dev="true"] [data-dev-box]::-webkit-scrollbar { width: 8px; height: 8px; }
+.lp-workspace[data-layout="custom"] { display: block !important; position: relative; overflow: visible; }
+.lp-workspace[data-layout="custom"] > .lp-primary,
+.lp-workspace[data-layout="custom"] > .lp-side { display: contents; }
+.lp-workspace[data-layout="custom"] > .lp-library { margin-top: 0; }
+.lp-workspace[data-layout="custom"] .lp-tagsCard { order: initial; margin-bottom: 0; }
+.lp-workspace[data-layout="custom"] .lp-generateCard,
+.lp-workspace[data-layout="custom"] .lp-tagsCard,
+.lp-workspace[data-layout="custom"] .lp-historySection,
+.lp-workspace[data-layout="custom"] .lp-outputCard,
+.lp-workspace[data-layout="custom"] .lp-mobileCard,
+.lp-workspace[data-layout="custom"] .lp-library { margin: 0; }
+.lp-workspace[data-layout="custom"] [data-dev-box] { min-width: 0; overflow: auto; }
+.lp-workspace[data-layout="custom"] [data-dev-box="tags"] { display: flex; flex-direction: column; overflow: hidden; }
+.lp-workspace[data-layout="custom"] [data-dev-box="tags"] .lp-tagsGrid { flex: 1 1 auto; max-height: none; min-height: 0; }
+.lp-workspace[data-layout="custom"] [data-dev-box]::-webkit-scrollbar { width: 8px; height: 8px; }
 .lp-devOverlay { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
 .lp-devFrame { position: absolute; box-sizing: border-box; border: 1.5px dashed var(--lp-blue); border-radius: 14px; pointer-events: none; }
 .lp-devMove { position: absolute; left: 10px; top: -12px; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border: 1px solid var(--lp-blue); border-radius: 999px; background: var(--lp-blue); color: var(--lp-on-blue); font-size: 11px; font-weight: 650; line-height: 1; white-space: nowrap; cursor: grab; pointer-events: auto; box-shadow: var(--lp-shadow-sm); touch-action: none; user-select: none; }
@@ -2594,11 +2594,11 @@ window.__ModuleLoader__.load({
       }
       function devBoxProps(id) {
         const props = { 'data-dev-box': id };
-        if (!devMode || !devLayout || !devLayout[id]) return props;
+        if (!devLayout || !devLayout[id]) return props;
         const box = devLayout[id];
-        return { ...props, style: { position: 'absolute', left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px', zIndex: id === devActiveId ? 6 : 1 } };
+        return { ...props, style: { position: 'absolute', left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px', zIndex: devMode && id === devActiveId ? 6 : 1 } };
       }
-      const devWorkspaceHeight = devMode && devLayout ? Math.max(640, ...Object.values(devLayout).map((box) => (box && typeof box.y === 'number' ? box.y + box.h : 0))) + 28 : undefined;
+      const devWorkspaceHeight = isCompleteDevLayout(devLayout) ? Math.max(640, ...Object.values(devLayout).map((box) => (box && typeof box.y === 'number' ? box.y + box.h : 0))) + 28 : undefined;
       const devOverlay = devMode && devLayout ? h('div', { className: 'lp-devOverlay' },
         DEV_BOX_IDS.map((id) => {
           const box = devLayout[id];
@@ -2768,7 +2768,7 @@ window.__ModuleLoader__.load({
                 ),
               )
               : null,
-            h('div', { className: 'lp-workspace', 'data-dev': devMode ? 'true' : 'false', ref: workspaceRef, style: devMode && devLayout ? { height: devWorkspaceHeight } : undefined },
+            h('div', { className: 'lp-workspace', 'data-dev': devMode ? 'true' : 'false', 'data-layout': isCompleteDevLayout(devLayout) ? 'custom' : 'standard', ref: workspaceRef, style: isCompleteDevLayout(devLayout) ? { height: devWorkspaceHeight } : undefined },
             h('div', { className: 'lp-primary' },
             snapshot !== null
               ? h('section', { className: 'lp-activeSection', 'aria-label': t('activeHeading'), ...devBoxProps('active') },
