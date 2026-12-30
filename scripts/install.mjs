@@ -50,24 +50,43 @@ function ps(command) {
   } catch { return '' }
 }
 
+function sh(command) {
+  if (process.platform === 'win32') return ''
+  try {
+    return String(spawnSync('sh', ['-c', command], { encoding: 'utf8', timeout: 15000 }).stdout || '').trim()
+  } catch { return '' }
+}
+
 function findComfy() {
   const candidates = []
   if (flags['comfy-dir']) candidates.push(flags['comfy-dir'])
   if (process.env.LU_COMFY_DIR) candidates.push(process.env.LU_COMFY_DIR)
   if (process.env.COMFYUI_DIR) candidates.push(process.env.COMFYUI_DIR)
   // A running ComfyUI tells us exactly where it lives.
-  const running = ps("Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" | Where-Object { $_.CommandLine -match 'main\\.py' } | Select-Object -First 1 -ExpandProperty ExecutablePath")
-  if (running && exists(running)) {
-    const dir = path.dirname(running)
-    candidates.push(path.resolve(dir, '..', '..'), path.dirname(dir))
+  if (process.platform === 'win32') {
+    const running = ps("Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" | Where-Object { $_.CommandLine -match 'main\\.py' } | Select-Object -First 1 -ExpandProperty ExecutablePath")
+    if (running && exists(running)) {
+      const dir = path.dirname(running)
+      candidates.push(path.resolve(dir, '..', '..'), path.dirname(dir))
+    }
+  } else {
+    // macOS / Linux: ask ps for the command line of a running ComfyUI and read the script path.
+    const line = sh("ps -axo command= | grep -E 'main\\.py' | grep -v grep | head -n 3").split('\n').map((s) => s.trim()).filter(Boolean)[0] || ''
+    const match = /(?:^|\s)(\S*main\.py)(?:\s|$)/.exec(line)
+    if (match && match[1] && match[1].startsWith('/')) candidates.push(path.dirname(match[1]))
   }
   const homeDirs = ['ComfyUI', 'comfy/ComfyUI', 'Documents/ComfyUI', 'AI/ComfyUI', 'StableDiffusion/ComfyUI', 'AppData/Local/Programs/ComfyUI', 'ComfyUI_windows_portable/ComfyUI']
   for (const rel of homeDirs) candidates.push(path.join(home, rel))
-  const drives = []
-  for (let c = 67; c <= 90; c += 1) drives.push(String.fromCharCode(c) + ':/')
-  for (const d of ['E:/', 'D:/', 'C:/', 'F:/', 'G:/']) if (!drives.includes(d)) drives.push(d)
-  for (const d of drives) {
-    for (const rel of ['ComfyUI', 'AI/ComfyUI', 'AI/ComfyUI_windows_portable/ComfyUI', 'StableDiffusion/ComfyUI', 'Tools/ComfyUI', 'Apps/ComfyUI', 'ComfyUI_windows_portable/ComfyUI']) candidates.push(d + rel)
+  if (process.platform === 'win32') {
+    const drives = []
+    for (let c = 67; c <= 90; c += 1) drives.push(String.fromCharCode(c) + ':/')
+    for (const d of ['E:/', 'D:/', 'C:/', 'F:/', 'G:/']) if (!drives.includes(d)) drives.push(d)
+    for (const d of drives) {
+      for (const rel of ['ComfyUI', 'AI/ComfyUI', 'AI/ComfyUI_windows_portable/ComfyUI', 'StableDiffusion/ComfyUI', 'Tools/ComfyUI', 'Apps/ComfyUI', 'ComfyUI_windows_portable/ComfyUI']) candidates.push(d + rel)
+    }
+  } else {
+    for (const rel of ['Applications/ComfyUI.app/Contents/Resources/ComfyUI', 'Applications/ComfyUI.app/Contents/Resources/ComfyUI/ComfyUI', 'ComfyUI_windows_portable/ComfyUI']) candidates.push(path.join(home, rel))
+    for (const rel of ['/opt/ComfyUI', '/usr/local/ComfyUI', '/opt/ComfyUI/ComfyUI', '/Applications/ComfyUI.app/Contents/Resources/ComfyUI']) candidates.push(rel)
   }
   for (const c of candidates) {
     if (!c) continue
@@ -87,8 +106,13 @@ function findPython(comfyDir) {
     path.join(comfyDir, 'venv', 'bin', 'python'),
   ].filter(Boolean)
   for (const c of candidates) if (exists(c)) return path.resolve(c)
-  const which = spawnSync(process.platform === 'win32' ? 'where.exe' : 'which', ['python'], { encoding: 'utf8' })
+  const which = spawnSync(process.platform === 'win32' ? 'where.exe' : 'which', [process.platform === 'win32' ? 'python' : 'python3'], { encoding: 'utf8' })
   const first = String(which.stdout || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean).find((p) => exists(p))
+  if (!first && process.platform !== 'win32') {
+    const which2 = spawnSync('sh', ['-c', 'command -v python || true'], { encoding: 'utf8' })
+    const alt = String(which2.stdout || '').trim()
+    if (alt && exists(alt)) return path.resolve(alt)
+  }
   return first ? path.resolve(first) : candidates[0]
 }
 

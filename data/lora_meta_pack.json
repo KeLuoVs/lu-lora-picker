@@ -1,0 +1,1065 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-30",
+ "note": "Curated LoRA metadata for 鹿Lu. Text fields only: title/category/base/weight/accent/triggers. No model files, covers or notes. Matched by SHA-256 of the .safetensors file, then by filename.",
+ "entries": {
+  "8133cc0d8d49b34783b15b3773c22db8969432273866974a4269579b52ac29cd": {
+   "title": "蓝色星原：旅谣 美术风格（Azur Promilia artstyle）",
+   "category": "画风 · 蓝色星原",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#5ec8ff",
+   "triggers": [
+    "@azur promilia"
+   ]
+  },
+  "02c7e383c8bc0d4123272c5337df4f92aa472231059773113bc1304b2e2c985a": {
+   "title": "Xelsword Style · Soft shading",
+   "category": "画风 · 成人向软阴影",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#67e8f9",
+   "triggers": [
+    "@xel"
+   ]
+  },
+  "6c9fd1c14116cccb40b9dd273f60bcb19b688182ab9a5be968e348b00314e934": {
+   "title": "Soft 3D Style",
+   "category": "画风 · 3D/半写实",
+   "base": "Anima Base v1.0",
+   "weight": 0.65,
+   "accent": "#fcd34d",
+   "triggers": [
+    "3d"
+   ]
+  },
+  "d6b1b9457a66276d25e661f6c1007d1009c9bc187cfd0f3b1e15cc78657133b8": {
+   "title": "流萤 Firefly / Hotaru（Anima v1.0 · 5 段触发）",
+   "category": "角色 · 星穹铁道",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#8ee7ff",
+   "triggers": [
+    "firefly(hsr), 1girl, grey hair, medium breasts, long hair, bangs, hair between eyes, blue eyes, multicolored eyes, hairband, black hairband",
+    "defaultoutfit, dress, skirt, long sleeves, thighhigh, zettai ryouiki, thigh boots",
+    "uniformoutfit, dark blue blazer, open blazer, jacket, open jacket, white shirt, shirt, neck ribbon, ribbon, green skirt, belt, black thighhigh, brown shoes, hair ornament, buttons",
+    "casualoutfit, white ribbed sweater, black pleated skirt, loose socks, brown shoes",
+    "skinsuitoutfit, white bodysuit, bodysuit, white heels"
+   ]
+  },
+  "f517e791fadba65eaa6e90fcb29984c26f11d1ce094c5ed38c14cb2aec043d82": {
+   "title": "Anime in real",
+   "category": "画风 · 写实融合",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#67e8f9",
+   "triggers": [
+    "@Ani3rel"
+   ]
+  },
+  "07ef682bb071079db89178636c8752fb64502dc3e416cef88ba58903d8e03cf7": {
+   "title": "明日方舟 CG 画风（Arknights CG style）",
+   "category": "画风 · 明日方舟",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#5ec8ff",
+   "triggers": [
+    "Arknights cg"
+   ]
+  },
+  "aaacb54b78205f723d5f56b1c346333cda7357bdb7e82b13f7168a44e4f6f50f": {
+   "title": "CAT SS - Citron Secret Styles",
+   "category": "画风 · 复古可爱",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#67e8f9",
+   "triggers": [
+    "c1tr0n"
+   ]
+  },
+  "783a98da3573c3d1cdd176987148e318ccfb1f93aaf30b4ab88d9732f633ab05": {
+   "title": "伊洛伊 Iroi · 3 套服装（Anima v1.0）",
+   "category": "角色 · 异环",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#86efac",
+   "triggers": [
+    "sheep girl, green hair, long hair, ahoge, sheep ears, animal ears, horns, sheep horns, curled horns, pink eyes, purple eyes",
+    "iroi \\(NTE\\), wavy hair, hair intakes, halo, black horns, white dress, sleeveless, coat on shoulders, white coat, black choker, black collar, elbow gloves, fingerless gloves, garter straps, white thighhighs, toeless legwear, stirrup legwear, anklet, bare shoulders",
+    "iroi summer \\(NTE\\), braid, hair between, white bikini, swimsuit, crop top, detached sleeves, short sleeves, pink choker, sandals, bare legs, bare shoulders, navel",
+    "iroi pijama \\(NTE\\), crossed bangs, very long hair, bonnet, white headwear, frilled headwear, white shirt, sleeveless shirt, frilled shirt, blue skirt, frilled skirt, blue bowtie, blue bow, blue ribbon, bare arms"
+   ]
+  },
+  "d7e6e57de0f3d96d96c43f7af67427ebb0c53d739aeff77ef85da5e3f0df6c18": {
+   "title": "安魂曲 Lacrimosa（Anima v1.0 · 198MB 版）",
+   "category": "角色 · 异环",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#5ec8ff",
+   "triggers": [
+    "lacrimosa, black hair, split-color hair, streaked hair, twintails, long hair, ahoge, x hair ornament, heart hair ornament, red eyes, red jacket, puffy long sleeves, white shirt, collared shirt, nail polish, red nails, blue nails, black skirt, layered skirt, black pantyhose, black footwear, shoes"
+   ]
+  },
+  "f692fcca8887c8f25c6bf439d78b0c299aca955914bac7c6a7de2dbe317814ce": {
+   "title": "NTE 画风 LoRA（@nte）",
+   "category": "画风 · 异环",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#f472b6",
+   "triggers": [
+    "@nte"
+   ]
+  },
+  "b232de09a0eca6e785055b17758d038c3c83f1e0da640b5ae13b14567fb7f230": {
+   "title": "娜娜莉 Nanally（Anima v1.0 · 198MB 版）",
+   "category": "角色 · 异环",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#8ee7ff",
+   "triggers": [
+    "animal ears, red hair, long hair, ahoge, cat hair ornament, x hair ornament, red eyes, round eyewear, black choker, hood, black jacket, open jacket, long sleeves, armband, brooch, stuffed toy, black necktie, white shirt, collared shirt, black belt, red skirt, pleated skirt, tail, cat ear legwear, kneehighs, white socks, black footwear, strappy heels"
+   ]
+  },
+  "f85314fa48d6ce95b3ec3e05fed1f2e694be0625857f1f2b41cabb16c1353358": {
+   "title": "偏写实 2.5D（@d3d）",
+   "category": "画风 · 2.5D",
+   "base": "Anima Base v1.0",
+   "weight": 0.65,
+   "accent": "#6ab7ff",
+   "triggers": [
+    "@d3d"
+   ]
+  },
+  "a180e2bdd06f2b7455c789c729533ac921da29f0739a3e60861cf2725252b4bb": {
+   "title": "花火 Sparkle（星穹铁道）",
+   "category": "角色 · 崩铁",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff5c8a",
+   "triggers": [
+    "sparklehsr, 1girl, small_breasts, symbol-shaped_pupils, purple_eyes, pink_eyes, very_long_hair, black_hair, gradient_hair, multicolored_hair, twintails, bangs, sidelocks, hair_between_eyes, blunt_bangs, red_fingernails, fox_mask, mask_on_head, single_black_glove, sandals, hair_ornament, red_kimono, short_kimono, sash, obi, choker, red_dress, tattoo, neck_bell, hair_flower, hair_ribbon, collarbone, jewelry, asymmetrical_sleeves, bracelet, red_ribbon",
+    "sparxiewrsg, 1girl, small_breasts, symbol-shaped_pupils, purple_eyes, pink_eyes, very_long_hair, white_hair, grey_hair, multicolored_hair, streaked_hair, braid, bangs, facial_mark, black_gloves, white_skirt, black_footwear, long_sleeves, boots, wide_sleeves, dress, hat, bare_shoulders, frills, clothing_cutout, socks, red_shirt, single_glove, shoulder_cutout, shirt, black_headwear, mini_hat, bow, collarbone, choker, rabbit_eared_hat"
+   ]
+  },
+  "1116d4646aa2813fb17c015fa7022cafb30efeadc9934eb68346ff4002bfd696": {
+   "title": "Visual Novel Backgrounds",
+   "category": "画风 · 场景美术",
+   "base": "Anima Base v1.0",
+   "weight": 0.65,
+   "accent": "#fda4af",
+   "triggers": [
+    "VNsprite, visual novel style, background"
+   ]
+  },
+  "2355b1e686a38a9a9caf58e3203438f6012952685998c1cf417e966095f1d237": {
+   "title": "平涂可爱风（@ypuddinneko）",
+   "category": "画风 · 平涂可爱",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff9bd2",
+   "triggers": [
+    "@ypuddinneko"
+   ]
+  },
+  "35ab59e4ff47baf531e80b887645fc5604955b4cdd557f358f0ab6e2bd3f07ea": {
+   "title": "贝克辛斯基画风（Zdzisław Beksiński）",
+   "category": "画风 · 暗黑超现实",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#7dd3fc",
+   "triggers": [
+    "@Zdzislaw Beksinski",
+    "painting \\(medium\\)",
+    "acrylic paint \\(medium\\)",
+    "horror \\(theme\\)",
+    "traditional media",
+    "scenery"
+   ]
+  },
+  "30d72d8a5b7a9217c4ab9c586786783eba390172195bad4888383d77be2888a2": {
+   "title": "菲比 Phoebe（鸣潮）",
+   "category": "角色 · 鸣潮",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#7dd3fc",
+   "triggers": [
+    "wwpheeb, very long hair, blonde hair, blunt bangs, blue eyes, multicolored eyes, hair ribbon, x hair ornament, one side up, small breasts",
+    "defpibww, white hairband, black ribbon, white headwear, sun hat, crown of thorns, black collar, puritan collar, white jacket, double-breasted, capelet, long sleeves, black gloves, half-gloves, layered sleeves, pinstripe sleeves, buttons, blue brooch, blue ribbon, pinstripe pattern, blue sash, shoulder sash, fringe-trimmed sash, gold trim, medallion, waist chain, jewelry, white skirt with black details, high-waist skirt, white pantyhose, thighband pantyhose, tacet mark (wuthering waves), leg tattoo, white footwear, staff with golden bird",
+    "slrpibww, crown braid, streaked hair, hair ribbon, hair bow, beret, blue headwear, white flower, serafuku, collarbone, white shirt, cropped shirt, frilled shirt collar, light blue bowtie, striped bowtie, collarbone, blue sailor collar, frilled sailor collar, frilled sleeves, lace trim, frilled skirt, flower print, pinstripe bow, puffy long sleeves, star (symbol), blue ribbon, light blue skirt, high-waist skirt, layered skirt, polka dot petticoat, white skirt, belt buckle, black belt, tacet mark (wuthering waves), leg tattoo, white socks, frilled socks, bobby socks, shoes, black footwear, doily, bird on hand, holding basket, picnic basket, blue bird",
+    "sprpibww, twin braids, hair bow, hat ribbon, hat ornament, hat flower, beige hat, white flower, yellow flower, white dress, sleeveless dress, frilled dress, long dress, sundress, white shirt, plaid dress, lace-trimmed dress, layered dress, see-through dress layer, open jacket, blue jacket, cropped jacket, aqua jacket, frilled jacket, choker, black neck ribbon, aqua ribbon, lace trim, long sleeves, sleeves past wrists, black ribbon, shoes, high heels, aqua footwear",
+    "sumpibww, hair ornament, hair flower, hat ribbon, frilled headwear, hat bow, sun hat, yellow headwear, hat flower, white flower, yellow flower, blue dress, vest, yellow shirt, puffy short sleeves, shorts under dress, yellow ribbon, frilled choker, lace-trimmed shorts, white shorts, neck ribbon, blue ribbon, blue choker, black choker, wrist scrunchie, yellow scrunchie, jewelry, white bow, tassel, blue bow, brown footwear, ankle boots, shoulder bag, handbag, brown bag",
+    "idol clothes, twin braids, hair bow, bonnet, white hairband, earpiece, headset, earrings, blue bow, white bow, white dress, buttons, sleeveless dress, side braids, shorts under dress, detached collar, white gloves, yellow wristband, white belt, white shorts, overskirt, layered skirt, pleated dress, shorts under skirt, white bowtie, striped ribbon, sun brooch, necklace, jewelry, star (symbol), shoulder chain, cord chain, heart ornament, tacet mark (wuthering waves), leg tattoo, white footwear, knee boots"
+   ]
+  },
+  "319b106a6e84501a8e884ee64b99c73de8cd2a6c11db6189d00fba36e26f431c": {
+   "title": "阿比 Abby（蓝色星原：旅谣）",
+   "category": "角色 · 蓝色星原",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#f472b6",
+   "triggers": [
+    "abby \\(azur promilia\\)",
+    "blue hair, blue eyes, long hair, twintails, white dress, blue dress, white gloves, elbow gloves, white pantyhose, horns, hair ornament"
+   ]
+  },
+  "44d3ad56045072c25aa2748e575e2e830ab897b8a821c7caf1a99662076c95f7": {
+   "title": "爱弥斯 Aemeath（鸣潮）",
+   "category": "角色 · 鸣潮",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#f472b6",
+   "triggers": [
+    "aemeath \\(wuthering waves\\)"
+   ]
+  },
+  "9a2405ece4274f4f49d046af6ee17006e5fe2483f0bf97ca91d0ed57b6626c2c": {
+   "title": "明音凛 Akane Rin（Anima v1.0 · 弹吉他）",
+   "category": "角色 · 异环",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff9e7d",
+   "triggers": [
+    "akanente",
+    "long hair, light orange hair, peach hair, pink eyes, purple eyes, red hair ribbon, black hairband"
+   ]
+  },
+  "2b7e8588f429e9be2a34f07822345ba2eaabbda47282e708baa59ff0742b497d": {
+   "title": "安洁莉娜 Angelina（akilora 版）",
+   "category": "角色 · 明日方舟",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#b48cff",
+   "triggers": [
+    "akilora-Angelina-Arknights"
+   ]
+  },
+  "3c4dd6f751eaa0339366a3f7fa62258874bfa02aafffa28c0b91a3e71cb1dd59": {
+   "title": "陈 Ch'en（akilora 版）",
+   "category": "角色 · 明日方舟",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ffd166",
+   "triggers": [
+    "akilora-Ch-en-Arknights"
+   ]
+  },
+  "10cf9196010766e3a62c03523afc183a5091ebdf9cd59eba9816070eaeb72b1d": {
+   "title": "黍 Shu（akilora 版）",
+   "category": "角色 · 明日方舟",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#f472b6",
+   "triggers": [
+    "akilora-Shu-Arknights"
+   ]
+  },
+  "d133f52309db801357afa289cf60df233ae5ddfb0a94e7b04f2ec72c57cddb02": {
+   "title": "德克萨斯 Texas（akilora 版）",
+   "category": "角色 · 明日方舟",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff7eb6",
+   "triggers": [
+    "akilora-Texas-Arknights"
+   ]
+  },
+  "2f874cce5fbacd6cd1ae44de30cc399a8d300e495fa1ca6573d0126432a48333": {
+   "title": "阿米娅 Amiya（akilora 版）",
+   "category": "角色 · 明日方舟",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff9e7d",
+   "triggers": [
+    "amiya_arknights"
+   ]
+  },
+  "a2c0574353c9fdcc5c8a41e5a3e6c224106f7cf2129c102de244452398ec8021": {
+   "title": "AniFrame · Anime Through the Lens v2",
+   "category": "画风 · 电影镜头",
+   "base": "Anima Base v1.0",
+   "weight": 0.65,
+   "accent": "#c4b5fd",
+   "triggers": [
+    "@anifr"
+   ]
+  },
+  "532ae5ec6ae5e2fc51abdcdde92a02562b4e3b63a5bfb5bfa713cf8c9f5dd964": {
+   "title": "Flat Color - Style v3",
+   "category": "画风 · 扁平插画",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#fda4af",
+   "triggers": [
+    "flat color",
+    "no lineart"
+   ]
+  },
+  "1b55e40bdb1d0e5a78cb498f245fccfdaae97823265db957d2aabdcf4cd3caf1": {
+   "title": "Anima Turbo 加速 LoRA",
+   "category": "加速",
+   "base": "Anima Base v1.0",
+   "weight": 1,
+   "accent": "#9ddcff",
+   "triggers": []
+  },
+  "48659b6e5d7b0782b4b91c0c56bce37794da704edc1a9a1e986669d0e31af2c2": {
+   "title": "Arcane オクギ（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.95,
+   "accent": "#ff7eb6",
+   "triggers": [
+    "arcaneendfield, 1girl, solo, red thighhighs, forehead mark, black clothes, long coat"
+   ]
+  },
+  "83f60c94ade91e3cf8bf66f88b4a8a2473e69f75138e15884fd590dd1120facc": {
+   "title": "Arclight アークライト（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#b48cff",
+   "triggers": [
+    "arclightendfield"
+   ]
+  },
+  "9a4feca514d09164fadfcbb8e9cc096471aa9ecc601bccb0151660733c44a4fe": {
+   "title": "溯光星源 Astgenne the Lightchaser",
+   "category": "角色 · 明日方舟",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#86efac",
+   "triggers": [
+    "astgenne_the_lightchaser",
+    "astgenne_the_lightchaser, goggles, streaked hair, animal ear fluff, blue tail, tail feathers, forked tail, bird_tail"
+   ]
+  },
+  "ff57352a6f6520bfaa686278a19dbe912c74b783798a41d3453906bebdc73948": {
+   "title": "艾维文娜 Avywenna（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ffd166",
+   "triggers": [
+    "avywenna \\(arknights: endfield\\)"
+   ]
+  },
+  "6e0561f7d57cb064db9549b11d6b00253834feb44872864570bd9cd5e962f3ea": {
+   "title": "露米 Lumi（Azur Promilia · 33MB 轻量版）",
+   "category": "角色 · 蓝色星原",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff9e7d",
+   "triggers": [
+    "lumi",
+    "pointy ears, long hair, blonde hair, green hair, gradient hair, multicolored hair, purple eyes, white dress, fairy wings, barefoot, fairy, hair flower"
+   ]
+  },
+  "8e6cd66eafc542db038f46899be2ab536fe0cfb7416f6ee0df73b880a533237e": {
+   "title": "刻俄柏 ceobe（作者标注 Arknights: Endfield）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.9,
+   "accent": "#ff9e7d",
+   "triggers": [
+    "ceobe"
+   ]
+  },
+  "439c55153ee7a48214fa35d8a75526961f0b2dd8489ccd541fed76944505fcb8": {
+   "title": "藿藿 Huohuo（2 套服装 · Anima v1.0）",
+   "category": "角色 · 星穹铁道",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff9e7d",
+   "triggers": [
+    "Huohuo, 1girl, solo, long green hair, ahoge, fox ears, fox tail, green eyes, fox girl, hair ornament, hat, bare shoulders, long sleeves, shorts, yin yang",
+    "Huohuo, 1girl, solo, long green hair, ahoge, fox ears, fox tail, green eyes, fox girl, hair ornament, black headwear, bare shoulders, green bikini, bracelet, sandals"
+   ]
+  },
+  "8dc26e6cedd20b53f2cf1da2ab3e0cc93cd9598b91a5e2ba9d3baab96fe1be1b": {
+   "title": "千咲 Chisa（鸣潮）",
+   "category": "角色 · 鸣潮",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#fca5a5",
+   "triggers": [
+    "chisawuwa, baseout",
+    "chisawuwa, parfaitout",
+    "chisawuwa, concertout"
+   ]
+  },
+  "9b9c840360b19f777d0701701ac5c3c83d39117a6237e7b944bfcf7df95cee95": {
+   "title": "赛飞儿 Cipher（Anima v1.0）",
+   "category": "角色 · 星穹铁道",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#b48cff",
+   "triggers": [
+    "cipher \\(honkai: star rail\\)"
+   ]
+  },
+  "2397af19f7fb931c8d6867837ec8a6293a023df52faf4217dfff252be214abe0": {
+   "title": "克拉蕾特 Claret Flint（绝区零）",
+   "category": "角色 · 绝区零",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#b48cff",
+   "triggers": [
+    "claretzzz"
+   ]
+  },
+  "4560aeb06ab90efc5414cfb7390d456dec9aacfaf6ff15d32f3eb21714866238": {
+   "title": "Dark Art Style",
+   "category": "画风 · 暗黑厚涂",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#86efac",
+   "triggers": [
+    "dark_art_style"
+   ]
+  },
+  "90832cb7bda9f6029947de462b1e07a80e2fc0898eaff5388bb59f48aadbcbeb": {
+   "title": "艾尔妲·挽昼 Eldreda Sunbringer（绝区零）",
+   "category": "角色 · 绝区零",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#86efac",
+   "triggers": [
+    "eldredazzz",
+    "eldredamoonlit"
+   ]
+  },
+  "dbb8668edad13bbd6bc94be37e7714f7f7a08813a8aeb66eb499a02fdd7c8281": {
+   "title": "女管理员 Endministrator（akilora 版）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#93c5fd",
+   "triggers": [
+    "endministrator_arknights"
+   ]
+  },
+  "f89cdee3d66ab31e0353c903ad36cbc249f29c6fd2dccdf699f3164ea00d7dbf": {
+   "title": "女管理员 Endministrator（终末地）",
+   "category": "角色 · 明日方舟终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.9,
+   "accent": "#ffd166",
+   "triggers": [
+    "female endministrator \\(arknights: endfield\\)"
+   ]
+  },
+  "71dd9401280ca2138ce00a04565e2210007936cd521c5d34e160379033c0c425": {
+   "title": "新约能天使 Exusiai · The New Covenant",
+   "category": "角色 · 明日方舟",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ffd166",
+   "triggers": [
+    "exusiai the new covenant \\(the legend seeker\\) \\(arknights\\), 1girl, orange eyes, red hair, halo, black hat, black jacket, red cape, black dress, black gloves, brown thigh boots"
+   ]
+  },
+  "b683ad3f8e0d1f3914a53787fa0afe5d3ce150a7655921a85ff8431a9f3d2c9c": {
+   "title": "枫糖 Fengtang（蓝色星原：旅谣）",
+   "category": "角色 · 蓝色星原",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff9e7d",
+   "triggers": [
+    "fengtang",
+    "blonde hair, cat ears, ahoge, double bun, long hair, fur trim, animal ear fluff, cat tail, detached sleeves, wide sleeves, white shorts, short shorts, crop top, hair flower, paw gloves, fingerless gloves"
+   ]
+  },
+  "de870900f385bb057d4d3d4cf5788168a1be799c345ab8ef011ca67f6085f988": {
+   "title": "FKEY Style",
+   "category": "画风 · 日系清透",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#5ec8ff",
+   "triggers": []
+  },
+  "1cd62b124e79cb2c25ad0ccd82c15f49a39b8a0f309925f23a279d34723dc6ee": {
+   "title": "萤石 Fluorite（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#7dd3fc",
+   "triggers": [
+    "fluorite \\(arknights\\), 1girl, green eyes, green hair, hood up, white jacket, black bodysuit, black gloves"
+   ]
+  },
+  "77c8b0c6dbd948f17e7fa379c3bc353ca8c89c9c7f4fb0aaa8184bcd1801f151": {
+   "title": "洁尔佩塔 Gilberta（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#86efac",
+   "triggers": [
+    "gilbertaendfield"
+   ]
+  },
+  "de6245898082dd486463c1fafa1c9c0a11653c433b397002fadf59c4a6ebd518": {
+   "title": "寒悠悠 Han Youyou（蓝色星原丨系列）",
+   "category": "角色 · 蓝色星原",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#b48cff",
+   "triggers": [
+    "hanyouyou",
+    "brown hair, very long hair, bangs, side braid, hair bun, hair stick, tassel, hair ornament, white skirt, black dress, black thighhighs, knee boots"
+   ]
+  },
+  "6e349f19984a15b58ccaad44b4354fb40a3976e98625805ab9eeab06d5bbc0cb": {
+   "title": "阳子 hrn_yc Style · 1990s 复古赛璐璐",
+   "category": "画风 · 复古赛璐璐",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#f0abfc",
+   "triggers": [
+    "hrn_yc Style"
+   ]
+  },
+  "0b11a7edb3f747ff3cc8f949f18ef0a37a7d6ec64b69bc5119b06481de24fdd9": {
+   "title": "心 Hsin（鸣潮）",
+   "category": "角色 · 鸣潮",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff9e7d",
+   "triggers": [
+    "hsinwuwa",
+    "hsinmoon"
+   ]
+  },
+  "f2be5722164be4aeae139b9a9c477ad503d8c65f35e7c6c3f6c9bf0d1412970f": {
+   "title": "星穹铁道 SOTA 画风（hsr_style · Anima）",
+   "category": "画风 · 星穹铁道",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#e0c4ff",
+   "triggers": [
+    "hsr_style"
+   ]
+  },
+  "92fc56bd1fde7d6e673a1e17572e9f1b0a936e68cba26ce03a8aef9326590cf6": {
+   "title": "风堇 Hyacine（2 套服装 · Anima v2.0）",
+   "category": "角色 · 星穹铁道",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#5ec8ff",
+   "triggers": [
+    "hyacine \\(honkai: star rail\\)",
+    "hyacine \\(warm cotton skies\\) \\(honkai: star rail\\)"
+   ]
+  },
+  "4d7fac54ec3a58fc2b1403507d70c79ff7678b5a3ac15342d3221430592e05ae": {
+   "title": "颉 Jie（Anima v1.1）",
+   "category": "角色 · 明日方舟",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff7eb6",
+   "triggers": [
+    "jie, jie_default, jie_(arknights)"
+   ]
+  },
+  "3317c01e85ff3f22efe66e220a3530db419ecd22f581d694f8a7b1a9769873a8": {
+   "title": "凯 Kay（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 1,
+   "accent": "#93c5fd",
+   "triggers": [
+    "kay \\(arknights: endfield\\)"
+   ]
+  },
+  "21e40e703b80224e689b91058d3cae10bc048c1bae92c6d30bb2871ab6e08f05": {
+   "title": "莱瓦汀 Laevatain（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff7eb6",
+   "triggers": [
+    "laevatainendfield"
+   ]
+  },
+  "515b6fd12b5435cf82428f5c36156d6b8b6b286fbdeada563acd314bb6fa264e": {
+   "title": "梨诺 Liino（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ffd166",
+   "triggers": [
+    "liinoendfield, brown thighhighs, star-shaped pupils, purple eyes, demon tail"
+   ]
+  },
+  "762ed0947d667fb3eacebfb50dad7e7161ae0b40979fcc01c9de1dba6fb9561c": {
+   "title": "琳德维恩 Lindverne Sunbringer（绝区零）",
+   "category": "角色 · 绝区零",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff9e7d",
+   "triggers": [
+    "lindverne sunbringer",
+    "lindverne sunbringer \\(moonlit promenade\\)"
+   ]
+  },
+  "69b4e59379713e8a35298972ccdb988f86942d753d83f7565c5f3197a11353eb": {
+   "title": "灵可 Linko（Anima v1.0 · 赛博街头）",
+   "category": "角色 · 异环",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#b48cff",
+   "triggers": [
+    "linkonte",
+    "short hair, pink hair, multicolored hair, streaked hair, yellow eyes, green eyes, animal ear headphones, blue jacket, teal jacket, black shirt, denim shorts, short shorts, pink socks"
+   ]
+  },
+  "ca59d1d88d4d26b1a6d93cbb5868cdd604885e352bdab7e226ec88e42de871c0": {
+   "title": "逻各斯 Logos（明日方舟）",
+   "category": "角色 · 明日方舟",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#fca5a5",
+   "triggers": [
+    "logos \\(arknights\\), head wings, horns, mole under eye, pointy ears, earrings, black jacket, black pants, black gloves, bracelet, black boots",
+    "logos \\(radiant serenity\\) \\(arknights\\), head wings, horns, mole under eye, pointy ears, single earring, black jacket, off shoulder, two tone shirt, white ascot, black pants, black gloves, jewelry, black shoes",
+    "logos \\(npc\\) \\(arknights\\), head wings, horns, mole under eye, pointy ears, earrings, black cape, black shirt, cleavage cutout, black pants, black gloves, black shoes"
+   ]
+  },
+  "3ffcd1ec1b5e4f026652770c29a0a65e904fb1892786317c4a383d2b4e931956": {
+   "title": "弭弗 Mi Fu（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#f472b6",
+   "triggers": [
+    "mi fu \\(arknights\\), 1girl, pink hair, white jacket, red shirt, black shorts, red gloves, green thighhighs"
+   ]
+  },
+  "b2cd740633c66aa6ceb91adbcbd71bd22946e02f8b6d1994b863122f3390d0ae": {
+   "title": "米米诺 Mimino（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#fca5a5",
+   "triggers": [
+    "miminuo"
+   ]
+  },
+  "5c38c532e5995f0405e1b13c1e239d44ec58d3e50e457fa7c3902afb5938a704": {
+   "title": "米蒂 Mitty（蓝色星原丨系列）",
+   "category": "角色 · 蓝色星原",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#86efac",
+   "triggers": [
+    "mitty",
+    "very long hair, long hair, bangs, sidelocks, hair between eyes, hair ornament, gem, black skirt, pleated skirt, miniskirt, crop top, midriff, navel, bare shoulders, sleeveless, asymmetrical legwear, black thighhighs, single thighhigh, sandals"
+   ]
+  },
+  "ccf58878bfee78582039c4f35b5e2da033ca009545ae167b3c3549dd5647a287": {
+   "title": "AI styles dump（MIO · Anima b1 v6）",
+   "category": "画风 · 风格大杂烩",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#86efac",
+   "triggers": [
+    "@style_name"
+   ]
+  },
+  "7cde06960f410f99663d9ab47a9caddaa030c1bddc9f677dcdc801886fd659c6": {
+   "title": "末音 Morwyn（Azur Promilia · Anima v1.0）",
+   "category": "角色 · 蓝色星原",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ffd166",
+   "triggers": [
+    "morwyn azur promilia"
+   ]
+  },
+  "47e626d724dcc02ba53643543f9246b46cda0b3ab281991aeee5ad2c2efac983": {
+   "title": "聂菲斯 Nefarith（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#fca5a5",
+   "triggers": [
+    "nefarithendfield, red eyes"
+   ]
+  },
+  "0f7ebc8c572044b8a22d2788f2f39400653eb2f92886bd5685444620fef7664b": {
+   "title": "虚照 Nihilux / 星神阿哈（崩坏：星穹铁道）",
+   "category": "角色 · 崩坏：星穹铁道",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#f472b6",
+   "triggers": [
+    "nihilux \\(honkai: star rail\\)",
+    "nihilux \\(aeon aha\\) \\(honkai: star rail\\)",
+    "nihilux \\(aeon aha\\) \\(star lotto\\) \\(honkai: star rail\\)"
+   ]
+  },
+  "6aeba3b1a161df4dbc792171e76b6e8d27126f66ad67ea5faa364dcbb6b65d0b": {
+   "title": "OHmega style",
+   "category": "画风 · 日系清透",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#c4b5fd",
+   "triggers": []
+  },
+  "d12d67d9d41c61465b582a5766ffb58879bea5ce205680a1743b1cb410cf6ac4": {
+   "title": "佩丽卡 Perlica（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#7dd3fc",
+   "triggers": [
+    "perlicaendfield"
+   ]
+  },
+  "d5a9450ad67f2bcbaf638e25f17d2f2e7db5452aa8a22c9ff5fbc1264c0cddee": {
+   "title": "Style > Pika Baka",
+   "category": "画风 · 复古赛璐璐",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#fcd34d",
+   "triggers": [
+    "@pikabaka"
+   ]
+  },
+  "5e9f00209416c6719731883c73b691cddf388a8cf71f95a59eb53a551258cde0": {
+   "title": "星临者 · 绮夜誓仪 Starborn（Anima v1.0）",
+   "category": "角色 · 蓝色星原",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#7dd3fc",
+   "triggers": [
+    "qiyeshiyi, azur promilia, 1girl, solo, light blue hair, ponytail, black hair bow, ahoge, blue streak, blue eyes",
+    "maid, black dress, off-shoulder, white apron, white lace trim, frills, puffy short sleeves, black ribbon, choker, white lace wrist cuffs, white pantyhose, black footwear, mary jane heels, large back bow"
+   ]
+  },
+  "386779bd5fb0405dd12d8f720a1c4282d9a50479d9c87b9e411d7be3bb1f47a1": {
+   "title": "Retro anime style",
+   "category": "画风 · 复古赛璐璐",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#67e8f9",
+   "triggers": [
+    "retro anime style"
+   ]
+  },
+  "3fefb17e977e63fc4986abb0dc5c32d19611d860de30fe60756131f500ea3b40": {
+   "title": "洛茜 Rossi（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#b48cff",
+   "triggers": [
+    "rossi \\(arknights: endfield\\)"
+   ]
+  },
+  "d55729aee9f1e69004b1e8f494d896a009c4aeb4794837c1af1eea2dc6ea74ee": {
+   "title": "Anime screencap",
+   "category": "画风 · 动画截图",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#a78bfa",
+   "triggers": [
+    "@screencap_(anime), screenshot from anime TV series"
+   ]
+  },
+  "4e255d193cdaf58073f69e8169458d9d236933c1bd15f3c26dd0c8b5381de1ec": {
+   "title": "开拓者·星 Stelle（sgb · Anima v1）",
+   "category": "角色 · 星穹铁道",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#86efac",
+   "triggers": [
+    "hsr-st3ll3, yellow eyes, grey hair, white shirt, hair between eyes, medium hair, expressionless",
+    "black gloves, black jacket, black footwear, black skirt, open clothes, thigh strap, boots, bare legs, open jacket, collarbone, sleeves rolled up, belt, arms at sides, long sleeves, miniskirt"
+   ]
+  },
+  "16a6488633d58e2da561ff1448faffc34458ef90e280df54d4da21668a8aff8b": {
+   "title": "娜娜莉 Nanally · 6 套服装（sgb · Anima v1）",
+   "category": "角色 · 异环",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ffd27a",
+   "triggers": [
+    "n4n4ri, medium breasts, animal ears, ahoge, red eyes, red hair, animal ear fluff, cat tail",
+    "long hair, black jacket, black necktie, cat mask, pleated skirt, black footwear, white shirt, open jacket, glasses, collared shirt, white socks, open clothes, puffy long sleeves, black belt, x hair ornament, black-framed eyewear, nail polish, black choker, red skirt, pink skirt, miniskirt, shoes, kneehighs, fingerless gloves, cat hair ornament, high heels, fang, paw print, shirt tucked in",
+    "tiger stuffed doll",
+    "fingerless gloves, black thighhighs, twin braids, long hair, animal hat, braid, white dress, black gloves, paw print, jingle bell, pom pom (clothes), leg warmers, animal ear legwear, black headwear, cat hat, sleeveless dress, bowtie, black bow, animal ear fluff, loose socks, skin fang, black footwear, bandaid, hair ornament, cat ear legwear, zettai ryouiki, twintails, short dress",
+    "fingerless gloves, clothes around waist, jacket around waist, purple bodysuit, double bun, red gloves, headband, drill hair, bare shoulders, collar, clothing cutout, short hair, shoes, single pantsleg, sleeveless, loose socks, ahoge, twin drills, blue footwear, v-shaped eyebrows, cleavage cutout, sweater around waist, hair bun, shirt, leg warmers, sidelocks, purple footwear, pink gloves",
+    "black jacket, purple socks, wolf tail, hood up, paw shoes, slippers, animal hood, white dress, pleated skirt, black footwear, long sleeves, open jacket, cropped jacket, hooded jacket, wolf girl, frills, asymmetrical legwear, animal hands, hair ornament, open clothes, pleated dress, long hair, standing on one leg, paw gloves, twintails, single sock, red skirt",
+    "pleated skirt, twintails, long hair, white sweater, black hairband, black skirt, x hair ornament, puffy long sleeves, school uniform, bandaid on leg, black socks, star (symbol), pink bow, black sailor collar, bandaid on knee, pink bowtie, sleeves past wrists, star hair ornament, grey sweater, closed mouth, hair intakes, hairclip",
+    "blue one-piece swimsuit, twintails, name tag, star-shaped eyewear, school swimsuit, sandals, jewelry, bare legs, star sunglasses, covered navel, bare shoulders, hair between eyes, hair ornament, toes, collarbone, necklace, bare arms, :d, character name, bracelet, thighs"
+   ]
+  },
+  "8f6828f03637cd91d6975f773a9ad3859bc891024fb1814acd6209e02b271784": {
+   "title": "祀 Si（明日方舟：终末地）",
+   "category": "角色 · 明日方舟：终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#93c5fd",
+   "triggers": [
+    "siendfield"
+   ]
+  },
+  "bd92210ac5b52cf3882b64d5ef25095cc115ff2b5596123818db96256d4ff882": {
+   "title": "Drawing / Sketch style",
+   "category": "画风 · 素描线稿",
+   "base": "Anima Base v1.0",
+   "weight": 0.7,
+   "accent": "#f0abfc",
+   "triggers": [
+    "drawing_style, portrait",
+    "monochrome, greyscale"
+   ]
+  },
+  "886e9b3428ece9a66cb529182bae1473436979f77cb960f958a4a7fc7da54131": {
+   "title": "火花 Sparxie（2 套服装 · Anima v3.0）",
+   "category": "角色 · 星穹铁道",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff8fb1",
+   "triggers": [
+    "sparxiehsr",
+    "sparxiecandy"
+   ]
+  },
+  "3c8f6ad6eeae73403eada4c28ab079a3fc75023633c6e8013f2108e816ffa320": {
+   "title": "锁暝 Suoming（鸣潮）",
+   "category": "角色 · 鸣潮",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#93c5fd",
+   "triggers": [
+    "suomingwuwa"
+   ]
+  },
+  "6cb3d3276b4fdf3441ecbbabc4edc8a44945f4c31f1c2047df315a4cc85ac82c": {
+   "title": "大黑塔 The Herta（Anima v1.0）",
+   "category": "角色 · 星穹铁道",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ffd27a",
+   "triggers": [
+    "the herta \\(honkai: star rail\\)"
+   ]
+  },
+  "906a0c88c2569c2ff7e86d0e430f4b463d9392d9ffdd5f681ec2e1ea8ed25dec": {
+   "title": "涂山小玉 · 2 套服装（Azur Promilia [Anima] v1.0）",
+   "category": "角色 · 蓝色星原",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff7eb6",
+   "triggers": [
+    "tushan xiaoyu \\(azur promilia\\)",
+    "tushan xiaoyu \\(pink rabbit banquet\\) \\(azur promilia\\)"
+   ]
+  },
+  "05ff125edb81d4965f821fa46e70c1b9256992867cfa2b15d5c6a1ba70f61123": {
+   "title": "提丰 Typhoeus（明日方舟：终末地）",
+   "category": "角色 · 明日方舟：终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#fca5a5",
+   "triggers": [
+    "typhoeus \\(arknights: endfield\\)"
+   ]
+  },
+  "5a372f914ac15526ea250d5c92537f0df905c2a135babb92c97e1221207046f4": {
+   "title": "维丽娜 Velina Airgid（绝区零）",
+   "category": "角色 · 绝区零",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ffd166",
+   "triggers": [
+    "velinazzz, baseout",
+    "velinazzz, shadeout"
+   ]
+  },
+  "503afa12465f289e18161cc662285eb8f2f09a42e4512c450149c54ee955d899": {
+   "title": "星临者（女主 · 可换装 4 套，v2.0）",
+   "category": "角色 · 蓝色星原",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff7eb6",
+   "triggers": [
+    "xiaoxingchen",
+    "blue hair, blue eyes, long hair, ahoge, ponytail, black hair bow, hair bow"
+   ]
+  },
+  "4a4e2e292270f5becf815f7f81d1bffb0646e39c7c19425af1fe43069fd15f4b": {
+   "title": "叶瞬光 Ye Shunguang（绝区零）",
+   "category": "角色 · 绝区零",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#7dd3fc",
+   "triggers": [
+    "ye shunguang \\(zenless zone zero\\)",
+    "ye shunguang \\(enlightened state\\) \\(zenless zone zero\\)",
+    "ye shunguang \\(touch of dawnlight\\) \\(zenless zone zero\\)",
+    "ye shunguang \\(enlightened state\\) \\(touch of dawnlight\\) \\(zenless zone zero\\)"
+   ]
+  },
+  "3643904f906d61615521b2958cefa6af4f877266c508ec9b4517b3dbbfda4b1f": {
+   "title": "伊冯 Yvonne（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#f472b6",
+   "triggers": [
+    "yvonneendfield"
+   ]
+  },
+  "2b712200d02d8bb776e5eb64f73a4b3719be5c4c0ae82c2a4e3abb9261063242": {
+   "title": "庄方宜 Zhuang Fangyi（终末地）",
+   "category": "角色 · 终末地",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ff9e7d",
+   "triggers": [
+    "zhuangfangyi, 1girl, solo"
+   ]
+  },
+  "69b575ad4ab9bf03157cd2731732010818ff627ab9243dcaad5a7f03166181cd": {
+   "title": "蕾米埃尔·丹 Remielle Dan（绝区零）",
+   "category": "角色 · 绝区零",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#f472b6",
+   "triggers": [
+    "zzzremielledefault, pink hair, medium hair, pink eyes, pointy ears, silver ear ribbon, silver hairband, multiple star hair ornaments, purple hair bow, white dress, detached white sleeves, white feathered wings, white thighhighs, silver high heels",
+    "zzzremiellemoonlight, pink hair, medium hair, pink eyes, pointy ears, silver hairclip, silver star hair ornament, black hair bows, black dress, detached black sleeves, black feathered wings, black thighhighs, black high heels, see-through mouth mask",
+    "zzzremielleseashade, pink hair, medium hair, pink eyes, pointy ears, shell hairband, white hair bow, white one-piece swimsuit, purple sarong, multiple silver bracelets, armlet, white high heels",
+    "zzzremiellealt"
+   ]
+  },
+  "a10c4caaadd567da03ee12220dcd3de7d62a8f8f6cd420ce5e7ac483b801c4ed": {
+   "title": "璐璐卡 Luruka（v2.0）",
+   "category": "角色 · 蓝色星原",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#ffd166",
+   "triggers": [
+    "luluka",
+    "pink hair, blue eyes, twin braids, cat ears, fluffy pink tail, black hairband, white hair flower, white dress, blue cape, feather trim"
+   ]
+  },
+  "e4fcf9bcc6c57a35e693df7f6b3673fd085f853c2706356a7ba8e7df8ba9c413": {
+   "title": "符玄 Fu Xuan（Anima v1.0）",
+   "category": "角色 · 星穹铁道",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#f472b6",
+   "triggers": [
+    "Fuxuan (honkai star rail),long hair,pink hair,parted bangs,low twintails,twintails,very long hair,hair rings,pink eyes,yellow eyes,bow-shaped hair,hair ornament,tassel hair ornament,earrings,tassel earrings",
+    "dress,detached sleeves,jewelry,white pantyhose,pantyhose,white skirt,skirt,black footwear,high heels"
+   ]
+  },
+  "dde4eec65b0e295fbc4bdb36165670effe085bae67ad7f659c515dda43f9a6eb": {
+   "title": "青雀 Qingque（Anima v1.0）",
+   "category": "角色 · 星穹铁道",
+   "base": "Anima Base v1.0",
+   "weight": 0.85,
+   "accent": "#93c5fd",
+   "triggers": [
+    "Qingque (honkai star rail),long hair,green eyes,brown hair,hair between eyes,twintails,low twintails,light brown hair,braid,hair ornament,hairclip",
+    "long sleeves,dress,green dress,black sleeves,socks,black footwear,white socks,skirt,boots"
+   ]
+  }
+ },
+ "byName": {
+  "@azur promilia-anima-bcc.safetensors": "8133cc0d8d49b34783b15b3773c22db8969432273866974a4269579b52ac29cd",
+  "@xel-anima.safetensors": "02c7e383c8bc0d4123272c5337df4f92aa472231059773113bc1304b2e2c985a",
+  "anima soft 3d render.safetensors": "6c9fd1c14116cccb40b9dd273f60bcb19b688182ab9a5be968e348b00314e934",
+  "anima-firefly-hsr.safetensors": "d6b1b9457a66276d25e661f6c1007d1009c9bc187cfd0f3b1e15cc78657133b8",
+  "anima_in_real_update_v2_epoch_20.safetensors": "f517e791fadba65eaa6e90fcb29984c26f11d1ce094c5ed38c14cb2aec043d82",
+  "arknights cg.safetensors": "07ef682bb071079db89178636c8752fb64502dc3e416cef88ba58903d8e03cf7",
+  "cuteretrostyle_animav1.safetensors": "aaacb54b78205f723d5f56b1c346333cda7357bdb7e82b13f7168a44e4f6f50f",
+  "iroiv2.safetensors": "783a98da3573c3d1cdd176987148e318ccfb1f93aaf30b4ab88d9732f633ab05",
+  "lacrimosa.safetensors": "d7e6e57de0f3d96d96c43f7af67427ebb0c53d739aeff77ef85da5e3f0df6c18",
+  "nte.safetensors": "f692fcca8887c8f25c6bf439d78b0c299aca955914bac7c6a7de2dbe317814ce",
+  "nanally.safetensors": "b232de09a0eca6e785055b17758d038c3c83f1e0da640b5ae13b14567fb7f230",
+  "semirealistic_2.5d_anima_moss.safetensors": "f85314fa48d6ce95b3ec3e05fed1f2e694be0625857f1f2b41cabb16c1353358",
+  "sparkle_and_sparxie__honkai__star_rail__anima_epoch_10.safetensors": "a180e2bdd06f2b7455c789c729533ac921da29f0739a3e60861cf2725252b4bb",
+  "visual novel style bg.safetensors": "1116d4646aa2813fb17c015fa7022cafb30efeadc9934eb68346ff4002bfd696",
+  "ypuddin_flatcutestyle_anima.safetensors": "2355b1e686a38a9a9caf58e3203438f6012952685998c1cf417e966095f1d237",
+  "zdzislaw beksinski for anima base v1.safetensors": "35ab59e4ff47baf531e80b887645fc5604955b4cdd557f358f0ab6e2bd3f07ea",
+  "_phoebe_wuwa-elesico-anima.safetensors": "30d72d8a5b7a9217c4ab9c586786783eba390172195bad4888383d77be2888a2",
+  "abby.safetensors": "319b106a6e84501a8e884ee64b99c73de8cd2a6c11db6189d00fba36e26f431c",
+  "aemeath_anima_v2.safetensors": "44d3ad56045072c25aa2748e575e2e830ab897b8a821c7caf1a99662076c95f7",
+  "akane_anima_v1.safetensors": "9a2405ece4274f4f49d046af6ee17006e5fe2483f0bf97ca91d0ed57b6626c2c",
+  "akilora-angelina-arknights.safetensors": "2b7e8588f429e9be2a34f07822345ba2eaabbda47282e708baa59ff0742b497d",
+  "akilora-ch-en-arknights.safetensors": "3c4dd6f751eaa0339366a3f7fa62258874bfa02aafffa28c0b91a3e71cb1dd59",
+  "akilora-shu-arknights.safetensors": "10cf9196010766e3a62c03523afc183a5091ebdf9cd59eba9816070eaeb72b1d",
+  "akilora-texas-arknights.safetensors": "d133f52309db801357afa289cf60df233ae5ddfb0a94e7b04f2ec72c57cddb02",
+  "amiya_arknights.safetensors": "2f874cce5fbacd6cd1ae44de30cc399a8d300e495fa1ca6573d0126432a48333",
+  "anifr_v2.safetensors": "a2c0574353c9fdcc5c8a41e5a3e6c224106f7cf2129c102de244452398ec8021",
+  "anima-base-1-flat-color-v3.safetensors": "532ae5ec6ae5e2fc51abdcdde92a02562b4e3b63a5bfb5bfa713cf8c9f5dd964",
+  "anima-turbo-lora-v0.2.safetensors": "1b55e40bdb1d0e5a78cb498f245fccfdaae97823265db957d2aabdcf4cd3caf1",
+  "arcane_anima_v2.safetensors": "48659b6e5d7b0782b4b91c0c56bce37794da704edc1a9a1e986669d0e31af2c2",
+  "arclight_anima_v1.safetensors": "83f60c94ade91e3cf8bf66f88b4a8a2473e69f75138e15884fd590dd1120facc",
+  "astgenne_the_lightchaser v1.0.safetensors": "9a4feca514d09164fadfcbb8e9cc096471aa9ecc601bccb0151660733c44a4fe",
+  "avywenna_anima_v1.safetensors": "ff57352a6f6520bfaa686278a19dbe912c74b783798a41d3453906bebdc73948",
+  "azurpromilialumi_v1.safetensors": "6e0561f7d57cb064db9549b11d6b00253834feb44872864570bd9cd5e962f3ea",
+  "ceobe_anima_v1_r32.safetensors": "8e6cd66eafc542db038f46899be2ab536fe0cfb7416f6ee0df73b880a533237e",
+  "character_huohuo.safetensors": "439c55153ee7a48214fa35d8a75526961f0b2dd8489ccd541fed76944505fcb8",
+  "chisa_anima_v1.safetensors": "8dc26e6cedd20b53f2cf1da2ab3e0cc93cd9598b91a5e2ba9d3baab96fe1be1b",
+  "cipher_anima_v1.safetensors": "9b9c840360b19f777d0701701ac5c3c83d39117a6237e7b944bfcf7df95cee95",
+  "claret_anima_v2.safetensors": "2397af19f7fb931c8d6867837ec8a6293a023df52faf4217dfff252be214abe0",
+  "dark_art_style_anima-step00002750.safetensors": "4560aeb06ab90efc5414cfb7390d456dec9aacfaf6ff15d32f3eb21714866238",
+  "eldreda_anima_v3.safetensors": "90832cb7bda9f6029947de462b1e07a80e2fc0898eaff5388bb59f48aadbcbeb",
+  "endministrator_arknights.safetensors": "dbb8668edad13bbd6bc94be37e7714f7f7a08813a8aeb66eb499a02fdd7c8281",
+  "endministratorf_anima_v1.safetensors": "f89cdee3d66ab31e0353c903ad36cbc249f29c6fd2dccdf699f3164ea00d7dbf",
+  "exusiai_the_new_covenant_(the_legend_seeker)_(arknights).safetensors": "71dd9401280ca2138ce00a04565e2210007936cd521c5d34e160379033c0c425",
+  "fengtang-v1.safetensors": "b683ad3f8e0d1f3914a53787fa0afe5d3ce150a7655921a85ff8431a9f3d2c9c",
+  "fkey.safetensors": "de870900f385bb057d4d3d4cf5788168a1be799c345ab8ef011ca67f6085f988",
+  "fluorite_(arknights)-000020.safetensors": "1cd62b124e79cb2c25ad0ccd82c15f49a39b8a0f309925f23a279d34723dc6ee",
+  "gilberta_anima_v1.safetensors": "77c8b0c6dbd948f17e7fa379c3bc353ca8c89c9c7f4fb0aaa8184bcd1801f151",
+  "hanyouyou-v1.safetensors": "de6245898082dd486463c1fafa1c9c0a11653c433b397002fadf59c4a6ebd518",
+  "hrn_yc_anima.safetensors": "6e349f19984a15b58ccaad44b4354fb40a3976e98625805ab9eeab06d5bbc0cb",
+  "hsin_anima_v5.safetensors": "0b11a7edb3f747ff3cc8f949f18ef0a37a7d6ec64b69bc5119b06481de24fdd9",
+  "hsr-sota-animav1.safetensors": "f2be5722164be4aeae139b9a9c477ad503d8c65f35e7c6c3f6c9bf0d1412970f",
+  "hyacine_anima_v2.safetensors": "92fc56bd1fde7d6e673a1e17572e9f1b0a936e68cba26ce03a8aef9326590cf6",
+  "jie_lora-2.safetensors": "4d7fac54ec3a58fc2b1403507d70c79ff7678b5a3ac15342d3221430592e05ae",
+  "kay_ef_anima_v2.safetensors": "3317c01e85ff3f22efe66e220a3530db419ecd22f581d694f8a7b1a9769873a8",
+  "laevatain_anima_v1.safetensors": "21e40e703b80224e689b91058d3cae10bc048c1bae92c6d30bb2871ab6e08f05",
+  "liino_anima_v1.safetensors": "515b6fd12b5435cf82428f5c36156d6b8b6b286fbdeada563acd314bb6fa264e",
+  "lindverne_sunbringer_anima_v3.safetensors": "762ed0947d667fb3eacebfb50dad7e7161ae0b40979fcc01c9de1dba6fb9561c",
+  "linko_anima_v1.safetensors": "69b4e59379713e8a35298972ccdb988f86942d753d83f7565c5f3197a11353eb",
+  "logos_anima_v1.safetensors": "ca59d1d88d4d26b1a6d93cbb5868cdd604885e352bdab7e226ec88e42de871c0",
+  "mi_fu_(arknights).safetensors": "3ffcd1ec1b5e4f026652770c29a0a65e904fb1892786317c4a383d2b4e931956",
+  "miminuo_anima10version.safetensors": "b2cd740633c66aa6ceb91adbcbd71bd22946e02f8b6d1994b863122f3390d0ae",
+  "mitty-v1.safetensors": "5c38c532e5995f0405e1b13c1e239d44ec58d3e50e457fa7c3902afb5938a704",
+  "mixed_styles_anima-base1_v6.safetensors": "ccf58878bfee78582039c4f35b5e2da033ca009545ae167b3c3549dd5647a287",
+  "morwyn_halkon_anima_v1.safetensors": "7cde06960f410f99663d9ab47a9caddaa030c1bddc9f677dcdc801886fd659c6",
+  "nefarith_anima_v1.safetensors": "47e626d724dcc02ba53643543f9246b46cda0b3ab281991aeee5ad2c2efac983",
+  "nihilux_anima_v3.safetensors": "0f7ebc8c572044b8a22d2788f2f39400653eb2f92886bd5685444620fef7664b",
+  "ohmega-step00004000.safetensors": "6aeba3b1a161df4dbc792171e76b6e8d27126f66ad67ea5faa364dcbb6b65d0b",
+  "perlica_anima_v1.safetensors": "d12d67d9d41c61465b582a5766ffb58879bea5ce205680a1743b1cb410cf6ac4",
+  "pikabaka_anima-base1_v1.safetensors": "d5a9450ad67f2bcbaf638e25f17d2f2e7db5452aa8a22c9ff5fbc1264c0cddee",
+  "qiyeshiyi_anima-000008.safetensors": "5e9f00209416c6719731883c73b691cddf388a8cf71f95a59eb53a551258cde0",
+  "retro_anime_style_anima.safetensors": "386779bd5fb0405dd12d8f720a1c4282d9a50479d9c87b9e411d7be3bb1f47a1",
+  "rossi_anima_v1.safetensors": "3fefb17e977e63fc4986abb0dc5c32d19611d860de30fe60756131f500ea3b40",
+  "screenshot_v5-000009.safetensors": "d55729aee9f1e69004b1e8f494d896a009c4aeb4794837c1af1eea2dc6ea74ee",
+  "sgb-anima-hsr-stelle-v1.safetensors": "4e255d193cdaf58073f69e8169458d9d236933c1bd15f3c26dd0c8b5381de1ec",
+  "sgb-anima-nte-nanally-v1.safetensors": "16a6488633d58e2da561ff1448faffc34458ef90e280df54d4da21668a8aff8b",
+  "si_anima_v3.safetensors": "8f6828f03637cd91d6975f773a9ad3859bc891024fb1814acd6209e02b271784",
+  "sketch_style_anima.safetensors": "bd92210ac5b52cf3882b64d5ef25095cc115ff2b5596123818db96256d4ff882",
+  "sparxie_anima_v3.safetensors": "886e9b3428ece9a66cb529182bae1473436979f77cb960f958a4a7fc7da54131",
+  "suoming_anima_v2.safetensors": "3c8f6ad6eeae73403eada4c28ab079a3fc75023633c6e8013f2108e816ffa320",
+  "theherta_anima_v1.safetensors": "6cb3d3276b4fdf3441ecbbabc4edc8a44945f4c31f1c2047df315a4cc85ac82c",
+  "tushan_xiaoyu_anima_v3.safetensors": "906a0c88c2569c2ff7e86d0e430f4b463d9392d9ffdd5f681ec2e1ea8ed25dec",
+  "typhoeus_anima_v3.safetensors": "05ff125edb81d4965f821fa46e70c1b9256992867cfa2b15d5c6a1ba70f61123",
+  "velina_anima_v2_1.safetensors": "5a372f914ac15526ea250d5c92537f0df905c2a135babb92c97e1221207046f4",
+  "xiaoxingchen-可换装4.safetensors": "503afa12465f289e18161cc662285eb8f2f09a42e4512c450149c54ee955d899",
+  "ye_shunguang_anima_v4.safetensors": "4a4e2e292270f5becf815f7f81d1bffb0646e39c7c19425af1fe43069fd15f4b",
+  "yvonne_anima_v1.safetensors": "3643904f906d61615521b2958cefa6af4f877266c508ec9b4517b3dbbfda4b1f",
+  "zhuangfangyi_anima_v1.safetensors": "2b712200d02d8bb776e5eb64f73a4b3719be5c4c0ae82c2a4e3abb9261063242",
+  "zzz_remielle_anima_v2-rift1000.safetensors": "69b575ad4ab9bf03157cd2731732010818ff627ab9243dcaad5a7f03166181cd",
+  "璐璐卡v2.safetensors": "a10c4caaadd567da03ee12220dcd3de7d62a8f8f6cd420ce5e7ac483b801c4ed",
+  "符玄.safetensors": "e4fcf9bcc6c57a35e693df7f6b3673fd085f853c2706356a7ba8e7df8ba9c413",
+  "青雀.safetensors": "dde4eec65b0e295fbc4bdb36165670effe085bae67ad7f659c515dda43f9a6eb"
+ }
+}

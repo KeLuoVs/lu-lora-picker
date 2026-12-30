@@ -6,7 +6,7 @@
 
 ## 0. 先确认环境
 
-- 操作系统：Windows 10/11（目前仅支持 Windows 的自动探测/自动启动逻辑）
+- 操作系统：Windows 10/11、macOS、Linux（自动探测/自动启动已跨平台；Windows 用 PowerShell，macOS/Linux 用 ps）
 - 已安装 **DeepSeek Harness 桌面版**，并至少打开过一次（这样 `~/.dsh/profiles/desktop/package.json` 才会存在）
 - 已安装 **Node.js 22+**：`node --version`
 - 用户机器上已有 **ComfyUI**（有 `main.py` 的目录）以及 Anima 相关模型；**本仓库不包含模型，也不需要你下载任何模型**
@@ -77,8 +77,9 @@ Get-Content "$HOME\.dsh\plugins\dsh-lu-lora-picker\lu_config.json"
 
 ```powershell
 cd "$HOME\.dsh\plugins\dsh-lu-lora-picker"
-node scripts/build.mjs      # 应输出 Build verified ... checks
-node --test test/*.test.mjs # 应显示 66 tests / 66 pass
+node scripts/build.mjs      # 应输出 Build verified ... checks（98 项）
+node scripts/doctor.mjs     # 安装环境自检（路径/模型/服务/端口/注册）
+node --test test/*.test.mjs # 应显示 74 tests / 74 pass
 ```
 
 ## 4. 让改动生效
@@ -88,7 +89,7 @@ node --test test/*.test.mjs # 应显示 66 tests / 66 pass
 1. **完全退出并重新打开 DeepSeek Harness**（仅关闭窗口不一定够，托盘也要退出）。
 2. 打开 DSH 后，查看左侧栏是否出现 **鹿Lu** 图标；点开即可看到面板。
 3. 在 DSH 里选中一个可用的对话模型（插件生成/改图前会强制调用当前 DSH 模型优化提示词；模型不可用会报错）。
-4. 把 `.safetensors` LoRA 放进配置的 `loraDir`（脚本输出里有路径）。没有 `lora_info.json` 时仍可看到文件，但中文名/分类/触发词需要元数据。
+4. 把 `.safetensors` LoRA 放进配置的 `loraDir`（脚本输出里有路径）。仓库内置 `data/lora_meta_pack.json`（91 个常用 LoRA 的中文名/分类/权重/触发词，按 SHA-256 或文件名匹配），其他 LoRA 自动从模型头部元数据解析触发词与外观锚点；也可在 `lora_info.json` 手动补充并覆盖内置结果。
 5. 首次点「一键生成」或「开始改图」时，如果 ComfyUI 没开，插件会自动后台启动它（日志：`<comfyDir>/comfyui_auto.log`）；首次冷启动可能需几十秒到一两分钟。
 
 如果重启后左侧栏没有鹿Lu：查看 DSH 的插件/日志页面，确认 profile `package.json` 的 `dsh.profile.bundles` 包含 `dsh-lu-lora-picker`，以及 `profiles/desktop/node_modules/dsh-lu-lora-picker` 指向 `~/.dsh/plugins/dsh-lu-lora-picker`。不要删除 `package.json.lu-backup`。
@@ -107,3 +108,8 @@ node --test test/*.test.mjs # 应显示 66 tests / 66 pass
 - 仓库的 `data/tags.json` 包含成人向标签，是默认标签库；如果用户不需要，安装后可在 `LoraPicker_data` 里替换。
 - 不要把 `lu_config.json`、`mobile_token.txt`、`LoraPicker_data/`、模型或历史图片提交回仓库。
 - 安装脚本只写 `~/.dsh/plugins/dsh-lu-lora-picker`、`~/.dsh/LoraPicker_data` 和 `~/.dsh/profiles/desktop` 下的注册信息；不会碰其他 DSH 插件或 ComfyUI 文件。
+
+## v1.6.0 备注
+
+- 角色库、角色缩略图、LoRA 元数据包已随仓库内置；对方无需安装 V6 也能使用角色库，无需手写 `lora_info.json` 也能识别内置包里的 LoRA 触发词。
+- 本机装有 Anima Wardrobe V6 时角色库仍自动导入 V6 资料；手机端口 8787 被占用会自动换下一个空闲端口。

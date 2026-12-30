@@ -42,7 +42,7 @@ node scripts/install.mjs [--comfy-dir "D:/你的路径/ComfyUI"] [--python PATH]
 
 ## 运行要求
 
-- Windows 10/11（自动启动 ComfyUI、路径检测与进程查找按 Windows 编写；其他系统需自行改路径/启动命令）
+- Windows 10/11、macOS、Linux（Node 22+；Windows 使用 PowerShell 探测进程，macOS/Linux 使用 `ps`；安装脚本与 ComfyUI 自动启动已跨平台）
 - **DeepSeek Harness** 桌面版（需要 `webServer`、`llm`、`agentDefaultModel` 服务；建议较新的 DSH 版本）
 - **Node.js 22+**（仅安装/构建/测试用，插件运行时用 DSH 自带 Node）
 - **ComfyUI**，建议 venv 位于 `<ComfyUI>/.venv`；以及 Anima 模型（安装脚本会按下面文件名自动探测）：
@@ -51,6 +51,7 @@ node scripts/install.mjs [--comfy-dir "D:/你的路径/ComfyUI"] [--python PATH]
   - `models/vae/qwen_image_vae.safetensors`
 - 可选：Anima Turbo LoRA（加速）、角色/画风 LoRA；自动局部蒙版需要 Pillow + ultralytics 以及 `models/ultralytics/bbox/face_yolov8m.pt`、`hand_yolov8s.pt`（缺失时改图自动回退整图模式）
 - 双人场景（`1girl + 1boy`）不再需要 RS MultiCharacter Sampler：v1.5.0 起统一使用单次生成 + 女角色锚点 + 男角色特征锚点，避免 RS 分区出现多人/不摆姿势的问题。
+- 角色库、LoRA 元数据包、角色缩略图已随仓库内置（v1.6.0），陌生电脑无需任何本地数据即可使用；也可选装 Anima Wardrobe V6 插件让角色库自动导入本机 V6 资料与最新缩略图。
 - 生成/改图前 DSH 必须选中一个可用模型（用于强制优化提示词）
 
 ## 功能
@@ -59,6 +60,9 @@ node scripts/install.mjs [--comfy-dir "D:/你的路径/ComfyUI"] [--python PATH]
 - **男角色特征锚点 + 单次双人策略**：`1girl + 1boy` 场景一律走单次生成：`1girl` + 女角色锚点 → `1boy` + 男角色特征锚点（可在「一键生成」卡里自定义，默认成年男性 / 短黑发 / 深色眼睛 / 阳刚脸 / 精壮身材）→ `hetero, single scene, together, same room, only two people` → 全部姿势、动作、表情标签放最后；负面词追加防多人/防男性女性化约束。
 - **LoRA 触发词外观锚点**：当角色 LoRA 的触发词是「裸激活词 + 一段外观描述」两段式时（如 `luluka` + `pink hair, blue eyes, twin braids…`、`akanente` + 外观段），自动两段一起写入提示词，减少发色、瞳色在复杂场景里丢失；多套服装变体类 LoRA 仍只用第一段。
 - **标签集预设**：标签集面板内置预设栏——点选几个标签后填名称（可留空自动命名）点「保存预设」；以后从下拉框选中预设点「套用预设」即可一键把所有标签提示词追加进画面需求并高亮；「删除预设」删除当前选中预设。同名保存会更新原预设；预设保存在浏览器 localStorage（`lu-tag-presets`），刷新/重启后保持。
+- **内置 LoRA 元数据包 + 自动元数据（v1.6.0）**：`data/lora_meta_pack.json` 随仓库内置 91 个常用 Anima LoRA 的中文名、分类、推荐权重、触发词（按 `.safetensors` 的 SHA-256 匹配，重命名也能命中；退而按文件名匹配），不含模型、封面或私人备注。内置包未收录的新 LoRA 会自动读取模型头部元数据：`modelspec.trigger_phrase` / trained words 直接作为触发词；否则从 `ss_tag_frequency` 训练标签统计里识别主导激活词与高占比外观锚点（发色、瞳色、耳朵/尾巴、服饰等）。你自己的 `lora_info.json` 永远优先于内置包和自动解析。
+- **内置角色库与缩略图（v1.6.0）**：`data/characters/catalog.json` + `thumbs/`（2515 个角色、289 个作品、2536 张 WebP 缩略图）随仓库内置，陌生电脑打开「角色库」即可搜索、选择角色并使用外观锚点；本机装有 V6 时启动/刷新仍会优先导入 V6 资料与缩略图。
+- **手机端端口自动避让（v1.6.0）**：手机服务启动时若配置端口（默认 8787）被占用，自动顺延尝试 `+1…+10`，仍被占则交给系统分配空闲端口；面板与手机端显示的地址使用实际端口。
 - **界面重设计（Impeccable · 常规工具风）**：默认「白天」为冷灰底 + 白卡片 + 钴蓝主色，右上角「白天 / 黑夜」切换并记住选择；宽屏双栏工作台（左：当前槽位 / 一键生成 / 标签集；右：最新成品 → 一句话改图 → 历史记录），LoRA 库 / 角色库在下方整行铺满；最新成品图片高度收紧到 300px，窄屏按任务顺序堆叠；手机网页同步重做并带独立昼夜切换。不再使用金色、渐变、发光、玻璃质感。
 - **开发者模式（自由布局）**：点击右上角「开发者」进入自由画布，可拖动 7 个模块（当前槽位 / 一键生成 / 一句话改图 / 标签集 / 最新成品 / 历史记录 / LoRA 库）的位置和大小：拖模块左上角蓝色标签移动，拖右下角蓝色方块改大小，方向键微调（Shift 加速）。布局自动保存到 localStorage；点「完成」退出编辑手柄后自定义布局仍然生效，普通视图、刷新或重启 DSH 后都保持；想回默认排版时进开发者模式点「重置默认布局」。
 
@@ -71,7 +75,7 @@ node scripts/install.mjs [--comfy-dir "D:/你的路径/ComfyUI"] [--python PATH]
 - **直接拖历史图改图**：按住任意历史缩略图直接往上拖到「一句话改图」卡片，松开即设为底图（拖动时显示缩略图幽灵，卡片高亮并提示“松开鼠标”；上方卡片不在视野时会自动向上滚动）。在缩略图之间横向拖动仍是框选多张，按住 Shift/Ctrl 拖动仍是追加选择；无需再找右下角小图标。
 - **🖼 历史记录**：大图查看、单张保存、拖动多选、批量 ZIP 下载、批量永久删除（记录 + 历史副本 + 原图）；导出的 PNG 会剥离提示词元数据
 - **📱 手机端**：`http://<电脑局域网IP>:8787/`，口令保护（`LoraPicker_data/mobile_token.txt`）；支持选 LoRA/调权重、角色库 / 角色身份、标签集、生图、改图、查看/保存历史、删除历史图片（带缩略图预览的确认弹窗，删除后手机端与电脑端同步移除）
-- **自动启动 ComfyUI**：点生成/改图时如果 `127.0.0.1:8188` 没响应，后台自动启动并等待就绪（日志 `<ComfyUI>/comfyui_auto.log`）
+- **自动启动 ComfyUI**：点生成/改图时如果 `127.0.0.1:8188` 没响应，后台自动启动并等待就绪（日志 `<ComfyUI>/comfyui_auto.log`；Windows / macOS / Linux 均支持；仅在 ComfyUI 支持 `--disable-pinned-memory` 时才带该参数）
 
 ## 配置（`lu_config.json`）
 
@@ -118,8 +122,9 @@ node scripts/install.mjs [--comfy-dir "D:/你的路径/ComfyUI"] [--python PATH]
 ## 开发与测试
 
 ```powershell
-npm test          # node --test test/*.test.mjs，当前 66 项通过
-npm run build     # node scripts/build.mjs，当前 92 项检查通过
+npm test          # node --test test/*.test.mjs，当前 74 项通过
+npm run build     # node scripts/build.mjs，当前 98 项检查通过
+npm run doctor    # node scripts/doctor.mjs，安装后环境自检（路径/模型/服务/端口/注册）
 node scripts/install.mjs   # 或安装到本机 DSH
 ```
 
@@ -134,7 +139,8 @@ lib/
   store.js                  LoRA 扫描、选择、权重、删除
   tags.js                   标签集读取
   generate.js               Anima txt2img / img2img 工作流与任务
-  characters.js             角色库导入、身份解析、提示词锚点守卫
+  characters.js             角色库导入、身份解析、提示词锚点守卫（无 V6 时回退内置角色库）
+  lora_meta.js              内置元数据包 + safetensors 头部触发词/外观锚点自动解析
   optimize.js               DSH 当前模型提示词优化（生成/改图强制经过）
   history.js / zip.js       历史索引、副本、原图清理、PNG 元数据剥离、ZIP
   mobile.js                 手机端网页 + 口令 API
@@ -142,8 +148,11 @@ lib/
   auto_mask.js / auto_edit_mask.py  改图自动局部蒙版
   folders.js / http.js      本地路由、打开图片文件夹
 data/tags.json              208 个默认双语标签示例
+data/lora_meta_pack.json    内置 LoRA 元数据包（91 条，按 SHA-256/文件名匹配）
+data/characters/            内置角色目录（catalog.json）与 WebP 缩略图
 scripts/install.mjs         一键安装脚本（别人 Agent 使用的入口）
 scripts/build.mjs           构建检查
+scripts/doctor.mjs          安装环境自检（node scripts/doctor.mjs）
 test/                       自动化测试
 AGENTS.md                   给安装方 Agent 的逐步安装手册
 ```
@@ -151,7 +160,7 @@ AGENTS.md                   给安装方 Agent 的逐步安装手册
 ## 已知限制
 
 - 改图基于 Anima img2img + 自动蒙版 + 提示词优化，不是独立指令编辑大模型；复杂多人换装可能需要多试几次或继续改图
-- LoRA 触发词/画风效果取决于模型本身与 `lora_info.json` 质量；仓库不附带模型文件（也不含任何角色的 `lora_info.json`，请按自己的模型补充中文名 / 触发词）
-- 少数 LoRA 的作者元数据没有写激活词或外观词，需要自己往 `lora_info.json` 的 `triggers` 里补全；两段式触发只有第一段是纯激活词、第二段是发色/瞳色等外观描述时会自动合并
-- 自动启动 ComfyUI 首次冷启动需加载模型，第一张可能明显偏慢
-- 面向 Windows + DSH 桌面版；其他平台需要自行适配路径与进程管理
+- 改图基于 Anima img2img + 自动蒙版 + 提示词优化，不是独立指令编辑大模型；复杂多人换装可能需要多试几次或继续改图
+- 仓库不附带模型文件或模型封面图；LoRA 触发词/画风效果取决于模型本身。内置元数据包覆盖 91 个常用 Anima LoRA，其他 LoRA 由模型头部元数据自动解析（无显式触发词时按训练标签频率启发式推断，可能不准确，可在 `lora_info.json` 的 `triggers` 手动补充并覆盖）
+- 角色库内置目录来自 Anima Wardrobe V6 的公开角色资料（文字 + 缩略图），本机若安装 V6 会自动改用本机 V6 的更新版本
+- 自动启动 ComfyUI 首次冷启动需加载模型，第一张可能明显偏慢；未安装模型/CLIP/VAE 时需自行补齐

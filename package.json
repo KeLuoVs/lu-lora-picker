@@ -1,6 +1,6 @@
 {
   "name": "dsh-lu-lora-picker",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "private": true,
   "description": "鹿Lu — DeepSeek Harness 本地 LoRA / Anima 生图、标签、一句话改图与手机端面板（可移植源码）",
   "type": "module",
@@ -40,6 +40,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test test/*.test.mjs",
+    "doctor": "node scripts/doctor.mjs",
     "install-plugin": "node scripts/install.mjs"
   }
 }
