@@ -19,7 +19,7 @@ function file(relative) {
 
 const manifest = JSON.parse(readFileSync(file('package.json'), 'utf8'))
 check(manifest.name === packageName, 'reserved package name')
-check(manifest.version === '1.6.0', 'package version is 1.6.0')
+check(manifest.version === '1.7.0', 'package version is 1.7.0')
 check(manifest.private === true, 'package is private')
 check(manifest.type === 'module', 'package is native ESM')
 check(manifest.dsh?.bundle?.patch === './cordis.patch.yml', 'bundle patch is declared')
@@ -58,9 +58,14 @@ for (const pattern of manifest.files ?? []) {
     check(existsSync(file(pattern)), `files entry ${pattern} exists`)
   }
 }
-for (const required of ['index.js', 'client.js', 'lib/config.js', 'lib/store.js', 'lib/http.js', 'lib/tags.js', 'lib/generate.js', 'lib/optimize.js', 'lib/history.js', 'lib/zip.js', 'lib/folders.js', 'lib/mobile.js', 'lib/comfy-launcher.js', 'lib/auto_mask.js', 'lib/characters.js', 'lib/lora_meta.js', 'scripts/install.mjs', 'scripts/doctor.mjs', 'data/lora_meta_pack.json', 'data/characters/catalog.json', 'cordis.patch.yml', 'README.md', 'LICENSE', 'icon.svg', 'locale/zh.json', 'locale/en.json']) {
+for (const required of ['index.js', 'client.js', 'lib/config.js', 'lib/store.js', 'lib/http.js', 'lib/tags.js', 'lib/generate.js', 'lib/optimize.js', 'lib/history.js', 'lib/zip.js', 'lib/folders.js', 'lib/mobile.js', 'lib/comfy-launcher.js', 'lib/auto_mask.js', 'lib/characters.js', 'lib/lora_meta.js', 'lib/anima-workflow.js', 'lib/comfy-provision.js', 'scripts/install.mjs', 'scripts/doctor.mjs', 'scripts/setup-comfy.mjs', 'workflows/anima-base.api.json', 'workflows/anima-base.ui.json', 'data/lora_meta_pack.json', 'data/characters/catalog.json', 'cordis.patch.yml', 'README.md', 'LICENSE', 'icon.svg', 'locale/zh.json', 'locale/en.json']) {
   check(existsSync(file(required)), `required artifact ${required} exists`)
 }
+check(!manifest.files.some((f) => /lu_config|\.impeccable|\.env/i.test(f)), 'package files exclude local/private config')
+check(manifest.scripts?.['setup-comfy'] === 'node scripts/setup-comfy.mjs', 'setup-comfy npm script is registered')
+const workflowModule = await import(`${pathToFileURL(file('lib/anima-workflow.js')).href}?build=${Date.now()}`)
+check(JSON.stringify(workflowModule.buildCanonicalBaseApi(workflowModule.canonicalBaseParams())) === JSON.stringify(JSON.parse(readFileSync(file('workflows/anima-base.api.json'), 'utf8'))), 'bundled canonical API workflow matches builder')
+check(JSON.stringify(workflowModule.buildCanonicalBaseUi(workflowModule.canonicalBaseParams())) === JSON.stringify(JSON.parse(readFileSync(file('workflows/anima-base.ui.json'), 'utf8'))), 'bundled canonical UI workflow matches builder')
 
 const patchLines = readFileSync(file('cordis.patch.yml'), 'utf8')
   .replaceAll('\r\n', '\n')
@@ -106,7 +111,7 @@ check(/^<svg\b[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/.test(iconText), 'ic
 check(iconText.includes('viewBox="0 0 36 36"'), 'icon uses the 36-unit grid')
 check(!/<(script|style|image|foreignObject)\b/i.test(iconText) && !/\son\w+=/i.test(iconText), 'icon has no scripts, styles, images or event handlers')
 
-const runtimeFiles = ['index.js', 'client.js', 'lib/config.js', 'lib/store.js', 'lib/http.js', 'lib/tags.js', 'lib/generate.js', 'lib/optimize.js', 'lib/history.js', 'lib/zip.js', 'lib/folders.js', 'lib/mobile.js', 'lib/comfy-launcher.js', 'lib/auto_mask.js', 'lib/characters.js', 'lib/lora_meta.js', 'scripts/install.mjs', 'scripts/doctor.mjs']
+const runtimeFiles = ['index.js', 'client.js', 'lib/config.js', 'lib/store.js', 'lib/http.js', 'lib/tags.js', 'lib/generate.js', 'lib/optimize.js', 'lib/history.js', 'lib/zip.js', 'lib/folders.js', 'lib/mobile.js', 'lib/comfy-launcher.js', 'lib/auto_mask.js', 'lib/characters.js', 'lib/lora_meta.js', 'lib/anima-workflow.js', 'lib/comfy-provision.js', 'scripts/install.mjs', 'scripts/doctor.mjs', 'scripts/setup-comfy.mjs']
 for (const relative of runtimeFiles) {
   const result = spawnSync(process.execPath, ['--check', file(relative)], { encoding: 'utf8' })
   check(result.status === 0, `syntax check ${relative}${result.stderr ? `: ${result.stderr.trim()}` : ''}`)

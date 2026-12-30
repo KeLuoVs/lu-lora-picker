@@ -1,8 +1,8 @@
 {
   "name": "dsh-lu-lora-picker",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
-  "description": "鹿Lu — DeepSeek Harness 本地 LoRA / Anima 生图、标签、一句话改图与手机端面板（可移植源码）",
+  "description": "鹿Lu — DeepSeek Harness 本地 LoRA / Anima 生图、标签、一句话改图、手机端面板与 ComfyUI 自检/准备工具",
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -16,6 +16,7 @@
     "lib",
     "data",
     "locale",
+    "workflows",
     "scripts",
     "cordis.patch.yml",
     "icon.svg",
@@ -41,6 +42,7 @@
     "build": "node scripts/build.mjs",
     "test": "node --test test/*.test.mjs",
     "doctor": "node scripts/doctor.mjs",
-    "install-plugin": "node scripts/install.mjs"
+    "install-plugin": "node scripts/install.mjs",
+    "setup-comfy": "node scripts/setup-comfy.mjs"
   }
 }

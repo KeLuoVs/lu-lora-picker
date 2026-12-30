@@ -4,6 +4,18 @@
 
 > 仓库只包含插件源码、默认标签示例和安装脚本，**不包含任何 LoRA 模型、生成图片、历史记录、访问口令或个人路径**。插件会自动检测本机 ComfyUI/DSH 路径并生成 `lu_config.json`。
 
+## v1.7.0：真实探测、受管环境与自动准备
+
+- **只读检查**：`node scripts/setup-comfy.mjs --check`（或 `npm run setup-comfy -- --check`）只读输出一份 JSON：ComfyUI 位置、三模型的大小与 SHA-256（每次重算）、Python 依赖探测、以及正在监听的 ComfyUI `/system_stats` + `/object_info` 兼容性（所需节点、模型枚举、采样参数范围）。不取锁、不下载、不改环境、不部署、不启动。
+- **只读预演**：`--dry-run` 与 `--check` 同为只读，只输出计划和阻断原因。
+- **真正准备**：直接运行 `node scripts/install.mjs`（或在插件目录 `node scripts/setup-comfy.mjs`）。找不到 ComfyUI 时会按硬件选择官方 ComfyUI v0.50.0 Windows portable（NVIDIA / CUDA 12.6 / AMD / Intel / NVIDIA ARM64）或 macOS/Linux 源码 + 隔离 `.venv`；从 `hf-mirror.com` 按固定 revision 下载三份 Anima 模型（含字节数、SHA-256、断点续传、校验后原子发布，绝不覆盖已有文件）。已存在的 ComfyUI 只补缺的模型；自定义文件名存在但不在清单内时仅告警、不下载、不改动，由 `/object_info` 验证。
+- **受管 Python**：只会安装/修复本 ComfyUI 目录内新建的 `.venv` 或官方 portable 旁的 `python_embeded`；外部系统 Python 只用于创建隔离环境，绝不直接 `pip install`。安装缺少的 torch 栈与 `requirements.txt` 依赖，不会安装 `comfyui_manager`（`manager_requirements.txt` 可选）。
+- **验证后启动**：仅对本机 `http://127.0.0.1/localhost/[::1]` 自动启动；先检查端口是否已有兼容实例并复用，否则选择空闲端口，启动后验证 `/system_stats` 与 `/object_info`。配置为远程 URL 时只检查并复用该服务，检查失败会明确报 `service-unverified`，不会偷偷启动本地服务代替。日志：`<comfyDir>/comfyui_auto.log`。
+- **工作流部署**：在 `<comfyDir>/user/default/workflows/Lu_Anima_Base_v1.7.json` 发布标准 Anima 文生图工作流（832×1216、seed 20260170、28 步、CFG 5、`euler_ancestral`/`simple`）；已有相同文件不重写，同名但内容不同则另存带哈希的新文件，绝不覆盖。生成/改图提交到 ComfyUI 的是 API 图，模型名、CLIP、VAE、宽高取自 `lu_config.json`（`model`/`clip`/`vae`/`width`/`height`）。
+- **配置写入**：成功后才原子写回 `lu_config.json`，保留未知键、用户标签、口令与自定义目录；首次写回保留原始备份 `lu_config.json.lu-backup`。`--no-start` 仅不启动服务；`--no-provision` 退回旧式仅配置安装；`--no-write-config` 跳过写配置。
+- **许可**：Anima 模型由 CircleStone Labs 提供，适用其非商业许可，商用前请另行取得授权。官方 ComfyUI portable 仅提供 Windows 版本。
+- **边界**：仓库 CI 与本次发布没有下载完整的数 GB 归档做端到端重装；新 provisioner 的下载/续传/锁/归档失败/隔离环境逻辑由自动化 fixture 测试覆盖。完整 portable 解包、真实 pip 修复与 POSIX 克隆路线请以本机实际运行日志为准。
+
 ## 🚀 一键安装 直接把链接发给dsh
 
 ```text
@@ -11,7 +23,7 @@
 请先阅读仓库里的 AGENTS.md，然后按里面的步骤完成安装并确认结果。
 ```
 
-dsh会按 [`AGENTS.md`](AGENTS.md) 自动：克隆仓库 → 运行 `node scripts/install.mjs` → 定位 ComfyUI/Python/模型 → 写配置 → 注册到 DSH → 提示重启 DSH。
+dsh会按 [`AGENTS.md`](AGENTS.md) 自动：克隆仓库 → 运行 `node scripts/install.mjs` → 准备/校验 ComfyUI、模型与受管环境 → 验证服务 → 写配置 → 注册到 DSH → 提示重启 DSH。
 
 **手动安装（三行）：**
 
@@ -27,18 +39,19 @@ node scripts/install.mjs
 node scripts/install.mjs [--comfy-dir "D:/你的路径/ComfyUI"] [--python PATH]
      [--lora-dir PATH] [--data-dir PATH] [--dsh-home PATH] [--profile desktop]
      [--target PATH] [--port 8787] [--no-mobile] [--no-autostart] [--no-register]
+     [--no-provision] [--dry-run] [--no-write-config] [--gpu nvidia|nvidia-cu126|amd|intel|nvidia-arm64]
      [--model FILE] [--clip FILE] [--vae FILE] [--width 832 --height 1216]
 ```
 
 ### 安装脚本做了什么
 
 1. 把插件复制到 `~/.dsh/plugins/dsh-lu-lora-picker`（或 `--target`）
-2. 自动找 ComfyUI 根目录（`main.py`）、`.venv` 里的 Python、`models/diffusion_models` / `text_encoders` / `vae` 里可用的 Anima 模型文件名
+2. 通过 `provisionComfy` 探测已有 ComfyUI；没有时按硬件准备官方 portable 或源码环境；校验三份 Anima 模型、准备隔离 Python 依赖、部署工作流并验证/启动服务
 3. 在插件目录写入 `lu_config.json`；把 `data/tags.json` 复制到数据目录（默认 `~/.dsh/LoraPicker_data/`）
 4. 把 `dsh-lu-lora-picker` 注册进 DSH 的 `desktop` profile：写入 `package.json` 依赖与 `dsh.profile.bundles`，并创建 `node_modules/dsh-lu-lora-picker` 目录联接（首次会备份原 manifest 为 `package.json.lu-backup`）
 5. 非 desktop profile 使用官方 `dsh plugin --profile <name> add link:<目录>` 安装
 
-找不到 ComfyUI 时脚本会返回退出码 `2`，把 `--comfy-dir` 指到含 `main.py` 的目录再跑一次即可。
+不再直接要求手工预装 ComfyUI：`node scripts/install.mjs` 会自动准备。若显式 `--comfy-dir` 指向不存在/缺 `main.py` 的目录，会报 `explicit-comfy-missing` 并以退出码 `2` 结束，不会改用其他位置；已有但不同的模型文件会报冲突并保留原文件。
 
 ## 运行要求
 
@@ -116,15 +129,16 @@ node scripts/install.mjs [--comfy-dir "D:/你的路径/ComfyUI"] [--python PATH]
 - DSH 路由 `/api/lora-picker-e96f84ac` 位于 DSH 登录态之后（`auth: 'required'`）
 - 手机端只暴露 `state / loras / cover / select / weight / tags / characters / character-thumb / identity / edit/upload / edit-input / edit / generate / job / image / history-image / history (DELETE)`，全部要求访问口令（`X-Lu-Token` 或 `token` 参数）；不含删除 LoRA、打开文件夹等桌面能力
 - 下载/保存的图片会移除 PNG 中的 `tEXt/zTXt/iTXt/tIME/eXIf` 元数据；ComfyUI 原始输出文件仍带元数据
-- 自动启动 ComfyUI 只运行固定路径 `<comfyPython>` + 固定参数，不经 shell；插件不发起任何外部网络请求（只有你配置的本机 ComfyUI 与 DSH 模型请求）
+- 自动启动 ComfyUI 只运行固定路径 `<comfyPython>` + 固定参数，不经 shell；面板运行时只访问你配置的 ComfyUI 与 DSH 模型。外部网络请求只发生在显式执行的安装/`setup-comfy.mjs` 准备流程（上游发布页、PyPI、Hugging Face 镜像）
 - 本仓库的标签示例含成人向标签，请按你所在地区/平台规则使用与分发
 
 ## 开发与测试
 
 ```powershell
-npm test          # node --test test/*.test.mjs，当前 74 项通过
-npm run build     # node scripts/build.mjs，当前 98 项检查通过
+npm test          # node --test test/*.test.mjs，覆盖 ComfyUI 准备/续传/锁/工作流/生成参数
+npm run build     # node scripts/build.mjs
 npm run doctor    # node scripts/doctor.mjs，安装后环境自检（路径/模型/服务/端口/注册）
+npm run setup-comfy -- --check   # 只读探测并输出 JSON（不取锁、不下载、不写入）
 node scripts/install.mjs   # 或安装到本机 DSH
 ```
 
@@ -163,4 +177,4 @@ AGENTS.md                   给安装方 Agent 的逐步安装手册
 - 改图基于 Anima img2img + 自动蒙版 + 提示词优化，不是独立指令编辑大模型；复杂多人换装可能需要多试几次或继续改图
 - 仓库不附带模型文件或模型封面图；LoRA 触发词/画风效果取决于模型本身。内置元数据包覆盖 91 个常用 Anima LoRA，其他 LoRA 由模型头部元数据自动解析（无显式触发词时按训练标签频率启发式推断，可能不准确，可在 `lora_info.json` 的 `triggers` 手动补充并覆盖）
 - 角色库内置目录来自 Anima Wardrobe V6 的公开角色资料（文字 + 缩略图），本机若安装 V6 会自动改用本机 V6 的更新版本
-- 自动启动 ComfyUI 首次冷启动需加载模型，第一张可能明显偏慢；未安装模型/CLIP/VAE 时需自行补齐
+- 自动启动 ComfyUI 首次冷启动需加载模型，第一张可能明显偏慢；可用 `node scripts/setup-comfy.mjs` 补齐官方 Anima 三模型，或用自己的模型文件名并在 `/object_info` 中核对可用性

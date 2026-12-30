@@ -363,3 +363,22 @@ test('composeEditGeneration uses LLM-optimized target prompt and negatives when 
   assert.ok(plan.negative.includes('watermark, text, jacket'))
   assert.ok(!plan.prompt.includes('char_trigger'))
 })
+
+test('runtime generator forwards configured model, VAE, CLIP and dimensions into classic and edit graphs', async () => {
+  const generation = { model: 'custom-unet.safetensors', clip: 'custom-clip.safetensors', vae: 'custom-vae.safetensors', width: 1024, height: 768 }
+  const plan = composeGeneration({ text: 'night street portrait', items: ITEMS, active: {}, seed: 5, generation })
+  assert.deepEqual(plan.workflow['1'].inputs, { unet_name: 'custom-unet.safetensors', weight_dtype: 'default' })
+  assert.equal(plan.workflow['3'].inputs.clip_name, 'custom-clip.safetensors')
+  assert.equal(plan.workflow['4'].inputs.vae_name, 'custom-vae.safetensors')
+  assert.equal(plan.workflow['5'].inputs.width, 1024); assert.equal(plan.workflow['5'].inputs.height, 768)
+  const edit = composeEditGeneration({ instruction: '换成白色外套', items: ITEMS, active: {}, seed: 6, strength: 0.5, inputFilename: 'x.png', generation })
+  assert.equal(edit.workflow['1'].inputs.unet_name, 'custom-unet.safetensors'); assert.equal(edit.workflow['3'].inputs.clip_name, 'custom-clip.safetensors'); assert.equal(edit.workflow['4'].inputs.vae_name, 'custom-vae.safetensors')
+  assert.equal(edit.workflow['14'].inputs.largest_size, 1024)
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'lu-gen-'))
+  const gen = new ComfyGenerator({ baseUrl: 'http://127.0.0.1:8199', loraStore: { inventory: async () => ({ items: ITEMS, active: {} }) }, launcher: { ensureRunning: async () => true }, optimizer: { optimizeGeneration: async () => ({ prompt: 'x' }) }, outputDir: dir, tempDir: dir, settings: generation, seed: 5 })
+  let sent = null
+  gen._run = (_job, wf) => { sent = wf }
+  await gen.start('night street portrait')
+  assert.equal(sent['1'].inputs.unet_name, 'custom-unet.safetensors'); assert.equal(sent['4'].inputs.vae_name, 'custom-vae.safetensors'); assert.equal(sent['5'].inputs.width, 1024); assert.equal(sent['5'].inputs.height, 768)
+  await rm(dir, { recursive: true, force: true })
+})

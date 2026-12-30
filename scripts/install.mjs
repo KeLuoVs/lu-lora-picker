@@ -15,6 +15,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
+import { provisionComfy, mergePluginConfig, savePluginConfig, SETUP_VERSION } from '../lib/comfy-provision.js'
 
 const SOURCE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const PACKAGE_NAME = 'dsh-lu-lora-picker'
@@ -24,14 +25,16 @@ for (let i = 0; i < args.length; i += 1) {
   const a = args[i]
   if (!a.startsWith('--')) continue
   const key = a.slice(2)
-  if (['no-register', 'help', 'no-mobile', 'no-autostart'].includes(key)) { flags[key] = true; continue }
+if (['no-register', 'help', 'no-mobile', 'no-autostart', 'no-provision', 'dry-run', 'no-write-config'].includes(key)) { flags[key] = true; continue }
   const value = args[i + 1]
   if (value === undefined || value.startsWith('--')) { flags[key] = true; continue }
   flags[key] = value
   i += 1
 }
 if (flags.help) {
-  console.log('Usage: node scripts/install.mjs [--comfy-dir PATH] [--python PATH] [--lora-dir PATH] [--data-dir PATH] [--dsh-home PATH] [--profile desktop] [--target PATH] [--port 8787] [--model FILE --clip FILE --vae FILE] [--no-mobile] [--no-autostart] [--no-register]')
+  console.log('Usage: node scripts/install.mjs [--comfy-dir PATH] [--python PATH] [--lora-dir PATH] [--data-dir PATH] [--dsh-home PATH] [--profile desktop] [--target PATH] [--port 8787] [--model FILE --clip FILE --vae FILE] [--no-mobile] [--no-autostart] [--no-register] [--no-provision] [--dry-run] [--no-write-config]')
+  console.log('  v1.7: without --no-provision the installer can prepare ComfyUI (portable/source + verified Anima models), repair only its own isolated Python environment, deploy the canonical workflow and verify the service.')
+  console.log('  --dry-run = read-only plan (no download, no pip, no workflow/config writes). --no-provision = legacy config-only install using an existing ComfyUI.')
   process.exit(0)
 }
 
@@ -193,72 +196,89 @@ function copyTree(from, to) {
 }
 
 // 1. Copy package to a stable folder (unless installing in place already).
-if (path.resolve(SOURCE) !== path.resolve(target)) {
+const copyPackage = () => {
+  if (path.resolve(SOURCE) === path.resolve(target)) {
+    say(`已在安装目录内运行: ${target}`)
+    return
+  }
   say(`安装目录: ${target}`)
   fs.mkdirSync(target, { recursive: true })
   for (const item of ['package.json', 'index.js', 'client.js', 'cordis.patch.yml', 'icon.svg', 'README.md', 'AGENTS.md', 'LICENSE', 'LICENSES.md'].filter((n) => exists(path.join(SOURCE, n)))) {
     fs.copyFileSync(path.join(SOURCE, item), path.join(target, item))
   }
-  for (const dir of ['lib', 'data', 'locale', 'scripts', 'test']) {
+  for (const dir of ['lib', 'data', 'locale', 'scripts', 'workflows']) {
     if (exists(path.join(SOURCE, dir))) copyTree(path.join(SOURCE, dir), path.join(target, dir))
   }
+}
+
+// 2. Read the previous plugin config so user choices survive the upgrade.
+const configFile = path.join(target, 'lu_config.json')
+let previousConfig = {}
+try { previousConfig = JSON.parse(fs.readFileSync(configFile, 'utf8').replace(/^\uFEFF/, '')) } catch {}
+if (!previousConfig || typeof previousConfig !== 'object' || Array.isArray(previousConfig)) previousConfig = {}
+
+const log = (type, data) => { const extra = data && Object.keys(data).length ? ` ${JSON.stringify(data).slice(0, 300)}` : ''; try { console.error(`[鹿Lu setup] ${type}${extra}`) } catch {} }
+if (flags['dry-run']) {
+  const plan = await provisionComfy({ flags, previousConfig, dryRun: true, logger: log })
+  say(`只读预演: ${plan.status}；ComfyUI=${plan.comfyDir || '(未安装)'}；${plan.error?.message || '无需变更'}`)
+  say('--dry-run 未复制文件、未下载、未修复环境、未写配置、未注册 profile。')
+  process.exit(0)
+}
+copyPackage()
+let prepared = null
+if (!flags['no-provision']) {
+  say(`准备 ComfyUI（setup ${SETUP_VERSION}）……`)
+  prepared = await provisionComfy({ flags, previousConfig, logger: log })
+  if (!prepared.ok) {
+    console.error(`[鹿Lu installer] 环境准备未完成（${prepared.status}）：${prepared.error?.message || '未知错误'}`)
+    if (prepared.error?.code) console.error(`  错误代码: ${prepared.error.code}`)
+    console.error('  可先运行 node scripts/setup-comfy.mjs --check 查看只读诊断，或修复后重跑。')
+    process.exit(2)
+  }
+}
+
+let config
+if (prepared) {
+  config = mergePluginConfig(previousConfig, { ...prepared, dshHome }, flags)
+  // Legacy macOS/Linux config keys the panel reads.
+  const tagsTarget = config.tagsFile
+  if (!exists(tagsTarget) && exists(path.join(target, 'data', 'tags.json'))) {
+    try { fs.mkdirSync(path.dirname(tagsTarget), { recursive: true }); fs.copyFileSync(path.join(target, 'data', 'tags.json'), tagsTarget, fs.constants.COPYFILE_EXCL) } catch {}
+  }
 } else {
-  say(`已在安装目录内运行: ${target}`)
+  const comfyDir = findComfy()
+  if (!comfyDir || !exists(path.join(comfyDir, 'main.py'))) {
+    console.error('[鹿Lu installer] 找不到 ComfyUI（没有找到含 main.py 的文件夹）。')
+    console.error('请重新运行本命令准备环境，或指定已有 ComfyUI：node scripts/install.mjs --comfy-dir "D:/你的路径/ComfyUI"')
+    process.exit(2)
+  }
+  const python = findPython(comfyDir)
+  const model = flags.model || previousConfig.model || listModels(path.join(comfyDir, 'models', 'diffusion_models'), /^anima[-_ ].*base/i)[0] || 'anima-base-v1.0.safetensors'
+  const clip = flags.clip || previousConfig.clip || listModels(path.join(comfyDir, 'models', 'text_encoders'), /^qwen_3[_-]?0?\.?6b/i)[0] || 'qwen_3_06b_base.safetensors'
+  const vae = flags.vae || previousConfig.vae || listModels(path.join(comfyDir, 'models', 'vae'), /^qwen.*vae/i)[0] || 'qwen_image_vae.safetensors'
+  config = mergePluginConfig(previousConfig, { comfyDir, python: python ? path.resolve(python) : '', comfyUrl: flags['comfy-url'] || previousConfig.comfyUrl || 'http://127.0.0.1:8188', dshHome, model, clip, vae }, flags)
+  if (!exists(config.tagsFile) && exists(path.join(target, 'data', 'tags.json'))) {
+    try { fs.mkdirSync(path.dirname(config.tagsFile), { recursive: true }); fs.copyFileSync(path.join(target, 'data', 'tags.json'), config.tagsFile, fs.constants.COPYFILE_EXCL) } catch {}
+  }
+  if (!prepared) say('已跳过 ComfyUI 下载/修复/服务验证（--no-provision）：仅完成源码复制与配置。')
 }
-
-// 2. Locate ComfyUI + Python + models.
-const comfyDir = findComfy()
-if (!comfyDir) {
-  console.error('[鹿Lu installer] 找不到 ComfyUI（没有找到含 main.py 的文件夹）。')
-  console.error('请先安装/启动一次 ComfyUI，或重新运行并指定它的路径：')
-  console.error('  node scripts/install.mjs --comfy-dir "D:/你的路径/ComfyUI"')
-  process.exit(2)
+if (!flags['dry-run'] && !flags['no-write-config']) {
+  try {
+    const saved = savePluginConfig(configFile, config)
+    say(`已写入配置: ${saved.file}${saved.backup ? `（原始备份 ${saved.backup}）` : ''}`)
+  } catch (error) {
+    console.error(`[鹿Lu installer] 写入配置失败：${error.message}`)
+    process.exit(2)
+  }
+} else if (!flags['dry-run']) {
+  say('已跳过配置写入（--no-write-config）。')
 }
-if (!exists(path.join(comfyDir, 'main.py'))) {
-  console.error(`[鹿Lu installer] ${comfyDir} 里没有 main.py，请用 --comfy-dir 指向 ComfyUI 根目录。`)
-  process.exit(2)
-}
-say(`ComfyUI: ${comfyDir}`)
-const python = findPython(comfyDir)
-const loraDir = path.resolve(flags['lora-dir'] || process.env.LU_LORA_DIR || path.join(comfyDir, 'models', 'loras'))
-const dataDir = path.resolve(flags['data-dir'] || process.env.LU_DATA_DIR || path.join(dshHome, 'LoraPicker_data'))
-const outputDir = path.join(comfyDir, 'output')
-const tempDir = path.join(comfyDir, 'temp')
-try { fs.mkdirSync(loraDir, { recursive: true }) } catch {}
-fs.mkdirSync(dataDir, { recursive: true })
-const tagsTarget = path.join(dataDir, 'tags.json')
-if (!exists(tagsTarget) && exists(path.join(target, 'data', 'tags.json'))) fs.copyFileSync(path.join(target, 'data', 'tags.json'), tagsTarget)
-
-const model = flags.model || listModels(path.join(comfyDir, 'models', 'diffusion_models'), /^anima[-_ ].*base/i)[0] || 'anima-base-v1.0.safetensors'
-const clip = flags.clip || listModels(path.join(comfyDir, 'models', 'text_encoders'), /^qwen_3[_-]?0?\.?6b/i)[0] || 'qwen_3_06b_base.safetensors'
-const vae = flags.vae || listModels(path.join(comfyDir, 'models', 'vae'), /^qwen.*vae/i)[0] || 'qwen_image_vae.safetensors'
-const config = {
-  comfyDir: slash(comfyDir),
-  comfyUrl: 'http://127.0.0.1:8188',
-  comfyPython: slash(path.resolve(python)),
-  comfyOutputDir: slash(outputDir),
-  comfyTempDir: slash(tempDir),
-  loraDir: slash(loraDir),
-  dataDir: slash(dataDir),
-  activeFile: slash(path.join(dataDir, 'lora_active.json')),
-  lastResultFile: slash(path.join(dataDir, 'last_generation.json')),
-  tagsFile: slash(tagsTarget),
-  model,
-  clip,
-  vae,
-  width: Number(flags.width) || 832,
-  height: Number(flags.height) || 1216,
-  mobileHost: flags.host || '0.0.0.0',
-  mobilePort: Number(flags.port) || 8787,
-  mobileEnabled: !flags['no-mobile'],
-  autoStartComfy: !flags['no-autostart'],
-}
-fs.writeFileSync(path.join(target, 'lu_config.json'), JSON.stringify(config, null, 2) + '\n', 'utf8')
-say(`已写入配置: ${path.join(target, 'lu_config.json')}`)
-say(`  模型: ${model}  |  CLIP: ${clip}  |  VAE: ${vae}`)
-say(`  Python: ${config.comfyPython}`)
-say(`  LoRA 目录: ${config.loraDir}（把 .safetensors 放这里；另需 lora_info.json 元数据才有中文名/分类）`)
+say(`  ComfyUI: ${config.comfyDir}`)
+say(`  模型: ${config.model}  |  CLIP: ${config.clip}  |  VAE: ${config.vae}`)
+say(`  Python: ${config.comfyPython || '(未探测到)'}`)
+say(`  LoRA 目录: ${config.loraDir}（未改动其中的任何模型）`)
 say(`  数据目录: ${config.dataDir}`)
+say(`  手机端: ${config.mobileEnabled ? `${config.mobileHost}:${config.mobilePort}` : '已关闭'}`)
 
 // 3. Register the bundle in the DSH profile.
 if (flags['no-register']) {

@@ -4,12 +4,23 @@
 
 请直接执行下面的步骤，不需要用户手动改代码。全程不要删除或修改用户的 LoRA 模型、ComfyUI 输出、历史图片或已有插件。
 
+## v1.7.0 变更（先读这一节）
+
+- 运行 `node scripts/install.mjs` 会自动准备环境：探测已有 ComfyUI；没有时 Windows 按显卡下载官方 ComfyUI v0.50.0 portable（NVIDIA / CUDA 12.6 / AMD / Intel / NVIDIA ARM64），macOS/Linux 克隆固定提交并建隔离 `.venv`；按固定 revision 下载三份 Anima 模型（约 5.24 GiB，必要时从 `hf-mirror.com`），校验 SHA-256 后续传，绝不覆盖已有文件。首次安装需较大磁盘余量；不要中断正在进行的下载。
+- 先用只读模式看清状态：`node scripts/setup-comfy.mjs --check`（纯 JSON 到 stdout，诊断日志在 stderr）。`--dry-run` 同为只读，不取锁、不下载、不改环境、不部署、不启动、不写配置。
+- 只会修复本 ComfyUI 目录内的 `.venv` 或官方 portable 旁的 `python_embeded`。外部系统 Python 仅用于创建隔离环境，**绝不直接 pip 修改**；安装后需要新进程/重启 DSH 才会加载新配置。
+- 成功后原子写回 `lu_config.json`，保留未知键、用户标签、口令与自定义目录，原始文件备份为 `lu_config.json.lu-backup`。插件数据目录里的 `tags.json` 只在不存在时复制默认标签。
+- 配置为远程 ComfyUI 时只检查，不会自动启动本地服务顶替；检查失败报 `service-unverified`。`--no-start` 只跳过自动启动；`--no-provision` 退回仅定位/写配置（要求已有 ComfyUI）；`--no-write-config` 不写配置。
+- 工作流发布到 `<comfyDir>/user/default/workflows/Lu_Anima_Base_v1.7.json`：相同不写，同名不同内容另存带哈希的新文件，绝不覆盖。`workflows/anima-base.api.json`、`workflows/anima-base.ui.json` 为同源内置副本。
+- 模型许可是 CircleStone Labs 非商业许可；商用需另行取得授权。
+- 实机边界：真实隔离 ComfyUI 上的运行时生成已通过；完整 1.9 GB portable 下载/解包、pip 自动修复与 macOS/Linux 安装路线未在发布机上端到端实跑，由 fixture 测试覆盖。遇到失败请保留日志与退出码，不要把计划或 fixture 结果说成实机成功。
+
 ## 0. 先确认环境
 
 - 操作系统：Windows 10/11、macOS、Linux（自动探测/自动启动已跨平台；Windows 用 PowerShell，macOS/Linux 用 ps）
 - 已安装 **DeepSeek Harness 桌面版**，并至少打开过一次（这样 `~/.dsh/profiles/desktop/package.json` 才会存在）
 - 已安装 **Node.js 22+**：`node --version`
-- 用户机器上已有 **ComfyUI**（有 `main.py` 的目录）以及 Anima 相关模型；**本仓库不包含模型，也不需要你下载任何模型**
+- 用户机器上已有或没有 **ComfyUI** 均可：安装脚本会使用已有目录并按需补齐，或按上述 v1.7.0 规则安装官方发布与 Anima 模型（仓库本身不包含模型或私有配置）
 
 ## 1. 获取代码
 
@@ -37,7 +48,7 @@ node scripts/install.mjs
 脚本会：
 
 - 把插件复制到 `~/.dsh/plugins/dsh-lu-lora-picker`（可用 `--target` 改）
-- 自动找 ComfyUI、Python、模型文件，写 `~/.dsh/plugins/dsh-lu-lora-picker/lu_config.json`
+- 通过 `provisionComfy` 定位/安装 ComfyUI，校验三模型、准备受管 Python、部署标准工作流、验证/启动服务，再原子写回 `lu_config.json`
 - 复制默认标签到 `~/.dsh/LoraPicker_data/tags.json`
 - 把 `dsh-lu-lora-picker` 注册进 `~/.dsh/profiles/desktop`：在 `package.json` 的 `dependencies` 写 `link:`，加入 `dsh.profile.bundles`，并在 `profiles/desktop/node_modules/dsh-lu-lora-picker` 建目录联接（首次备份 `package.json.lu-backup`）
 
@@ -47,7 +58,7 @@ node scripts/install.mjs
 
 | 退出码 | 含义 | 处理 |
 |---|---|---|
-| `2` | 没找到含 `main.py` 的 ComfyUI 目录 | 在磁盘上搜索 `main.py`（例如 `Get-ChildItem C:\,D:\,E:\,F:\ -Directory -Filter ComfyUI -ErrorAction SilentlyContinue` 或让用户告知路径），然后重跑：`node scripts/install.mjs --comfy-dir "实际/ComfyUI路径"` |
+| `2` | 环境准备未完成或被显式路径/空间/依赖阻断 | 读取结构化错误代码（例如 `explicit-comfy-missing`、`insufficient-space`、`unsupported-hardware`、`model-target-conflict`、`busy`），先跑 `node scripts/setup-comfy.mjs --check` 只读诊断；不要删除用户已有文件或改用其他目录冒充成功 |
 | `3` | 没找到 `~/.dsh/profiles/desktop/package.json` 或没有 DSH | 请用户先启动一次 DeepSeek Harness 并等主界面加载完成，再重跑脚本 |
 | `4` | 非 desktop profile 注册失败 | 确认 DSH 已安装/关闭后重试；或改用 `--profile desktop` |
 
@@ -77,9 +88,10 @@ Get-Content "$HOME\.dsh\plugins\dsh-lu-lora-picker\lu_config.json"
 
 ```powershell
 cd "$HOME\.dsh\plugins\dsh-lu-lora-picker"
-node scripts/build.mjs      # 应输出 Build verified ... checks（98 项）
+node scripts/build.mjs      # 应输出 Build verified ... checks（当前 111 项）
 node scripts/doctor.mjs     # 安装环境自检（路径/模型/服务/端口/注册）
-node --test test/*.test.mjs # 应显示 74 tests / 74 pass
+node --test test/*.test.mjs # 全部通过（含 ComfyUI 准备、生成参数与旧功能回归）
+node scripts/setup-comfy.mjs --check   # 只读环境诊断，stdout 为 JSON
 ```
 
 ## 4. 让改动生效
@@ -100,14 +112,14 @@ node --test test/*.test.mjs # 应显示 74 tests / 74 pass
 
 - 已安装的插件目录和配置位置
 - 需要完全重启 DSH
-- 如果没装 ComfyUI / 缺 Anima 模型，插件面板能打开但生成会失败，需要补装模型
+- 如果 ComfyUI 未就绪，运行 `node scripts/install.mjs` 或 `node scripts/setup-comfy.mjs` 会自动准备；完成后需重启 DSH 才加载新配置
 - 手机端（如果启用）：面板底部「📱 手机端」会显示局域网地址与口令；仅在同一局域网使用，不要把口令发给别人。若不用手机端，可在 `lu_config.json` 设 `"mobileEnabled": false`
 
 ## 注意
 
 - 仓库的 `data/tags.json` 包含成人向标签，是默认标签库；如果用户不需要，安装后可在 `LoraPicker_data` 里替换。
 - 不要把 `lu_config.json`、`mobile_token.txt`、`LoraPicker_data/`、模型或历史图片提交回仓库。
-- 安装脚本只写 `~/.dsh/plugins/dsh-lu-lora-picker`、`~/.dsh/LoraPicker_data` 和 `~/.dsh/profiles/desktop` 下的注册信息；不会碰其他 DSH 插件或 ComfyUI 文件。
+- 安装脚本写插件目录、数据目录的默认标签（仅缺失时）和 profile 注册信息；在显式确认/自动准备流程中，还会在目标 ComfyUI 下安装其官方发行、补齐缺失的三份官方 Anima 模型、准备本目录内的隔离 `.venv`/`python_embeded` 依赖并发布工作流（不覆盖已有不同文件）。自定义模型只校验不替换。不会删除用户已有模型、输出、历史或其他 DSH 插件。
 
 ## v1.6.0 备注
 
