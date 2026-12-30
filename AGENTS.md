@@ -78,7 +78,7 @@ Get-Content "$HOME\.dsh\plugins\dsh-lu-lora-picker\lu_config.json"
 ```powershell
 cd "$HOME\.dsh\plugins\dsh-lu-lora-picker"
 node scripts/build.mjs      # 应输出 Build verified ... checks
-node --test test/*.test.mjs # 应显示 52 tests / 52 pass
+node --test test/*.test.mjs # 应显示 66 tests / 66 pass
 ```
 
 ## 4. 让改动生效

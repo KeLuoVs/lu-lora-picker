@@ -40,6 +40,10 @@ window.__ModuleLoader__.load({
         hoverPreview: '悬停预览',
         tabsLabel: '切换 LoRA / 标签集',
         tabLora: 'LoRA',
+        charTitle: '角色库',
+        charSubtitle: '{total} 位角色 · {lora} 位有角色 LoRA',
+        charSearchLabel: '搜索角色',
+        charSearchPlaceholder: '搜索中文名、英文名、作品或标签…',
         tabPose: '姿势',
         poseSubtitle: '{count} 个姿势 · 点卡片一键选择并保存',
         poseSubtitleBase: '点卡片一键选择当前性爱姿势，选择自动保存',
@@ -90,8 +94,30 @@ window.__ModuleLoader__.load({
         devBoxHistory: '历史记录',
         devBoxLibrary: 'LoRA 库',
         devNotReady: '面板还没加载完，稍等一下再进开发者模式。',
+        presetLabel: '预设',
+        presetNone: '还没有预设',
+        presetSelectLabel: '选择标签预设',
+        presetDefaultName: '预设 {n}',
+        presetApply: '套用预设',
+        presetApplyHint: '把预设里的标签一键加到画面需求',
+        presetNamePlaceholder: '预设名称（可留空）',
+        presetSave: '保存预设',
+        presetSaveHint: '把当前已选的标签保存为预设（同名会更新）',
+        presetDelete: '删除预设',
+        presetDeleteHint: '删除当前选中的预设',
+        presetEmptySelection: '先点选几个标签，再保存为预设。',
+        presetSaved: '已保存预设「{name}」（{count} 个标签）。',
+        presetUpdated: '已更新预设「{name}」（{count} 个标签）。',
+        presetApplied: '已套用预设「{name}」：{count} 个标签。',
+        presetApplyEmpty: '这个预设里没有还存在于标签库的标签。',
+        presetDeleted: '已删除预设「{name}」。',
         regionalModeLabel: '双人分区',
         regionalModeHint: '1girl + 1boy 且选了角色 LoRA 时自动用 RS 分区采样：角色 LoRA 只作用于女孩区域；未安装 RS 节点时自动回退普通模式。',
+        regionalSingleNote: '双人场景：单次生成 · 女角色锚点 + 男角色锚点 + 动作放最后',
+        boyAnchorLabel: '男角色特征锚点',
+        boyAnchorDefaultShort: '默认：成年男性 · 短黑发 · 深色眼睛 · 阳刚脸 · 精壮身材',
+        boyAnchorHint: '只挂在 1boy 后面，锁定男角色外观。留空用默认；1girl + 1boy 且没有角色 LoRA 时走单次生成，动作标签全部放最后，姿势更稳。',
+        boyAnchorPlaceholder: '留空使用默认。自定义示例：original male character, tall adult male, tanned skin, red eyes, short white hair, muscular',
         tabTags: '标签集',
         tagTitle: '标签集',
         tagHint: '点一下添加，再点取消',
@@ -305,6 +331,10 @@ window.__ModuleLoader__.load({
         hoverPreview: 'Hover preview',
         tabsLabel: 'Switch LoRA / Tags',
         tabLora: 'LoRA',
+        charTitle: 'Characters',
+        charSubtitle: '{total} characters · {lora} with a character LoRA',
+        charSearchLabel: 'Search characters',
+        charSearchPlaceholder: 'Search Chinese / English name, series or tag…',
         tabPose: 'Pose',
         poseSubtitle: '{count} poses · pick a card to switch and save',
         poseSubtitleBase: 'Pick a card to choose the current sex pose. Choices save automatically.',
@@ -355,8 +385,30 @@ window.__ModuleLoader__.load({
         devBoxHistory: 'History',
         devBoxLibrary: 'LoRA library',
         devNotReady: 'The panel is still loading; try developer mode again in a moment.',
+        presetLabel: 'Presets',
+        presetNone: 'No presets yet',
+        presetSelectLabel: 'Choose a tag preset',
+        presetDefaultName: 'Preset {n}',
+        presetApply: 'Apply preset',
+        presetApplyHint: 'Add all tags in this preset to the prompt',
+        presetNamePlaceholder: 'Preset name (optional)',
+        presetSave: 'Save preset',
+        presetSaveHint: 'Save the currently selected tags as a preset (same name updates)',
+        presetDelete: 'Delete preset',
+        presetDeleteHint: 'Delete the selected preset',
+        presetEmptySelection: 'Pick a few tags first, then save them as a preset.',
+        presetSaved: 'Saved preset “{name}” ({count} tags).',
+        presetUpdated: 'Updated preset “{name}” ({count} tags).',
+        presetApplied: 'Applied preset “{name}”: {count} tags.',
+        presetApplyEmpty: 'None of the tags in this preset still exist in the library.',
+        presetDeleted: 'Deleted preset “{name}”.',
         regionalModeLabel: 'Two-character regions',
         regionalModeHint: 'For 1girl + 1boy scenes with a character LoRA, uses RS regional sampling so the LoRA only applies to the girl region. Falls back to normal mode if the RS nodes are missing.',
+        regionalSingleNote: 'Two-person scenes: single-pass generation · girl anchor + male anchor + actions last',
+        boyAnchorLabel: 'Male-character anchor',
+        boyAnchorDefaultShort: 'Default: adult male · short black hair · dark eyes · masculine face · toned body',
+        boyAnchorHint: 'Attached right after 1boy to lock the male appearance. Leave empty for the default. 1girl + 1boy scenes without a character LoRA use single-pass generation with all action tags at the end, which follows poses more reliably.',
+        boyAnchorPlaceholder: 'Empty = default. Example: original male character, tall adult male, tanned skin, red eyes, short white hair, muscular',
         tabTags: 'Tags',
         tagTitle: 'Tag set',
         tagHint: 'Tap to add, tap again to remove',
@@ -702,6 +754,7 @@ window.__ModuleLoader__.load({
 .lp-regionalToggle { display: inline-flex; align-items: center; gap: 6px; color: var(--lp-text-2); font-size: 12.5px; font-weight: 500; cursor: pointer; user-select: none; white-space: nowrap; }
 .lp-regionalToggle input { width: 15px; height: 15px; margin: 0; accent-color: var(--lp-blue); cursor: pointer; }
 .lp-regionalToggle input:disabled { cursor: progress; opacity: .6; }
+.lp-regionalNote { color: var(--lp-text-3); font-size: 12px; line-height: 1.5; }
 .lp-genError { display: flex; align-items: flex-start; gap: 8px; padding: 9px 11px; border: 1px solid var(--lp-danger-border); border-radius: 9px; background: var(--lp-danger-bg); color: var(--lp-danger); font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
 .lp-genError > svg { margin-top: 1px; }
 
@@ -755,15 +808,15 @@ window.__ModuleLoader__.load({
 .lp-outputHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px; border-bottom: 1px solid var(--lp-border); }
 .lp-outputHead .t { display: inline-flex; align-items: center; gap: 6px; color: var(--lp-text); font-size: 14px; font-weight: 650; }
 .lp-outputHead .s { color: var(--lp-text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
-.lp-outputMedia { position: relative; display: flex; align-items: center; justify-content: center; padding: 14px 16px 0; }
-.lp-outputMedia img { display: block; width: 100%; max-height: 448px; object-fit: contain; border: 1px solid var(--lp-border); border-radius: 10px; background: var(--lp-surface-3); cursor: grab; }
+.lp-outputMedia { position: relative; display: flex; align-items: center; justify-content: center; padding: 12px 16px 0; }
+.lp-outputMedia img { display: block; width: auto; max-width: 100%; max-height: 300px; margin: 0 auto; object-fit: contain; border: 1px solid var(--lp-border); border-radius: 10px; background: var(--lp-surface-3); cursor: grab; }
 .lp-outputMedia img:active { cursor: grabbing; }
 .lp-outputBody { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 14px; min-width: 0; }
 .lp-outputTitle { color: var(--lp-text); font-size: 13px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
 .lp-outputMeta { color: var(--lp-text-3); font-size: 11.5px; line-height: 1.5; overflow-wrap: anywhere; }
 .lp-outputActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .lp-outputActions .lp-btn { min-height: 31px; padding: 0 11px; border-radius: 8px; font-size: 12px; }
-.lp-outputEmpty { display: flex; align-items: center; justify-content: center; min-height: 180px; padding: 24px 20px; color: var(--lp-text-3); font-size: 12.5px; line-height: 1.6; text-align: center; }
+.lp-outputEmpty { display: flex; align-items: center; justify-content: center; min-height: 140px; padding: 20px; color: var(--lp-text-3); font-size: 12.5px; line-height: 1.6; text-align: center; }
 .lp-outputDetails { color: var(--lp-text-2); font-size: 11.5px; }
 .lp-outputDetails summary { cursor: pointer; color: var(--lp-text-3); font-weight: 600; }
 .lp-outputDetails pre { max-height: 140px; margin: 6px 0 0; padding: 8px 10px; overflow: auto; border: 1px solid var(--lp-border); border-radius: 8px; background: var(--lp-surface-2); font-family: ui-monospace, Consolas, "Cascadia Mono", monospace; font-size: 10.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
@@ -886,7 +939,7 @@ window.__ModuleLoader__.load({
 .lp-saving .lp-spinner { width: 12px; height: 12px; border-width: 1.6px; }
 
 /* Independent tag panel (left column under edit) */
-.lp-tagsCard { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 15px; border: 1px solid var(--lp-border); border-radius: 14px; background: var(--lp-surface); box-shadow: var(--lp-shadow-sm); }
+.lp-tagsCard { display: flex; flex-direction: column; gap: 10px; padding: 15px 18px 14px; border: 1px solid var(--lp-border); border-radius: 14px; background: var(--lp-surface); box-shadow: var(--lp-shadow-sm); }
 .lp-tagsHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .lp-tagsHeading { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; }
 .lp-tagsTitle { color: var(--lp-text); font-size: 14px; font-weight: 650; line-height: 1.4; }
@@ -900,8 +953,25 @@ window.__ModuleLoader__.load({
 .lp-tagsSearchInput:focus { border-color: var(--lp-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-blue) 16%, transparent); }
 .lp-tagsClear { right: 4px; width: 26px; height: 26px; }
 .lp-tagsGroups { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.lp-tagsGrid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 7px; max-height: 196px; overflow-y: auto; padding: 1px 4px 2px 1px; align-content: start; scrollbar-width: thin; }
-.lp-tagsGrid .lp-tagChip { min-height: 0; padding: 7px 9px; border-radius: 8px; box-shadow: none; }
+.lp-presetBar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border: 1px solid var(--lp-border); border-radius: 10px; background: var(--lp-surface-2); }
+.lp-presetLabel { color: var(--lp-text-3); font-size: 11.5px; font-weight: 650; margin-right: 2px; white-space: nowrap; }
+.lp-presetSelect { height: 32px; max-width: 180px; min-width: 108px; padding: 0 8px; border: 1px solid var(--lp-border); border-radius: 8px; background: var(--lp-surface); color: var(--lp-text); font-size: 12.5px; outline: none; }
+.lp-presetSelect:focus { border-color: var(--lp-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-blue) 16%, transparent); }
+.lp-presetBtn { min-height: 32px !important; padding: 0 11px !important; border-radius: 8px; font-size: 12px !important; }
+.lp-presetApply { background: var(--lp-blue-soft) !important; border-color: var(--lp-blue-soft-border) !important; color: var(--lp-blue) !important; }
+.lp-presetApply:hover:not(:disabled) { border-color: var(--lp-blue) !important; }
+.lp-presetDelete { color: var(--lp-danger) !important; }
+.lp-presetDelete:hover:not(:disabled) { border-color: var(--lp-danger-border) !important; background: var(--lp-danger-bg) !important; }
+.lp-presetDivider { width: 1px; height: 20px; background: var(--lp-border); margin: 0 2px; }
+.lp-presetNameInput { height: 32px; flex: 1 1 110px; max-width: 190px; min-width: 110px; padding: 0 10px; border: 1px solid var(--lp-border); border-radius: 8px; background: var(--lp-surface); color: var(--lp-text); font-size: 12.5px; outline: none; }
+.lp-presetNameInput::placeholder { color: var(--lp-text-3); opacity: 1; }
+.lp-presetNameInput:focus { border-color: var(--lp-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-blue) 16%, transparent); }
+.lp-presetMsg { padding: 0 2px; color: var(--lp-text-2); font-size: 12px; line-height: 1.5; }
+.lp-presetMsg[data-kind="success"] { color: var(--lp-success); }
+.lp-presetMsg[data-kind="error"] { color: var(--lp-danger); }
+.lp-tagsGrid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows: max-content; gap: 7px; max-height: 196px; overflow-y: auto; padding: 1px 4px 2px 1px; align-content: start; scrollbar-width: thin; }
+.lp-tagsGrid .lp-tagChip { min-height: 42px; padding: 7px 9px; border-radius: 8px; box-shadow: none; }
+.lp-tagsGrid .lp-tagZh, .lp-tagsGrid .lp-tagPrompt { flex: none; }
 .lp-tagsGrid .lp-tagZh { font-size: 12.5px; }
 .lp-tagsGrid .lp-tagPrompt { font-size: 10.5px; }
 .lp-tagsEmpty { padding: 6px 2px; color: var(--lp-text-3); font-size: 12.5px; line-height: 1.5; }
@@ -994,6 +1064,87 @@ window.__ModuleLoader__.load({
 .lp-genDelete:hover:not(:disabled) { border-color: var(--lp-danger-border); background: var(--lp-danger-bg); color: var(--lp-danger); }
 .lp-genEdit:hover { border-color: var(--lp-blue); background: var(--lp-blue-soft); color: var(--lp-blue); }
 
+/* Male-character anchor (hetero subject lock) */
+.lp-boyAnchor { margin: 8px 0 0; border: 1px solid var(--lp-border); border-radius: 10px; background: var(--lp-surface-2); }
+.lp-boyAnchor > summary { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px; cursor: pointer; list-style: none; color: var(--lp-text-2); font-size: 12px; font-weight: 650; }
+.lp-boyAnchor > summary::-webkit-details-marker { display: none; }
+.lp-boyAnchor > summary::after { content: "展开"; flex: none; margin-left: auto; color: var(--lp-text-3); font-size: 11px; font-weight: 500; }
+.lp-boyAnchor[open] > summary::after { content: "收起"; }
+.lp-boyAnchorTitle { flex: none; white-space: nowrap; }
+.lp-boyAnchorPreview { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--lp-text-3); font-size: 11px; font-weight: 400; }
+.lp-boyAnchorBody { padding: 10px 12px 12px; border-top: 1px solid var(--lp-border); }
+.lp-boyAnchorHint { margin: 0 0 8px; color: var(--lp-text-3); font-size: 11.5px; line-height: 1.55; }
+.lp-boyAnchorInput { display: block; width: 100%; min-height: 58px; padding: 8px 10px; border: 1px solid var(--lp-border); border-radius: 8px; background: var(--lp-surface); color: var(--lp-text); font: 12.5px/1.55 inherit; outline: none; resize: vertical; }
+.lp-boyAnchorInput::placeholder { color: var(--lp-text-3); opacity: 1; }
+.lp-boyAnchorInput:focus { border-color: var(--lp-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-blue) 16%, transparent); }
+
+/* Character library, identity bar, view tabs and related chrome */
+.lp-miniBtn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 30px; padding: 0 11px; border: 1px solid var(--lp-border); border-radius: 8px; background: var(--lp-surface); color: var(--lp-text-2); font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; }
+.lp-miniBtn:hover:not(:disabled) { border-color: var(--lp-border-strong); color: var(--lp-text); }
+.lp-miniBtn[data-active="true"] { background: var(--lp-blue-soft); border-color: var(--lp-blue-soft-border); color: var(--lp-blue); }
+.lp-miniBtn:disabled { opacity: .55; cursor: not-allowed; }
+.lp-miniPrimary { background: var(--lp-blue-soft); border-color: var(--lp-blue-soft-border); color: var(--lp-blue); }
+.lp-viewTabs { display: inline-flex; align-items: center; gap: 3px; padding: 3px; margin-left: 2px; border-radius: 10px; background: var(--lp-surface-3); }
+.lp-viewTabs .lp-miniBtn { min-height: 30px; padding: 0 12px; border-color: transparent; border-radius: 8px; background: transparent; font-size: 12.5px; }
+.lp-viewTabs .lp-miniBtn:hover:not(:disabled) { background: rgba(16, 24, 40, .04); }
+.lp-viewTabs .lp-miniBtn[data-active="true"] { background: var(--lp-surface); border-color: var(--lp-border); color: var(--lp-text); box-shadow: var(--lp-shadow-sm); }
+.lp-charTools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.lp-charTools .lp-charSearch { flex: 1 1 280px; min-width: 220px; max-width: none; margin: 0; }
+.lp-charSelect { height: 38px; max-width: 220px; min-width: 130px; padding: 0 10px; border: 1px solid var(--lp-border); border-radius: 9px; background: var(--lp-surface); color: var(--lp-text); font-size: 12.5px; outline: none; cursor: pointer; }
+.lp-charSelect:hover { border-color: var(--lp-border-strong); }
+.lp-charSelect:focus { border-color: var(--lp-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-blue) 16%, transparent); }
+.lp-charFilters { margin-bottom: 12px; }
+.lp-charFilters .lp-count { margin-left: 4px; }
+.lp-charGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.lp-charCard { position: relative; display: flex; min-width: 0; border: 1px solid var(--lp-border); border-radius: 12px; background: var(--lp-surface); box-shadow: var(--lp-shadow-sm); transition: border-color .15s ease, box-shadow .15s ease; }
+.lp-charCard:hover { border-color: var(--lp-border-strong); box-shadow: var(--lp-shadow-md); }
+.lp-charCard[data-selected="true"] { border-color: var(--lp-blue); box-shadow: 0 0 0 1px var(--lp-blue); }
+.lp-charPick { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px 48px 10px 10px; border: 0; border-radius: 12px; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.lp-charThumb { flex: none; width: 64px; height: 80px; overflow: hidden; border: 1px solid var(--lp-border); border-radius: 9px; background: var(--lp-surface-3); }
+.lp-charThumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lp-charInfo { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.lp-charZh { color: var(--lp-text); font-size: 13.5px; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lp-charEn { color: var(--lp-text-2); font-size: 11.5px; line-height: 1.4; overflow-wrap: anywhere; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lp-charWork { color: var(--lp-text-3); font-size: 11px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lp-charBadges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.lp-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border: 1px solid transparent; border-radius: 999px; font-size: 10.5px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.lp-badgeLora { background: var(--lp-blue-soft); border-color: var(--lp-blue-soft-border); color: var(--lp-blue); }
+.lp-badgeAnchor { background: var(--lp-surface-2); border-color: var(--lp-border); color: var(--lp-text-2); }
+.lp-badgeCand { background: var(--lp-warning-bg); border-color: var(--lp-warning-border); color: var(--lp-warning); }
+.lp-badgeWeak { background: var(--lp-surface-2); border-color: var(--lp-border); color: var(--lp-text-3); }
+.lp-charDetailBtn { position: absolute; right: 8px; top: 8px; height: 26px; padding: 0 9px; border: 1px solid var(--lp-border); border-radius: 7px; background: var(--lp-surface); color: var(--lp-text-2); font-size: 11px; font-weight: 600; line-height: 1; cursor: pointer; }
+.lp-charDetailBtn:hover { border-color: var(--lp-border-strong); color: var(--lp-text); }
+.lp-charMore { display: flex; margin: 12px auto 0; }
+.lp-charDetail { margin: 0 0 12px; padding: 14px 16px; border: 1px solid var(--lp-border); border-radius: 12px; background: var(--lp-surface); box-shadow: var(--lp-shadow-sm); }
+.lp-charDetailHead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.lp-charDetailHead strong { color: var(--lp-text); font-size: 13.5px; font-weight: 650; }
+.lp-charDetailHead .lp-miniBtn { margin-left: auto; }
+.lp-charDetailBody { display: flex; flex-direction: column; gap: 10px; }
+.lp-charDetailLabel { margin-bottom: 5px; color: var(--lp-text-3); font-size: 11.5px; font-weight: 600; }
+.lp-anchorChips { display: flex; flex-wrap: wrap; gap: 5px; }
+.lp-anchorChip { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border: 1px solid var(--lp-border); border-radius: 6px; background: var(--lp-surface-2); color: var(--lp-text-2); font-family: ui-monospace, Consolas, monospace; font-size: 11px; }
+.lp-linkRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--lp-border); color: var(--lp-text-2); font-size: 12px; line-height: 1.5; }
+.lp-linkRow:last-child { border-bottom: 0; }
+.lp-linkRow > span { min-width: 0; overflow-wrap: anywhere; }
+.lp-identityBar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; padding: 9px 11px; border: 1px solid var(--lp-border); border-radius: 10px; background: var(--lp-surface-2); }
+.lp-identityBar[data-kind="lora"] { background: var(--lp-blue-soft); border-color: var(--lp-blue-soft-border); }
+.lp-identityMuted { color: var(--lp-text-3); font-size: 12px; line-height: 1.5; }
+.lp-identityMain { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 240px; }
+.lp-identityTitle { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--lp-text); font-size: 12.5px; font-weight: 650; line-height: 1.45; }
+.lp-identityAuto { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border: 1px solid var(--lp-border); border-radius: 999px; background: var(--lp-surface); color: var(--lp-text-3); font-size: 9.5px; font-weight: 700; letter-spacing: .04em; }
+.lp-identityDetail { color: var(--lp-text-2); font-size: 11.5px; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lp-identityControls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lp-identityModes { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 9px; background: var(--lp-surface-3); }
+.lp-identityModes .lp-miniBtn { min-height: 26px; padding: 0 9px; border-color: transparent; background: transparent; font-size: 11.5px; }
+.lp-identityModes .lp-miniBtn[data-active="true"] { background: var(--lp-surface); border-color: var(--lp-border); color: var(--lp-text); box-shadow: var(--lp-shadow-sm); }
+.lp-identityWeight { display: inline-flex; align-items: center; gap: 6px; color: var(--lp-text-2); font-size: 11.5px; white-space: nowrap; }
+.lp-identityWeight input { width: 74px; accent-color: var(--lp-blue); }
+.lp-identityWeight span { min-width: 26px; color: var(--lp-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.lp-genIdentity { display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; color: var(--lp-text-2); font-size: 11.5px; line-height: 1.5; }
+.lp-genIdentity[data-kind="lora"] { color: var(--lp-blue); }
+.lp-genIdentityAnchors { color: var(--lp-text-3); font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+.lp-histBadge { position: absolute; left: 6px; top: 6px; display: inline-flex; align-items: center; height: 19px; padding: 0 6px; border-radius: 5px; background: rgba(16, 24, 40, .72); color: #fff; font-size: 9.5px; font-weight: 600; line-height: 1; }
+
 /* Developer mode: free layout canvas with drag/resize handles */
 .lp-devToggle { gap: 6px; }
 .lp-devToggle[data-active="true"] { background: var(--lp-blue-soft); border-color: var(--lp-blue-soft-border); color: var(--lp-blue); }
@@ -1007,7 +1158,7 @@ window.__ModuleLoader__.load({
 .lp-workspace[data-layout="custom"] > .lp-primary,
 .lp-workspace[data-layout="custom"] > .lp-side { display: contents; }
 .lp-workspace[data-layout="custom"] > .lp-library { margin-top: 0; }
-.lp-workspace[data-layout="custom"] .lp-tagsCard { order: initial; margin-bottom: 0; }
+.lp-workspace[data-layout="custom"] .lp-tagsCard { order: initial; margin: 0; }
 .lp-workspace[data-layout="custom"] .lp-generateCard,
 .lp-workspace[data-layout="custom"] .lp-tagsCard,
 .lp-workspace[data-layout="custom"] .lp-historySection,
@@ -1016,7 +1167,7 @@ window.__ModuleLoader__.load({
 .lp-workspace[data-layout="custom"] .lp-library { margin: 0; }
 .lp-workspace[data-layout="custom"] [data-dev-box] { min-width: 0; overflow: auto; }
 .lp-workspace[data-layout="custom"] [data-dev-box="tags"] { display: flex; flex-direction: column; overflow: hidden; }
-.lp-workspace[data-layout="custom"] [data-dev-box="tags"] .lp-tagsGrid { flex: 1 1 auto; max-height: none; min-height: 0; }
+.lp-workspace[data-layout="custom"] [data-dev-box="tags"] .lp-tagsGrid { flex: 1 1 auto; max-height: none; min-height: 0; grid-auto-rows: max-content; align-content: start; }
 .lp-workspace[data-layout="custom"] [data-dev-box]::-webkit-scrollbar { width: 8px; height: 8px; }
 .lp-devOverlay { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
 .lp-devFrame { position: absolute; box-sizing: border-box; border: 1.5px dashed var(--lp-blue); border-radius: 14px; pointer-events: none; }
@@ -1033,7 +1184,8 @@ window.__ModuleLoader__.load({
   .lp-activeSection { order: 1; margin-bottom: 12px; }
   .lp-generateCard:not(.lp-editCard) { order: 2; margin-bottom: 12px; }
   .lp-editCard { order: 3; margin-bottom: 12px; }
-  .lp-tagsCard { order: 4; margin-bottom: 12px; }
+  .lp-tagsCard { order: 4; margin-top: 0; margin-bottom: 12px; }
+  .lp-library { margin-top: 0; }
   .lp-outputCard { order: 5; margin-bottom: 14px; }
   .lp-historySection { order: 6; margin-bottom: 14px; }
   .lp-library { order: 7; margin-top: 0; }
@@ -1473,26 +1625,180 @@ window.__ModuleLoader__.load({
       );
     }
 
+    const CHAR_PAGE_SIZE = 48;
+    // 切到聊天时面板会被卸载：草稿存 localStorage，正在跑的任务/底图存模块内存；
+    // 重新挂载时恢复输入、标签、改图对象，并从服务端续上仍在跑的生成/改图。
+    const PANEL_MEMORY = { job: null, editJob: null, editSource: null };
+    const DRAFT_STORAGE_KEY = 'lu-panel-draft-v1';
+
+    function loadPanelDraft() {
+      try {
+        const raw = window.localStorage.getItem(DRAFT_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function identityLabel(identity) {
+      if (!identity || typeof identity !== 'object') return '';
+      if (identity.kind === 'lora') {
+        return (identity.source === 'manual' ? '角色 LoRA · 手动' : '角色 LoRA · 自动')
+          + (identity.displayName ? ' · ' + identity.displayName : '')
+          + (identity.weight !== null && identity.weight !== undefined ? ' @ ' + formatWeight(identity.weight) : '');
+      }
+      if (identity.kind === 'prompt') {
+        return (identity.source === 'forced-prompt' ? '提示词锚定 · 仅提示词' : '提示词锚定 · 未找到角色 LoRA')
+          + (identity.displayName ? ' · ' + identity.displayName : '')
+          + '（' + ((identity.anchors || []).length) + ' 项）';
+      }
+      if (identity.kind === 'none' || identity.kind === 'off') return identity.mode === 'off' ? '角色身份已关闭' : '';
+      return '';
+    }
+
+    function identityShort(identity) {
+      if (!identity || typeof identity !== 'object') return '';
+      if (identity.kind === 'lora') return identity.source === 'manual' ? 'LoRA·手动' : 'LoRA·自动';
+      if (identity.kind === 'prompt') return identity.source === 'forced-prompt' ? '锚点·强制' : '锚点回退';
+      return '';
+    }
+
+    function IdentityBar({ identity, resolved, busy, onMode, onWeight, onClearCharacter }) {
+      if (!identity || !resolved) return h('div', { className: 'lp-identityBar lp-identityMuted' }, '正在读取角色身份…');
+      const modes = [['auto', '自动'], ['prompt', '仅提示词'], ['off', '关闭']];
+      const kind = resolved.kind || 'none';
+      let title = '未选择角色';
+      let detail = '在「角色库」里选一名角色：有角色 LoRA 用 LoRA，没有就用提示词锚定。';
+      if (kind === 'lora') {
+        title = (resolved.source === 'manual' ? '角色 LoRA · 手动' : '角色 LoRA · 自动') + (resolved.displayName ? ' · ' + resolved.displayName : '');
+        detail = (resolved.title || resolved.filename || '') + (resolved.weight !== null && resolved.weight !== undefined ? '  @ ' + formatWeight(resolved.weight) : '')
+          + (resolved.source === 'manual' ? '  ·  手动点选的 LoRA 优先；取消该卡片后回到角色库身份' : '');
+      } else if (kind === 'prompt') {
+        title = (resolved.source === 'forced-prompt' ? '提示词锚定 · 仅提示词' : '提示词锚定 · 未找到角色 LoRA') + (resolved.displayName ? ' · ' + resolved.displayName : '');
+        const anchors = Array.isArray(resolved.anchors) ? resolved.anchors : [];
+        detail = anchors.length ? anchors.slice(0, 8).join(' · ') + (anchors.length > 8 ? ' …' : '') + '  （共 ' + anchors.length + ' 项）' : '该角色没有可用的锚点数据';
+      } else if (resolved.mode === 'off') {
+        title = '角色身份已关闭';
+        detail = '不指定角色，回到自由生成。';
+      } else if (identity.characterId) {
+        title = '角色身份 · ' + (resolved.displayName || identity.characterId);
+        detail = resolved.reason === 'character-missing' ? '角色已不在角色库里' : '未解析到身份';
+      }
+      return h('div', { className: 'lp-identityBar', 'data-kind': kind },
+        h('div', { className: 'lp-identityMain' },
+          h('div', { className: 'lp-identityTitle' },
+            h('span', { className: 'lp-identityAuto' }, identity.mode === 'auto' ? 'AUTO' : identity.mode === 'prompt' ? 'PROMPT' : 'OFF'),
+            h('span', null, title),
+          ),
+          h('div', { className: 'lp-identityDetail', title: detail }, detail),
+        ),
+        h('div', { className: 'lp-identityControls' },
+          kind === 'lora' && resolved.source === 'auto'
+            ? h('label', { className: 'lp-identityWeight', title: '自动角色 LoRA 权重' }, '权重',
+              h('input', { type: 'range', min: 0, max: 1.5, step: 0.05, value: Number.isFinite(resolved.weight) ? resolved.weight : 0.85, onChange: (event) => onWeight(Number(event.target.value)) }),
+              h('span', null, formatWeight(Number.isFinite(resolved.weight) ? resolved.weight : 0.85)))
+            : null,
+          h('div', { className: 'lp-identityModes', role: 'group', 'aria-label': '角色身份模式' },
+            modes.map(([key, label]) => h('button', { key, type: 'button', className: 'lp-miniBtn', 'data-active': identity.mode === key ? 'true' : 'false', disabled: busy, onClick: () => onMode(key) }, label))),
+          identity.characterId ? h('button', { type: 'button', className: 'lp-miniBtn', disabled: busy, onClick: onClearCharacter, title: '清除已选角色' }, '清空角色') : null,
+        ),
+      );
+    }
+
+    function CharacterCard({ item, selected, onSelect, onDetail }) {
+      return h('div', { className: 'lp-charCard', 'data-selected': selected ? 'true' : 'false' },
+        h('button', { type: 'button', className: 'lp-charPick', onClick: () => onSelect(item) },
+          h('span', { className: 'lp-charThumb' }, h('img', { src: item.thumbUrl, alt: item.zh || item.name, loading: 'lazy', draggable: false })),
+          h('span', { className: 'lp-charInfo' },
+            h('span', { className: 'lp-charZh' }, item.zh || item.name),
+            h('span', { className: 'lp-charEn' }, item.name),
+            h('span', { className: 'lp-charWork' }, item.work),
+            h('span', { className: 'lp-charBadges' },
+              item.hasLora ? h('span', { className: 'lp-badge lp-badgeLora' }, 'LoRA' + (item.loraCount > 1 ? ' ×' + item.loraCount : '')) : h('span', { className: 'lp-badge lp-badgeAnchor' }, '锚点 ' + item.anchorCount),
+              item.candidateCount > 0 ? h('span', { className: 'lp-badge lp-badgeCand' }, '待确认 LoRA ' + item.candidateCount) : null,
+              h('span', { className: 'lp-badge lp-badgeWeak', title: '锚点强度：强 / 中 / 弱' }, item.strength === 'strong' ? '强' : item.strength === 'medium' ? '中' : '弱'),
+            ),
+          ),
+        ),
+        h('button', { type: 'button', className: 'lp-charDetailBtn', title: '角色详情 / 锚点 / LoRA 关联', onClick: (event) => { event.stopPropagation(); onDetail(item) } }, '详情'),
+      );
+    }
+
+    function CharacterDetailPanel({ detail, busy, onClose, onConfirm, onRemove }) {
+      if (!detail || !detail.character) return null;
+      const c = detail.character;
+      return h('div', { className: 'lp-charDetail' },
+        h('div', { className: 'lp-charDetailHead' },
+          h('strong', null, (c.zh || c.name) + ' · ' + c.name),
+          h('span', { className: 'lp-identityMuted' }, c.work + ' · 锚点强度 ' + c.strength),
+          h('button', { type: 'button', className: 'lp-miniBtn', onClick: onClose }, '关闭'),
+        ),
+        h('div', { className: 'lp-charDetailBody' },
+          h('div', null,
+            h('div', { className: 'lp-charDetailLabel' }, '提示词锚点（无 LoRA 时使用）'),
+            h('div', { className: 'lp-anchorChips' }, (detail.anchors || []).map((a) => h('span', { key: a, className: 'lp-anchorChip' }, a)))),
+          h('div', null,
+            h('div', { className: 'lp-charDetailLabel' }, '已确认角色 LoRA（自动优先使用）'),
+            (detail.loras || []).length > 0
+              ? detail.loras.map((l) => h('div', { key: l.filename, className: 'lp-linkRow' }, h('span', null, (l.title || l.filename) + ' @ ' + formatWeight(l.weight)), h('button', { type: 'button', className: 'lp-miniBtn', disabled: busy, onClick: () => onRemove(c.id, l.filename) }, '移除')))
+              : h('div', { className: 'lp-identityMuted' }, '还没有确认的 LoRA —— 当前走提示词锚定。')),
+          h('div', null,
+            h('div', { className: 'lp-charDetailLabel' }, '自动候选（确认后才会自动挂载）'),
+            (detail.candidates || []).length > 0
+              ? detail.candidates.map((l) => h('div', { key: l.filename, className: 'lp-linkRow' }, h('span', null, (l.title || l.filename) + ' @ ' + formatWeight(l.weight)), h('button', { type: 'button', className: 'lp-miniBtn lp-miniPrimary', disabled: busy, onClick: () => onConfirm(c.id, l.filename) }, '确认关联')))
+              : h('div', { className: 'lp-identityMuted' }, '没有待确认候选。')),
+        ),
+      );
+    }
+
     function LoraPanel({ onBack, t }) {
+      const initialDraftRef = useRef(null);
+      if (initialDraftRef.current === null) initialDraftRef.current = loadPanelDraft();
+      const draft0 = initialDraftRef.current;
       const [snapshot, setSnapshot] = useState(null);
       const [loading, setLoading] = useState(true);
       const [refreshing, setRefreshing] = useState(false);
       const [loadError, setLoadError] = useState(null);
       const [notice, setNotice] = useState(null);
-      const [query, setQuery] = useState('');
-      const [tagQuery, setTagQuery] = useState('');
-      const [category, setCategory] = useState('all');
+      const [query, setQuery] = useState(() => (typeof draft0.query === 'string' ? draft0.query : ''));
+      const [tagQuery, setTagQuery] = useState(() => (typeof draft0.tagQuery === 'string' ? draft0.tagQuery : ''));
+      const [tagPresets, setTagPresets] = useState(() => {
+        try {
+          const raw = window.localStorage.getItem('lu-tag-presets');
+          const arr = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(arr)) return [];
+          return arr.filter((preset) => preset && typeof preset.id === 'string' && typeof preset.name === 'string' && Array.isArray(preset.tagIds)).map((preset) => ({ id: preset.id, name: preset.name, tagIds: preset.tagIds.filter((id) => typeof id === 'string') }));
+        } catch { return []; }
+      });
+      const [presetSelectedId, setPresetSelectedId] = useState('');
+      const [presetName, setPresetName] = useState('');
+      const [presetMessage, setPresetMessage] = useState(null);
+      const [category, setCategory] = useState(() => (typeof draft0.category === 'string' ? draft0.category : 'all'));
       const [busyFile, setBusyFile] = useState(null);
-      const [view, setView] = useState('lora');
+      const [view, setView] = useState(() => (['lora', 'characters'].includes(draft0.view) ? draft0.view : 'lora'));
       const [tagSnapshot, setTagSnapshot] = useState(null);
       const [tagLoading, setTagLoading] = useState(true);
       const [tagRefreshing, setTagRefreshing] = useState(false);
       const [tagLoadError, setTagLoadError] = useState(null);
-      const [tagGroup, setTagGroup] = useState('基础');
-      const [requestText, setRequestText] = useState('');
-      const [regionalMode, setRegionalMode] = useState(true);
+      const [tagGroup, setTagGroup] = useState(() => (typeof draft0.tagGroup === 'string' ? draft0.tagGroup : '基础'));
+      const [requestText, setRequestText] = useState(() => (typeof draft0.requestText === 'string' ? draft0.requestText : ''));
+      const [regionalMode, setRegionalMode] = useState(() => (typeof draft0.regionalMode === 'boolean' ? draft0.regionalMode : true));
+      const [boyAnchor, setBoyAnchor] = useState(() => { try { return window.localStorage.getItem('lu-boy-anchor') || ''; } catch { return ''; } });
       const [showQuickPrompt, setShowQuickPrompt] = useState(false);
-      const [devLayout, setDevLayout] = useState(() => { try { const raw = window.localStorage.getItem('lu-dev-layout'); const parsed = raw ? JSON.parse(raw) : null; return isCompleteDevLayout(parsed) ? parsed : null; } catch { return null; } });
+      const [devLayout, setDevLayout] = useState(() => {
+        try {
+          if (window.localStorage.getItem('lu-dev-layout-version') !== 'layout-v3') {
+            window.localStorage.removeItem('lu-dev-layout');
+            window.localStorage.removeItem('lu-dev-mode');
+            window.localStorage.setItem('lu-dev-layout-version', 'layout-v3');
+            return null;
+          }
+          const raw = window.localStorage.getItem('lu-dev-layout');
+          const parsed = raw ? JSON.parse(raw) : null;
+          return isCompleteDevLayout(parsed) ? parsed : null;
+        } catch { return null; }
+      });
       const [devMode, setDevMode] = useState(() => { try { if (window.localStorage.getItem('lu-dev-mode') !== '1') return false; const raw = window.localStorage.getItem('lu-dev-layout'); const parsed = raw ? JSON.parse(raw) : null; return isCompleteDevLayout(parsed); } catch { return false; } });
       const [devResetTick, setDevResetTick] = useState(0);
       const [devActiveId, setDevActiveId] = useState(null);
@@ -1503,8 +1809,8 @@ window.__ModuleLoader__.load({
         } catch {}
         return 'day';
       });
-      const [activeTagOwners, setActiveTagOwners] = useState({});
-      const [job, setJob] = useState(null);
+      const [activeTagOwners, setActiveTagOwners] = useState(() => (draft0.activeTagOwners && typeof draft0.activeTagOwners === 'object' && !Array.isArray(draft0.activeTagOwners) ? draft0.activeTagOwners : {}));
+      const [job, setJob] = useState(() => PANEL_MEMORY.job || null);
       const [generateBusy, setGenerateBusy] = useState(false);
       const [generateError, setGenerateError] = useState(null);
       const [history, setHistory] = useState([]);
@@ -1522,15 +1828,31 @@ window.__ModuleLoader__.load({
       const [deletingBatch, setDeletingBatch] = useState(false);
       const [loraDeleteItem, setLoraDeleteItem] = useState(null);
       const [deletingLora, setDeletingLora] = useState(false);
-      const [editText, setEditText] = useState('');
-      const [editStrength, setEditStrength] = useState(0.55);
-      const [editSource, setEditSource] = useState(null);
-      const [editJob, setEditJob] = useState(null);
-      const [editGenerating, setEditGenerating] = useState(false);
+      const [editText, setEditText] = useState(() => (typeof draft0.editText === 'string' ? draft0.editText : ''));
+      const [editStrength, setEditStrength] = useState(() => (Number.isFinite(draft0.editStrength) ? draft0.editStrength : 0.55));
+      const [editSource, setEditSource] = useState(() => PANEL_MEMORY.editSource || null);
+      const [editJob, setEditJob] = useState(() => PANEL_MEMORY.editJob || null);
+      const [editGenerating, setEditGenerating] = useState(() => Boolean(PANEL_MEMORY.editJob && (PANEL_MEMORY.editJob.status === 'queued' || PANEL_MEMORY.editJob.status === 'running')));
       const [editError, setEditError] = useState(null);
       const [editUploading, setEditUploading] = useState(false);
       const [editDragOver, setEditDragOver] = useState(false);
       const [mobileInfo, setMobileInfo] = useState(null);
+      const [identity, setIdentity] = useState(null);
+      const [identityResolved, setIdentityResolved] = useState(null);
+      const [identityBusy, setIdentityBusy] = useState(false);
+      const [charItems, setCharItems] = useState([]);
+      const [charTotal, setCharTotal] = useState(0);
+      const [charPage, setCharPage] = useState(1);
+      const [charWorks, setCharWorks] = useState([]);
+      const [charCounts, setCharCounts] = useState(null);
+      const [charQuery, setCharQuery] = useState(() => (typeof draft0.charQuery === 'string' ? draft0.charQuery : ''));
+      const [charWork, setCharWork] = useState(() => (typeof draft0.charWork === 'string' ? draft0.charWork : ''));
+      const [charLora, setCharLora] = useState(() => (typeof draft0.charLora === 'string' ? draft0.charLora : 'all'));
+      const [charSort, setCharSort] = useState(() => (typeof draft0.charSort === 'string' ? draft0.charSort : 'pop'));
+      const [charLoading, setCharLoading] = useState(false);
+      const [charError, setCharError] = useState(null);
+      const [charDetail, setCharDetail] = useState(null);
+      const [charLinkBusy, setCharLinkBusy] = useState(false);
       const aliveRef = useRef(true);
       const abortRef = useRef(null);
       const tagAbortRef = useRef(null);
@@ -1548,6 +1870,17 @@ window.__ModuleLoader__.load({
       useEffect(() => {
         try { window.localStorage.setItem('lu-theme', theme); } catch {}
       }, [theme]);
+      useEffect(() => {
+        try {
+          window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({
+            query, tagQuery, category, view, tagGroup, requestText, regionalMode, activeTagOwners,
+            editText, editStrength, charQuery, charWork, charLora, charSort,
+          }));
+        } catch {}
+      }, [query, tagQuery, category, view, tagGroup, requestText, regionalMode, activeTagOwners, editText, editStrength, charQuery, charWork, charLora, charSort]);
+      useEffect(() => { PANEL_MEMORY.job = job; }, [job]);
+      useEffect(() => { PANEL_MEMORY.editJob = editJob; }, [editJob]);
+      useEffect(() => { PANEL_MEMORY.editSource = editSource; }, [editSource]);
       useEffect(() => { devLayoutRef.current = devLayout; }, [devLayout]);
       useEffect(() => {
         if (devMode || devResetTick === 0 || devResetDoneRef.current === devResetTick) return undefined;
@@ -1648,6 +1981,46 @@ window.__ModuleLoader__.load({
         loadMobileInfo();
       }, [loadMobileInfo]);
 
+      async function loadIdentity() {
+        try {
+          const data = await apiRequest('/identity');
+          if (!aliveRef.current) return;
+          setIdentity(data.identity && typeof data.identity === 'object' ? data.identity : { mode: 'auto', characterId: null, weight: null });
+          setIdentityResolved(data.resolved && typeof data.resolved === 'object' ? data.resolved : null);
+        } catch {
+          if (aliveRef.current) setIdentityResolved(null);
+        }
+      }
+
+      async function loadCharacters(page = 1, append = false) {
+        setCharLoading(true);
+        try {
+          const params = new URLSearchParams({ page: String(page), pageSize: String(CHAR_PAGE_SIZE), sort: charSort, lora: charLora });
+          if (charQuery.trim() !== '') params.set('q', charQuery.trim());
+          if (charWork !== '') params.set('work', charWork);
+          const data = await apiRequest('/characters?' + params.toString());
+          if (!aliveRef.current) return;
+          const incoming = Array.isArray(data.items) ? data.items : [];
+          setCharItems((previous) => append ? [...previous, ...incoming] : incoming);
+          setCharPage(page);
+          setCharTotal(typeof data.total === 'number' ? data.total : incoming.length);
+          setCharWorks(Array.isArray(data.works) ? data.works : []);
+          setCharCounts(data.counts && typeof data.counts === 'object' ? data.counts : null);
+          setCharError(data.ok === false ? '角色库尚未导入，请点右上角「刷新」重试。' : null);
+        } catch (error) {
+          if (aliveRef.current) setCharError(localizeError(error, t));
+        } finally {
+          if (aliveRef.current) setCharLoading(false);
+        }
+      }
+
+      useEffect(() => { loadIdentity(); }, []);
+      useEffect(() => {
+        if (view !== 'characters') return undefined;
+        const timer = setTimeout(() => { loadCharacters(1, false); }, 220);
+        return () => clearTimeout(timer);
+      }, [view, charQuery, charWork, charLora, charSort]);
+
       const loadTags = useCallback(async (manual) => {
         if (tagAbortRef.current) tagAbortRef.current.abort();
         const controller = new AbortController();
@@ -1726,6 +2099,10 @@ window.__ModuleLoader__.load({
       }, [snapshot, category, categoryKeys]);
       const normalizedQuery = query.trim().toLowerCase();
       const normalizedTagQuery = tagQuery.trim().toLowerCase();
+      useEffect(() => {
+        if (tagPresets.length === 0) { if (presetSelectedId !== '') setPresetSelectedId(''); return; }
+        if (!tagPresets.some((preset) => preset.id === presetSelectedId)) setPresetSelectedId(tagPresets[0].id);
+      }, [tagPresets, presetSelectedId]);
       const visibleItems = useMemo(() => {
         const terms = normalizedQuery === '' ? [] : normalizedQuery.split(/\s+/).filter(Boolean);
         return items.filter((item) => {
@@ -1847,6 +2224,10 @@ window.__ModuleLoader__.load({
               ? t('clearedMessage', { slot: t('slot.' + item.slot) })
               : t('savedMessage', { slot: t('slot.' + item.slot), title: displayTitle(item) }),
           });
+          if (item.slot === 'character') {
+            if (deselected) await loadIdentity();
+            else { try { await postIdentity({ characterId: null }); } catch {} }
+          }
         } catch (error) {
           if (!aliveRef.current) return;
           setNotice({ kind: 'error', text: t('selectionFailed', { message: localizeError(error, t) }) });
@@ -1884,6 +2265,110 @@ window.__ModuleLoader__.load({
             loadInventory(false);
           }
         }, 250);
+      }
+
+      async function postIdentity(patch) {
+        const data = await apiRequest('/identity', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(patch),
+        });
+        if (aliveRef.current) {
+          if (data && data.identity) setIdentity(data.identity);
+          if (data && data.resolved) setIdentityResolved(data.resolved);
+        }
+        return data;
+      }
+
+      async function handleIdentityMode(mode) {
+        if (identityBusy) return;
+        setIdentityBusy(true);
+        try { await postIdentity({ mode }); }
+        catch (error) { if (aliveRef.current) setNotice({ kind: 'error', text: localizeError(error, t) }); }
+        finally { if (aliveRef.current) setIdentityBusy(false); }
+      }
+
+      async function handleIdentityWeight(weight) {
+        try { await postIdentity({ weight }); }
+        catch (error) { if (aliveRef.current) setNotice({ kind: 'error', text: localizeError(error, t) }); }
+      }
+
+      async function handleClearCharacter() {
+        if (identityBusy) return;
+        setIdentityBusy(true);
+        try { await postIdentity({ characterId: null }); if (aliveRef.current) setCharDetail(null); }
+        catch (error) { if (aliveRef.current) setNotice({ kind: 'error', text: localizeError(error, t) }); }
+        finally { if (aliveRef.current) setIdentityBusy(false); }
+      }
+
+      async function openCharacterDetail(item) {
+        try {
+          const data = await apiRequest('/characters/detail?id=' + encodeURIComponent(item.id));
+          if (aliveRef.current) setCharDetail(data);
+        } catch (error) { if (aliveRef.current) setNotice({ kind: 'error', text: localizeError(error, t) }); }
+      }
+
+      async function selectCharacter(item) {
+        if (identityBusy || generating) return;
+        setIdentityBusy(true);
+        setCharError(null);
+        try {
+          const already = Boolean(identity && identity.characterId === item.id);
+          // Explicitly picking a library character clears a stale manual character LoRA
+          // so this character's own identity (LoRA if confirmed, else anchors) takes effect.
+          if (!already && snapshot && snapshot.active && snapshot.active.character) {
+            const filename = snapshot.active.character.filename;
+            try {
+              const result = await apiRequest('/select', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ filename }) });
+              if (aliveRef.current && result && result.active) {
+                setSnapshot((previous) => previous === null ? previous : { ...previous, active: result.active });
+              }
+            } catch {}
+          }
+          const patch = already ? { characterId: null } : { characterId: item.id, mode: identity && identity.mode === 'off' ? 'auto' : ((identity && identity.mode) || 'auto') };
+          await postIdentity(patch);
+          if (aliveRef.current) {
+            if (already) setCharDetail(null);
+            else {
+              try { setCharDetail(await apiRequest('/characters/detail?id=' + encodeURIComponent(item.id))); } catch {}
+            }
+          }
+          loadCharacters(1, false);
+        } catch (error) {
+          if (aliveRef.current) setNotice({ kind: 'error', text: localizeError(error, t) });
+        } finally {
+          if (aliveRef.current) setIdentityBusy(false);
+        }
+      }
+
+      async function handleLinkAction(characterId, filename, action) {
+        if (charLinkBusy) return;
+        setCharLinkBusy(true);
+        try {
+          const data = await apiRequest('/characters/links', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ characterId, filename, action }),
+          });
+          if (!aliveRef.current) return;
+          if (data.detail) setCharDetail(data.detail);
+          await loadIdentity();
+          loadCharacters(1, false);
+          setNotice({ kind: 'success', text: action === 'confirm' ? ('已关联角色 LoRA：' + filename) : ('已移除关联：' + filename) });
+        } catch (error) {
+          if (aliveRef.current) setNotice({ kind: 'error', text: localizeError(error, t) });
+        } finally {
+          if (aliveRef.current) setCharLinkBusy(false);
+        }
+      }
+
+      async function refreshCharacterLibrary() {
+        try {
+          await apiRequest('/characters/refresh', { method: 'POST' });
+          await loadIdentity();
+          if (view === 'characters') await loadCharacters(1, false);
+        } catch (error) {
+          if (aliveRef.current) setNotice({ kind: 'error', text: '角色库刷新失败：' + localizeError(error, t) });
+        }
       }
 
       function toggleHistorySelection(id) {
@@ -2321,6 +2806,60 @@ window.__ModuleLoader__.load({
         return () => clearTimeout(timer);
       }, [job, t, loadHistory]);
 
+      // 重挂载后（例如从聊天切回鹿Lu）向服务端确认是否还有正在跑的生图任务，有就恢复显示并继续轮询。
+      useEffect(() => {
+        let cancelled = false;
+        (async () => {
+          try {
+            const data = await apiRequest('/generate/active');
+            if (cancelled || !aliveRef.current) return;
+            const activeJob = data && data.job;
+            if (activeJob && (activeJob.status === 'queued' || activeJob.status === 'running')) {
+              setJob((previous) => (previous && previous.id === activeJob.id && (previous.status === 'done' || previous.status === 'error') ? previous : (previous && previous.id === activeJob.id ? { ...previous, ...activeJob } : activeJob)));
+            }
+          } catch {}
+        })();
+        return () => { cancelled = true; };
+      }, []);
+
+      // 改图任务同理：组件卸载后 handleStartEdit 的本地循环会停，但服务端还在跑；
+      // 只要 editJob 仍是 queued/running，就由这个 effect 接着轮询到完成。
+      useEffect(() => {
+        if (!editJob || (editJob.status !== 'queued' && editJob.status !== 'running')) return undefined;
+        let cancelled = false;
+        let timer = null;
+        setEditGenerating(true);
+        async function pollEdit() {
+          try {
+            const data = await apiRequest('/generate/status?id=' + encodeURIComponent(editJob.id));
+            if (cancelled || !aliveRef.current) return;
+            const current = data && data.job;
+            if (!current) return;
+            setEditJob(current);
+            if (current.status === 'done') {
+              setEditGenerating(false);
+              await loadHistory();
+              if (aliveRef.current) setNotice({ kind: 'success', text: t('editDoneMessage') });
+              return;
+            }
+            if (current.status === 'error') {
+              setEditGenerating(false);
+              setEditError((current.error && current.error.message) || t('error.generate-failed'));
+              return;
+            }
+          } catch (error) {
+            if (!cancelled && aliveRef.current) {
+              setEditGenerating(false);
+              setEditError(localizeError(error, t));
+              return;
+            }
+          }
+          if (!cancelled) timer = setTimeout(pollEdit, 1200);
+        }
+        pollEdit();
+        return () => { cancelled = true; if (timer) clearTimeout(timer); };
+      }, [editJob && editJob.id, editJob && editJob.status, loadHistory, t]);
+
       async function handleGenerate() {
         const text = requestText.trim();
         if (!text) {
@@ -2334,7 +2873,7 @@ window.__ModuleLoader__.load({
           const data = await apiRequest('/generate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ text, regional: regionalMode }),
+            body: JSON.stringify({ text, regional: false, boyAnchor }),
           });
           if (!aliveRef.current) return;
           setJob({ id: data.jobId, status: 'queued', phase: t('generateQueued'), images: [], loras: [] });
@@ -2400,14 +2939,57 @@ window.__ModuleLoader__.load({
         return () => window.removeEventListener('keydown', onKeyDown);
       }, [historyViewer, history.length, historyDeleteId, deletingHistoryId, batchDeleteOpen, deletingBatch, loraDeleteItem, deletingLora]);
 
-      const subtitle = view === 'tags'
+      const subtitle = view === 'characters'
+        ? (charCounts ? t('charSubtitle', { total: charCounts.total, lora: charCounts.withLora }) : t('charTitle'))
+        : view === 'tags'
         ? (tagSnapshot ? t('tagTotalCount', { total: tagSnapshot.total }) : t('tagHint'))
         : (snapshot ? t('subtitle', { count: snapshot.total }) : t('subtitleBase'));
-      const scanning = view === 'tags' ? (tagLoading || tagRefreshing) : (loading || refreshing);
+      const scanning = view === 'characters' ? charLoading : (view === 'tags' ? (tagLoading || tagRefreshing) : (loading || refreshing));
       const refreshDisabled = loading || refreshing || tagLoading || tagRefreshing || busyFile !== null;
 
       let content;
-      if (view === 'tags') {
+      if (view === 'characters') {
+        content = h(React.Fragment, null,
+          h('div', { className: 'lp-charTools' },
+            h('div', { className: 'lp-search lp-charSearch', role: 'search' },
+              h('span', { className: 'lp-searchIcon' }, h(Icon, { name: 'search', size: 16 })),
+              h('input', {
+                type: 'text', className: 'lp-searchInput', value: charQuery,
+                onChange: (event) => setCharQuery(event.target.value),
+                onKeyDown: (event) => { if (event.key === 'Escape' && charQuery !== '') setCharQuery(''); },
+                placeholder: t('charSearchPlaceholder'), 'aria-label': t('charSearchLabel'), autoComplete: 'off', spellCheck: false,
+              }),
+              charQuery !== '' ? h('button', { type: 'button', className: 'lp-clear', onClick: () => setCharQuery(''), title: '清除', 'aria-label': '清除' }, h(Icon, { name: 'x', size: 14 })) : null,
+            ),
+            h('select', { className: 'lp-charSelect', value: charWork, 'aria-label': '按作品筛选', onChange: (event) => setCharWork(event.target.value) },
+              h('option', { value: '' }, '全部作品' + (charWorks.length ? '（' + charWorks.length + '）' : '')),
+              charWorks.map((w) => h('option', { key: w.id, value: w.id }, (w.zh || w.id) + '（' + w.count + '）')),
+            ),
+            h('select', { className: 'lp-charSelect', value: charSort, 'aria-label': '排序', onChange: (event) => setCharSort(event.target.value) },
+              h('option', { value: 'pop' }, '按热度'), h('option', { value: 'lora' }, '有 LoRA 优先'), h('option', { value: 'zh' }, '按中文名'), h('option', { value: 'name' }, '按英文名'),
+            ),
+          ),
+          h('div', { className: 'lp-filters lp-charFilters', role: 'group', 'aria-label': '按角色来源筛选' },
+            [['all', '全部'], ['lora', '已有角色 LoRA'], ['prompt', '仅提示词锚点'], ['candidates', '待确认 LoRA']].map(([key, label]) => h('button', {
+              key, type: 'button', className: 'lp-chip', 'data-active': charLora === key ? 'true' : 'false', 'aria-pressed': charLora === key ? 'true' : 'false',
+              onClick: () => setCharLora(key),
+            }, label, charCounts ? h('span', { className: 'lp-chipCount' }, String(key === 'all' ? charCounts.total : key === 'lora' ? charCounts.withLora : key === 'prompt' ? charCounts.promptOnly : charCounts.withCandidates || 0)) : null)),
+            h('span', { className: 'lp-count' }, charLoading ? '正在加载…' : ('显示 ' + charItems.length + ' / ' + charTotal)),
+          ),
+          charDetail ? h(CharacterDetailPanel, { detail: charDetail, busy: charLinkBusy, onClose: () => setCharDetail(null), onConfirm: (cid, fn) => handleLinkAction(cid, fn, 'confirm'), onRemove: (cid, fn) => handleLinkAction(cid, fn, 'remove') }) : null,
+          charError ? h('div', { className: 'lp-genError', role: 'alert' }, h(Icon, { name: 'warning', size: 16 }), h('span', null, charError)) : null,
+          charItems.length === 0 && !charLoading
+            ? h('div', { className: 'lp-state', 'data-kind': 'empty' }, h('span', { className: 'lp-stateTitle' }, '没有符合条件的角色'), h('p', { className: 'lp-stateText' }, '换个关键词或清空筛选试试。'))
+            : h('div', { className: 'lp-charGrid' }, charItems.map((item) => h(CharacterCard, {
+              key: item.id, item, selected: Boolean(identity && identity.characterId === item.id),
+              onSelect: selectCharacter, onDetail: openCharacterDetail,
+            }))),
+          charItems.length < charTotal && !charLoading
+            ? h('button', { type: 'button', className: 'lp-btn lp-btnGhost lp-charMore', onClick: () => loadCharacters(charPage + 1, true) }, '加载更多角色（已显示 ' + charItems.length + ' / ' + charTotal + '）')
+            : null,
+          charLoading && charItems.length === 0 ? h('div', { className: 'lp-identityMuted', style: { padding: '18px 4px' } }, '正在读取角色库…') : null,
+        );
+      } else if (view === 'tags') {
         if (tagLoading && tagSnapshot === null) {
           content = h('div', { role: 'status', 'aria-live': 'polite' },
             h('span', { className: 'lp-srOnly' }, t('loading')),
@@ -2505,9 +3087,9 @@ window.__ModuleLoader__.load({
       const activeNotice = notice;
       const activeFilter = view === 'tags' ? tagGroup : category;
       const hasActiveFilter = normalizedQuery !== '' || activeFilter !== 'all';
-      const toolbarReady = view === 'tags' ? tagSnapshot !== null : snapshot !== null;
-      const totalForView = view === 'tags' ? tagItems.length : items.length;
-      const shownForView = view === 'tags' ? visibleTags.length : visibleItems.length;
+      const toolbarReady = view === 'characters' ? false : (view === 'tags' ? tagSnapshot !== null : snapshot !== null);
+      const totalForView = view === 'characters' ? charTotal : (view === 'tags' ? tagItems.length : items.length);
+      const shownForView = view === 'characters' ? charItems.length : (view === 'tags' ? visibleTags.length : visibleItems.length);
       const generationImages = job && Array.isArray(job.images) ? job.images : [];
       const generationError = generateError || (job && job.status === 'error' && job.error ? (job.error.message || t('generateErrorTitle')) : null);
       const generationPhase = generating ? ((job && job.phase) || t('generateQueued')) : '';
@@ -2516,6 +3098,60 @@ window.__ModuleLoader__.load({
       const jobDone = Boolean(job && job.status === 'done' && generationImages.length > 0);
       const latestRecord = !jobDone && history.length > 0 && history[0].images && history[0].images[0] ? history[0] : null;
       const latestRecordImage = latestRecord ? latestRecord.images[0] : null;
+      function savePresets(next) { setTagPresets(next); try { window.localStorage.setItem('lu-tag-presets', JSON.stringify(next)); } catch {} }
+      function savePreset() {
+        const ids = [...new Set(Object.keys(activeTagOwners).filter((id) => tagItems.some((tag) => tag.id === id)))];
+        if (ids.length === 0) { setPresetMessage({ kind: 'error', text: t('presetEmptySelection') }); return; }
+        let name = presetName.trim();
+        const existingByName = name ? tagPresets.find((preset) => preset.name === name) : null;
+        if (!name) {
+          let n = tagPresets.length + 1;
+          while (tagPresets.some((preset) => preset.name === t('presetDefaultName', { n }))) n += 1;
+          name = t('presetDefaultName', { n });
+        }
+        const existing = existingByName;
+        const id = existing ? existing.id : ('p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+        const next = existing
+          ? tagPresets.map((preset) => (preset.id === id ? { ...preset, name, tagIds: ids, updatedAt: Date.now() } : preset))
+          : [...tagPresets, { id, name, tagIds: ids, updatedAt: Date.now() }];
+        savePresets(next);
+        setPresetSelectedId(id);
+        setPresetName('');
+        setPresetMessage({ kind: 'success', text: t(existing ? 'presetUpdated' : 'presetSaved', { name, count: ids.length }) });
+      }
+      function applyPreset(id) {
+        const preset = tagPresets.find((item) => item.id === id);
+        if (!preset) { setPresetMessage({ kind: 'error', text: t('presetApplyEmpty') }); return; }
+        const tagMap = new Map(tagItems.map((tag) => [tag.id, tag]));
+        const tags = preset.tagIds.map((tagId) => tagMap.get(tagId)).filter(Boolean);
+        if (tags.length === 0) { setPresetMessage({ kind: 'error', text: t('presetApplyEmpty') }); return; }
+        const present = new Set(splitPromptTokens(requestText).map((token) => token.toLowerCase()));
+        const owners = { ...activeTagOwners };
+        let combinedPrompt = '';
+        for (const tag of tags) {
+          const added = [];
+          for (const token of splitPromptTokens(tag.prompt)) {
+            const key = token.toLowerCase();
+            if (present.has(key)) continue;
+            present.add(key);
+            added.push(key);
+          }
+          if (!Object.prototype.hasOwnProperty.call(owners, tag.id)) owners[tag.id] = added;
+          else if (added.length) owners[tag.id] = Array.from(new Set([...(owners[tag.id] || []), ...added]));
+          combinedPrompt += (combinedPrompt ? ', ' : '') + tag.prompt;
+        }
+        setRequestText((current) => appendTagPrompt(current, combinedPrompt));
+        setActiveTagOwners(owners);
+        setPresetMessage({ kind: 'success', text: t('presetApplied', { name: preset.name, count: tags.length }) });
+      }
+      function deletePreset(id) {
+        const preset = tagPresets.find((item) => item.id === id);
+        if (!preset) return;
+        const next = tagPresets.filter((item) => item.id !== id);
+        savePresets(next);
+        setPresetSelectedId(next.length > 0 ? next[0].id : '');
+        setPresetMessage({ kind: 'success', text: t('presetDeleted', { name: preset.name }) });
+      }
       const devBoxLabels = { active: t('devBoxActive'), generate: t('devBoxGenerate'), edit: t('devBoxEdit'), tags: t('devBoxTags'), output: t('devBoxOutput'), history: t('devBoxHistory'), library: t('devBoxLibrary') };
       function persistDevMode(on) { try { window.localStorage.setItem('lu-dev-mode', on ? '1' : '0'); } catch {} }
       function saveDevLayout(layout) { try { if (layout) window.localStorage.setItem('lu-dev-layout', JSON.stringify(layout)); else window.localStorage.removeItem('lu-dev-layout'); } catch {} }
@@ -2633,6 +3269,33 @@ window.__ModuleLoader__.load({
             tagQuery !== '' ? h('button', { type: 'button', className: 'lp-clear lp-tagsClear', onClick: () => setTagQuery(''), 'aria-label': t('clearSearch'), title: t('clearSearch') }, h(Icon, { name: 'x', size: 14 })) : null,
           ),
         ),
+        h('div', { className: 'lp-presetBar' },
+          h('span', { className: 'lp-presetLabel' }, t('presetLabel')),
+          h('select', {
+            className: 'lp-presetSelect',
+            value: presetSelectedId,
+            onChange: (event) => { setPresetSelectedId(event.target.value); setPresetMessage(null); },
+            'aria-label': t('presetSelectLabel'),
+            disabled: tagPresets.length === 0,
+          }, tagPresets.length === 0
+            ? h('option', { value: '' }, t('presetNone'))
+            : tagPresets.map((preset) => h('option', { key: preset.id, value: preset.id }, `${preset.name}（${preset.tagIds.length}）`))),
+          h('button', { type: 'button', className: 'lp-btn lp-btnGhost lp-presetBtn lp-presetApply', onClick: () => applyPreset(presetSelectedId), disabled: tagPresets.length === 0, title: t('presetApplyHint') }, t('presetApply')),
+          h('span', { className: 'lp-presetDivider', 'aria-hidden': 'true' }),
+          h('input', {
+            type: 'text',
+            className: 'lp-presetNameInput',
+            value: presetName,
+            maxLength: 30,
+            onChange: (event) => { setPresetName(event.target.value); if (presetMessage) setPresetMessage(null); },
+            onKeyDown: (event) => { if (event.key === 'Enter') { event.preventDefault(); savePreset(); } },
+            placeholder: t('presetNamePlaceholder'),
+            'aria-label': t('presetNamePlaceholder'),
+          }),
+          h('button', { type: 'button', className: 'lp-btn lp-btnGhost lp-presetBtn', onClick: savePreset, title: t('presetSaveHint') }, t('presetSave')),
+          h('button', { type: 'button', className: 'lp-btn lp-btnGhost lp-presetBtn lp-presetDelete', onClick: () => deletePreset(presetSelectedId), disabled: tagPresets.length === 0, title: t('presetDeleteHint') }, t('presetDelete')),
+        ),
+        presetMessage ? h('div', { className: 'lp-presetMsg', 'data-kind': presetMessage.kind, role: 'status' }, presetMessage.text) : null,
         tagSnapshot === null && tagLoading
           ? h('div', { className: 'lp-tagsEmpty' }, t('tagsLoading'))
           : (tagLoadError && tagSnapshot === null
@@ -2739,7 +3402,7 @@ window.__ModuleLoader__.load({
                 h('button', {
                   type: 'button',
                   className: 'lp-btn lp-btnGhost',
-                  onClick: () => { loadInventory(true); loadTags(true); loadHistory(); loadMobileInfo(); },
+                  onClick: () => { loadInventory(true); loadTags(true); loadHistory(); loadMobileInfo(); loadIdentity(); refreshCharacterLibrary(); },
                   disabled: refreshDisabled,
                   'aria-busy': scanning ? 'true' : 'false',
                 },
@@ -2773,6 +3436,10 @@ window.__ModuleLoader__.load({
             snapshot !== null
               ? h('section', { className: 'lp-activeSection', 'aria-label': t('activeHeading'), ...devBoxProps('active') },
                 h('div', { className: 'lp-activeHead' }, t('activeHeading')),
+                h(IdentityBar, {
+                  identity, resolved: identityResolved, busy: identityBusy,
+                  onMode: handleIdentityMode, onWeight: handleIdentityWeight, onClearCharacter: handleClearCharacter,
+                }),
                 h('div', { className: 'lp-activeGrid' },
                   SLOT_KEYS.map((slot) => {
                     const selection = active[slot] || null;
@@ -2836,17 +3503,29 @@ window.__ModuleLoader__.load({
                 disabled: generating,
                 spellCheck: false,
               }),
+              h('details', { className: 'lp-boyAnchor' },
+                h('summary', null,
+                  h('span', { className: 'lp-boyAnchorTitle' }, t('boyAnchorLabel')),
+                  h('span', { className: 'lp-boyAnchorPreview' }, boyAnchor.trim() || t('boyAnchorDefaultShort')),
+                ),
+                h('div', { className: 'lp-boyAnchorBody' },
+                  h('p', { className: 'lp-boyAnchorHint' }, t('boyAnchorHint')),
+                  h('textarea', {
+                    className: 'lp-boyAnchorInput',
+                    value: boyAnchor,
+                    rows: 2,
+                    maxLength: 320,
+                    onChange: (event) => { const value = event.target.value; setBoyAnchor(value); try { window.localStorage.setItem('lu-boy-anchor', value); } catch {} },
+                    placeholder: t('boyAnchorPlaceholder'),
+                    'aria-label': t('boyAnchorLabel'),
+                    disabled: generating,
+                    spellCheck: false,
+                  }),
+                ),
+              ),
               h('div', { className: 'lp-generateActions' },
                 h('div', { className: 'lp-generateMetaRow' },
-                  h('label', { className: 'lp-regionalToggle', title: t('regionalModeHint') },
-                    h('input', {
-                      type: 'checkbox',
-                      checked: regionalMode,
-                      onChange: (event) => setRegionalMode(event.target.checked),
-                      disabled: generating,
-                    }),
-                    h('span', null, t('regionalModeLabel')),
-                  ),
+                  h('span', { className: 'lp-regionalNote' }, t('regionalSingleNote')),
                   h('span', { className: 'lp-generatePhase', 'aria-live': 'polite' },
                     generating ? h('span', { className: 'lp-spinner' }) : null,
                     generating ? generationPhase : (job && job.status === 'done' ? t('generateDoneTitle') : ''),
@@ -2869,6 +3548,83 @@ window.__ModuleLoader__.load({
                   h('span', null, generationError),
                 )
                 : null,
+            ),
+            tagsPanel,
+            ),
+            h('div', { className: 'lp-side' },
+            h('section', { className: 'lp-outputCard', 'aria-label': t('latestTitle'), ...devBoxProps('output') },
+              h('div', { className: 'lp-outputHead' },
+                h('span', { className: 't' }, h(Icon, { name: 'image', size: 16 }), t('latestTitle')),
+                jobDone
+                  ? h('span', { className: 's' }, `${job.width || 768}×${job.height || 1024} · ${job.steps} 步`)
+                  : (latestRecord ? h('span', { className: 's' }, t('latestHistoryTag')) : null),
+              ),
+              jobDone
+                ? h(React.Fragment, null,
+                  h('div', { className: 'lp-outputMedia' },
+                    h('img', {
+                      className: 'lp-dragSource',
+                      src: generationImages[0].url,
+                      alt: t('generateDoneTitle'),
+                      draggable: true,
+                      title: t('dragToEditHint'),
+                      onDragStart: (event) => startEditDrag(event, {
+                        kind: 'job',
+                        id: job.id,
+                        url: generationImages[0].url,
+                        filename: generationImages[0].filename || 'generated.png',
+                      }),
+                    }),
+                  ),
+                  h('div', { className: 'lp-outputBody' },
+                    h('div', { className: 'lp-outputTitle' }, (job.loras || []).map((lora) => `${lora.title || lora.filename} ${formatWeight(lora.weight)}`).join(' · ') || t('generateDoneTitle')),
+                    h('div', { className: 'lp-outputMeta' },
+                      [
+                        identityLabel(job.identity) || null,
+                        job.turbo ? 'Turbo' : null,
+                        `${job.steps} 步`,
+                        `CFG ${formatWeight(job.cfg)}`,
+                        job.regional ? t('regionalTag') : (job.heteroGuard ? t('heteroGuardTag') : null),
+                        job.scheduler,
+                      ].filter(Boolean).join(' · '),
+                    ),
+                    h('div', { className: 'lp-outputActions' },
+                      h('a', {
+                        className: 'lp-btn lp-btnGhost lp-genSave',
+                        href: generationImages[0].downloadUrl || (generationImages[0].url + '&download=1'),
+                        download: generationImages[0].downloadName || '',
+                      }, h(Icon, { name: 'download', size: 14 }), t('saveImage')),
+                      h('button', {
+                        type: 'button',
+                        className: 'lp-btn lp-btnGhost',
+                        onClick: () => {
+                          setEditSource({ kind: 'job', id: job.id, url: generationImages[0].url, filename: generationImages[0].filename || 'generated.png' });
+                          setEditJob(null); setEditError(null); setNotice(null);
+                          setTimeout(() => { try { if (editSectionRef.current) editSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch {} }, 60);
+                        },
+                      }, h(Icon, { name: 'edit', size: 14 }), t('useForEdit')),
+                      h('a', { className: 'lp-btn lp-btnGhost', href: generationImages[0].url, target: '_blank', rel: 'noreferrer' }, t('generateViewFull')),
+                    ),
+                    job.optimizedText ? h('details', { className: 'lp-outputDetails' }, h('summary', null, t('optimizedPrompt')), h('pre', null, job.optimizedText)) : null,
+                    job.prompt ? h('details', { className: 'lp-outputDetails' }, h('summary', null, t('generateDetails')), h('pre', null, job.prompt)) : null,
+                  ),
+                )
+                : (latestRecord
+                  ? h(React.Fragment, null,
+                    h('div', { className: 'lp-outputMedia' },
+                      h('img', { src: latestRecordImage.url, alt: t('latestTitle'), draggable: false }),
+                    ),
+                    h('div', { className: 'lp-outputBody' },
+                      h('div', { className: 'lp-outputTitle' }, formatDateTime(latestRecord.finishedAt || latestRecord.createdAt)),
+                      h('div', { className: 'lp-outputMeta' }, [identityLabel(latestRecord.identity), ...(latestRecord.loras || []).map((lora) => lora.title || lora.filename)].filter(Boolean).slice(0, 4).join(' · ') || t('latestHistoryTag')),
+                      h('div', { className: 'lp-outputActions' },
+                        h('a', { className: 'lp-btn lp-btnGhost lp-genSave', href: latestRecordImage.downloadUrl || (latestRecordImage.url + '&download=1'), download: latestRecordImage.downloadName || '' }, h(Icon, { name: 'download', size: 14 }), t('saveImage')),
+                        h('button', { type: 'button', className: 'lp-btn lp-btnGhost', onClick: () => useHistoryImageForEdit(latestRecord, latestRecordImage) }, h(Icon, { name: 'edit', size: 14 }), t('useForEdit')),
+                        h('a', { className: 'lp-btn lp-btnGhost', href: latestRecordImage.url, target: '_blank', rel: 'noreferrer' }, t('generateViewFull')),
+                      ),
+                    ),
+                  )
+                  : h('div', { className: 'lp-outputEmpty' }, t('latestEmptyHint'))),
             ),
             h('section', {
               ...devBoxProps('edit'),
@@ -2947,7 +3703,6 @@ window.__ModuleLoader__.load({
                     value: editStrength,
                     onChange: (event) => setEditStrength(Number(event.target.value)),
                     'aria-label': t('editStrengthLabel'),
-                    title: t('editStrengthHint'),
                     disabled: editGenerating,
                   }),
                   h('span', { className: 'lp-editStrengthVal' }, formatWeight(editStrength)),
@@ -3026,82 +3781,6 @@ window.__ModuleLoader__.load({
                   ),
                 )
                 : null,
-            ),
-            tagsPanel,
-            ),
-            h('div', { className: 'lp-side' },
-            h('section', { className: 'lp-outputCard', 'aria-label': t('latestTitle'), ...devBoxProps('output') },
-              h('div', { className: 'lp-outputHead' },
-                h('span', { className: 't' }, h(Icon, { name: 'image', size: 16 }), t('latestTitle')),
-                jobDone
-                  ? h('span', { className: 's' }, `${job.width || 768}×${job.height || 1024} · ${job.steps} 步`)
-                  : (latestRecord ? h('span', { className: 's' }, t('latestHistoryTag')) : null),
-              ),
-              jobDone
-                ? h(React.Fragment, null,
-                  h('div', { className: 'lp-outputMedia' },
-                    h('img', {
-                      className: 'lp-dragSource',
-                      src: generationImages[0].url,
-                      alt: t('generateDoneTitle'),
-                      draggable: true,
-                      title: t('dragToEditHint'),
-                      onDragStart: (event) => startEditDrag(event, {
-                        kind: 'job',
-                        id: job.id,
-                        url: generationImages[0].url,
-                        filename: generationImages[0].filename || 'generated.png',
-                      }),
-                    }),
-                  ),
-                  h('div', { className: 'lp-outputBody' },
-                    h('div', { className: 'lp-outputTitle' }, (job.loras || []).map((lora) => `${lora.title || lora.filename} ${formatWeight(lora.weight)}`).join(' · ') || t('generateDoneTitle')),
-                    h('div', { className: 'lp-outputMeta' },
-                      [
-                        job.turbo ? 'Turbo' : null,
-                        `${job.steps} 步`,
-                        `CFG ${formatWeight(job.cfg)}`,
-                        job.regional ? t('regionalTag') : (job.heteroGuard ? t('heteroGuardTag') : null),
-                        job.scheduler,
-                      ].filter(Boolean).join(' · '),
-                    ),
-                    h('div', { className: 'lp-outputActions' },
-                      h('a', {
-                        className: 'lp-btn lp-btnGhost lp-genSave',
-                        href: generationImages[0].downloadUrl || (generationImages[0].url + '&download=1'),
-                        download: generationImages[0].downloadName || '',
-                      }, h(Icon, { name: 'download', size: 14 }), t('saveImage')),
-                      h('button', {
-                        type: 'button',
-                        className: 'lp-btn lp-btnGhost',
-                        onClick: () => {
-                          setEditSource({ kind: 'job', id: job.id, url: generationImages[0].url, filename: generationImages[0].filename || 'generated.png' });
-                          setEditJob(null); setEditError(null); setNotice(null);
-                          setTimeout(() => { try { if (editSectionRef.current) editSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch {} }, 60);
-                        },
-                      }, h(Icon, { name: 'edit', size: 14 }), t('useForEdit')),
-                      h('a', { className: 'lp-btn lp-btnGhost', href: generationImages[0].url, target: '_blank', rel: 'noreferrer' }, t('generateViewFull')),
-                    ),
-                    job.optimizedText ? h('details', { className: 'lp-outputDetails' }, h('summary', null, t('optimizedPrompt')), h('pre', null, job.optimizedText)) : null,
-                    job.prompt ? h('details', { className: 'lp-outputDetails' }, h('summary', null, t('generateDetails')), h('pre', null, job.prompt)) : null,
-                  ),
-                )
-                : (latestRecord
-                  ? h(React.Fragment, null,
-                    h('div', { className: 'lp-outputMedia' },
-                      h('img', { src: latestRecordImage.url, alt: t('latestTitle'), draggable: false }),
-                    ),
-                    h('div', { className: 'lp-outputBody' },
-                      h('div', { className: 'lp-outputTitle' }, formatDateTime(latestRecord.finishedAt || latestRecord.createdAt)),
-                      h('div', { className: 'lp-outputMeta' }, (latestRecord.loras || []).map((lora) => lora.title || lora.filename).filter(Boolean).slice(0, 3).join(' · ') || t('latestHistoryTag')),
-                      h('div', { className: 'lp-outputActions' },
-                        h('a', { className: 'lp-btn lp-btnGhost lp-genSave', href: latestRecordImage.downloadUrl || (latestRecordImage.url + '&download=1'), download: latestRecordImage.downloadName || '' }, h(Icon, { name: 'download', size: 14 }), t('saveImage')),
-                        h('button', { type: 'button', className: 'lp-btn lp-btnGhost', onClick: () => useHistoryImageForEdit(latestRecord, latestRecordImage) }, h(Icon, { name: 'edit', size: 14 }), t('useForEdit')),
-                        h('a', { className: 'lp-btn lp-btnGhost', href: latestRecordImage.url, target: '_blank', rel: 'noreferrer' }, t('generateViewFull')),
-                      ),
-                    ),
-                  )
-                  : h('div', { className: 'lp-outputEmpty' }, t('latestEmptyHint'))),
             ),
             h('section', { className: 'lp-historySection', 'aria-label': t('historyTitle'), ...devBoxProps('history') },
               h('div', { className: 'lp-historyHead' },
@@ -3211,6 +3890,7 @@ window.__ModuleLoader__.load({
                             loading: 'lazy',
                             draggable: false,
                           }),
+                          record.identity ? h('span', { className: 'lp-histBadge' }, identityShort(record.identity)) : null,
                           ),
                           h('button', {
                             type: 'button',
@@ -3238,6 +3918,12 @@ window.__ModuleLoader__.load({
             h('div', { className: 'lp-library', ...devBoxProps('library') },
             h('div', { className: 'lp-libraryHead' },
               h('span', { className: 'lp-libraryTitle' }, t('loraLibrary')),
+              h('div', { className: 'lp-viewTabs', role: 'tablist', 'aria-label': '鹿Lu 视图' },
+                [['lora', 'LoRA'], ['characters', '角色库' + (charCounts ? ' ' + charCounts.total : '')]].map(([key, label]) => h('button', {
+                  key, type: 'button', role: 'tab', className: 'lp-miniBtn', 'data-active': view === key ? 'true' : 'false', 'aria-selected': view === key ? 'true' : 'false',
+                  onClick: () => switchView(key),
+                }, label)),
+              ),
               h('span', { className: 'lp-libraryCount' }, snapshot ? t('totalCount', { total: items.length }) : ''),
             ),
             activeWarnings.length > 0
@@ -3413,8 +4099,9 @@ window.__ModuleLoader__.load({
                 h('div', { className: 'lp-viewerTime' }, formatDateTime(viewerRecord.finishedAt || viewerRecord.createdAt)),
                 h('div', { className: 'lp-genMeta' },
                   (viewerRecord.loras || []).map((lora) => `${lora.title || lora.filename} ${formatWeight(lora.weight)}`)
-                    .concat([
-                      viewerRecord.mode === 'edit' ? t('editBadge') : null,
+                  .concat([
+                    identityLabel(viewerRecord.identity) || null,
+                    viewerRecord.mode === 'edit' ? t('editBadge') : null,
                       viewerRecord.optimizedText ? t('optimizedTag') : null,
                       viewerRecord.heteroGuard ? t('heteroGuardTag') : null,
           viewerRecord.regional ? t('regionalTag') : null,

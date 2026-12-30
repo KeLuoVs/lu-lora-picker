@@ -19,7 +19,7 @@ function file(relative) {
 
 const manifest = JSON.parse(readFileSync(file('package.json'), 'utf8'))
 check(manifest.name === packageName, 'reserved package name')
-check(manifest.version === '1.4.2', 'package version is 1.4.2')
+check(manifest.version === '1.5.0', 'package version is 1.5.0')
 check(manifest.private === true, 'package is private')
 check(manifest.type === 'module', 'package is native ESM')
 check(manifest.dsh?.bundle?.patch === './cordis.patch.yml', 'bundle patch is declared')
@@ -58,7 +58,7 @@ for (const pattern of manifest.files ?? []) {
     check(existsSync(file(pattern)), `files entry ${pattern} exists`)
   }
 }
-for (const required of ['index.js', 'client.js', 'lib/config.js', 'lib/store.js', 'lib/http.js', 'lib/tags.js', 'lib/generate.js', 'lib/optimize.js', 'lib/history.js', 'lib/zip.js', 'lib/folders.js', 'lib/mobile.js', 'lib/comfy-launcher.js', 'lib/auto_mask.js', 'scripts/install.mjs', 'cordis.patch.yml', 'README.md', 'LICENSE', 'icon.svg', 'locale/zh.json', 'locale/en.json']) {
+for (const required of ['index.js', 'client.js', 'lib/config.js', 'lib/store.js', 'lib/http.js', 'lib/tags.js', 'lib/generate.js', 'lib/optimize.js', 'lib/history.js', 'lib/zip.js', 'lib/folders.js', 'lib/mobile.js', 'lib/comfy-launcher.js', 'lib/auto_mask.js', 'lib/characters.js', 'scripts/install.mjs', 'cordis.patch.yml', 'README.md', 'LICENSE', 'icon.svg', 'locale/zh.json', 'locale/en.json']) {
   check(existsSync(file(required)), `required artifact ${required} exists`)
 }
 
@@ -106,7 +106,7 @@ check(/^<svg\b[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/.test(iconText), 'ic
 check(iconText.includes('viewBox="0 0 36 36"'), 'icon uses the 36-unit grid')
 check(!/<(script|style|image|foreignObject)\b/i.test(iconText) && !/\son\w+=/i.test(iconText), 'icon has no scripts, styles, images or event handlers')
 
-const runtimeFiles = ['index.js', 'client.js', 'lib/config.js', 'lib/store.js', 'lib/http.js', 'lib/tags.js', 'lib/generate.js', 'lib/optimize.js', 'lib/history.js', 'lib/zip.js', 'lib/folders.js', 'lib/mobile.js', 'lib/comfy-launcher.js', 'lib/auto_mask.js', 'scripts/install.mjs']
+const runtimeFiles = ['index.js', 'client.js', 'lib/config.js', 'lib/store.js', 'lib/http.js', 'lib/tags.js', 'lib/generate.js', 'lib/optimize.js', 'lib/history.js', 'lib/zip.js', 'lib/folders.js', 'lib/mobile.js', 'lib/comfy-launcher.js', 'lib/auto_mask.js', 'lib/characters.js', 'scripts/install.mjs']
 for (const relative of runtimeFiles) {
   const result = spawnSync(process.execPath, ['--check', file(relative)], { encoding: 'utf8' })
   check(result.status === 0, `syntax check ${relative}${result.stderr ? `: ${result.stderr.trim()}` : ''}`)

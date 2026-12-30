@@ -8,6 +8,7 @@ import { TagStore } from './lib/tags.js'
 import { openLocalFolder } from './lib/folders.js'
 import { PromptOptimizer } from './lib/optimize.js'
 import { MobileServer } from './lib/mobile.js'
+import { CharacterStore, V6_SOURCE_CANDIDATES } from './lib/characters.js'
 
 /** The panel's local API is hosted by the active browser-facing web server. */
 export const inject = ['webServer', 'llm', 'agentDefaultModel']
@@ -22,6 +23,14 @@ export function apply(ctx) {
     apiBase: API_BASE,
   })
   const tagStore = new TagStore({ tagsFile: config.tagsFile })
+  const characterStore = new CharacterStore({
+    dataDir: config.dataDir,
+    sourceDirs: V6_SOURCE_CANDIDATES,
+    loraStore: store,
+  })
+  characterStore.refresh()
+    .then((catalog) => console.log(`[lora-picker] character catalog ready: ${catalog.total} characters, ${catalog.stats?.withCandidates || 0} with LoRA candidates`))
+    .catch((error) => console.error('[lora-picker] character catalog import failed:', error?.message || error))
   const historyStore = new HistoryStore({
     indexFile: path.join(config.dataDir, 'history.json'),
     historyDir: path.join(config.dataDir, 'history'),
@@ -40,6 +49,7 @@ export function apply(ctx) {
     tempDir: config.comfyTempDir,
     lastResultFile: config.lastResultFile,
     optimizer,
+    characterStore,
     autoStartComfy: config.autoStartComfy,
     comfyDir: config.comfyDir,
     comfyPython: config.comfyPython,
@@ -53,6 +63,7 @@ export function apply(ctx) {
       generator,
       historyStore,
       tagStore,
+      characterStore,
       editDir: path.join(config.dataDir, 'edit_inputs'),
       host: config.mobileHost,
       port: config.mobilePort,
@@ -67,6 +78,7 @@ export function apply(ctx) {
     tagStore,
     generator,
     historyStore,
+    characterStore,
     folderOpener: openLocalFolder,
     editDir: path.join(config.dataDir, 'edit_inputs'),
     mobileInfo: () => (mobileServer ? mobileServer.info() : { running: false, host: '', port: 0, urls: [], token: '', error: 'disabled in config' }),

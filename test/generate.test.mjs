@@ -244,7 +244,7 @@ test('1girl+1boy scenes with a character LoRA get the separate-boy prompt struct
   })
   assert.equal(plan.heteroGuard, true)
   assert.equal(plan.turbo, false)
-  assert.equal(plan.prompt, 'masterpiece, best quality, score_7, @style, 1girl, char_trigger, 1boy, original male character, adult male, human male, ordinary human, human ears, short black hair, dark eyes, masculine face, flat chest, toned male body, hetero, single scene, together, same room, fellatio, blowjob, oral, kneeling, looking up')
+  assert.equal(plan.prompt, 'masterpiece, best quality, score_7, @style, 1girl, char_trigger, 1boy, original male character, adult male, human male, ordinary human, human ears, short black hair, dark eyes, masculine face, flat chest, toned male body, hetero, single scene, together, same room, only two people, fellatio, blowjob, oral, kneeling, looking up')
   assert.ok(plan.negative.includes('yaoi, futa, feminine male, cloned face, identical faces, animal ears on male, tail on male, split image, split screen'))
   assert.ok(!plan.negative.includes(',,'))
   assert.equal(plan.workflow['6'].inputs.text, plan.prompt)
@@ -258,10 +258,10 @@ test('1girl+1boy scenes with a character LoRA get the separate-boy prompt struct
     seed: 8,
   })
   assert.equal(turboPlan.heteroGuard, true)
-  assert.equal(turboPlan.prompt, 'anime coloring, 1girl, char_trigger, 1boy, original male character, adult male, human male, ordinary human, human ears, short black hair, dark eyes, masculine face, flat chest, toned male body, hetero, single scene, together, same room, cowgirl position, bouncing')
+  assert.equal(turboPlan.prompt, 'anime coloring, 1girl, char_trigger, 1boy, original male character, adult male, human male, ordinary human, human ears, short black hair, dark eyes, masculine face, flat chest, toned male body, hetero, single scene, together, same room, only two people, cowgirl position, bouncing')
 })
 
-test('hetero guard is skipped for solo scenes and for scenes without a character LoRA', () => {
+test('hetero guard is skipped for solo scenes but always anchors the male in 1girl+1boy scenes', () => {
   const solo = composeGeneration({ text: '1girl, solo, smile', items: ITEMS, active: BASE_ACTIVE, seed: 9 })
   assert.equal(solo.heteroGuard, false)
   assert.ok(!solo.prompt.includes('\n\nboy: '))
@@ -273,8 +273,19 @@ test('hetero guard is skipped for solo scenes and for scenes without a character
     active: { ...BASE_ACTIVE, character: null },
     seed: 10,
   })
-  assert.equal(noCharacter.heteroGuard, false)
-  assert.ok(!noCharacter.prompt.includes('\n\nboy: '))
+  assert.equal(noCharacter.heteroGuard, true)
+  assert.ok(noCharacter.prompt.includes('1boy, original male character, adult male, human male, ordinary human, human ears, short black hair, dark eyes, masculine face, flat chest, toned male body, hetero, single scene, together, same room, only two people, kiss'))
+  assert.ok(noCharacter.negative.includes('female face on male'))
+
+  const custom = composeGeneration({
+    text: '1girl, 1boy, hetero, kiss',
+    items: ITEMS,
+    active: { ...BASE_ACTIVE, character: null },
+    seed: 10,
+    boyAnchor: 'tall adult male, tanned skin, red eyes, short white hair, muscular',
+  })
+  assert.ok(custom.prompt.includes('1boy, tall adult male, tanned skin, red eyes, short white hair, muscular, hetero'))
+  assert.ok(!custom.prompt.includes('short black hair'))
 })
 
 test('ComfyGenerator only accepts a loopback HTTP ComfyUI address', () => {
