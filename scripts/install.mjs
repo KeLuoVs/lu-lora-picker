@@ -175,7 +175,7 @@ if (path.resolve(SOURCE) !== path.resolve(target)) {
   for (const item of ['package.json', 'index.js', 'client.js', 'cordis.patch.yml', 'icon.svg', 'README.md', 'AGENTS.md', 'LICENSE', 'LICENSES.md'].filter((n) => exists(path.join(SOURCE, n)))) {
     fs.copyFileSync(path.join(SOURCE, item), path.join(target, item))
   }
-  for (const dir of ['lib', 'data', 'locale', 'scripts']) {
+  for (const dir of ['lib', 'data', 'locale', 'scripts', 'test']) {
     if (exists(path.join(SOURCE, dir))) copyTree(path.join(SOURCE, dir), path.join(target, dir))
   }
 } else {
